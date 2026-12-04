@@ -931,12 +931,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **1개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* (2026년 12월 3일)
+- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **1개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* (2026년 12월 4일)
+- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"docs: Update 3D contribution graph"* · *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* (2026년 12월 3일)
 - 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"docs: Update 3D contribution graph"* · *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* (2026년 12월 2일)
 - 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* · *"docs: Update 3D contribution graph"* (2026년 12월 1일)
 - 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **1개 커밋** 푸시 — *"first commit"* (2026년 12월 1일)
 - 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **7개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* · *"docs: Update 3D contribution graph"* (2026년 11월 30일)
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **6개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* · *"docs: Update 3D contribution graph"* (2026년 11월 29일)
 
 <!-- END_SECTION:activity -->
 
