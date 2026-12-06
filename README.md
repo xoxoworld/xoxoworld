@@ -1,7 +1,7 @@
 <!-- Header Section -->
 <div align="center">
   <!-- Dynamic capsule render for header banner -->
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=auto&height=220&section=header&text=xoxo._.world&fontSize=45&animation=fadeIn&fontAlignY=38&desc=Frontend%20Developer&descAlignY=58&descSize=18" alt="Header Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=auto&height=220&section=header&text=xoxo._.world&fontSize=45&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer&descAlignY=58&descSize=18" alt="Header Banner" />
   
 </div>
 
@@ -9,14 +9,15 @@
 
 ## 👤 About Me
 
-안녕하세요, 프론트엔드 개발자 **xoxo**입니다.
+안녕하세요, 풀스택 개발자 **xoxo**입니다.
 
-Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 위에 인터랙션을 더하는 일을 좋아합니다. GSAP 가로 스크롤과 3D 북 플립을 구현한 **slowpage**, OpenAI Vision으로 냉장고 사진 속 식재료를 인식하는 팀 프로젝트 **깃 깔나는 레시피**처럼 — 보기 좋은 화면과 실제로 동작하는 기능을 함께 만드는 것을 목표로 합니다.
+프론트엔드에서 출발해 화면 뒤의 데이터 · 권한 · API까지 직접 설계하고 테스트하는 쪽으로 범위를 넓혀 왔습니다. 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase**로 다시 만든 **jayeon-platform**, 동시에 들어오는 예약 요청을 DB 제약으로 막는 **Express + PostgreSQL** 예약 API **visit-booking-api**처럼 — 보기 좋은 화면과 믿을 수 있는 서버를 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
-- **ESTsoft 프론트엔드 13기 수료**: 1차 EST CAMP, 2차 ROUNZ, 파이널 '깃 깔나는 레시피'까지 3차례 팀 프로젝트 완수
-- **파이널 프로젝트 (4인 팀)**: 메인 홈 7개 섹션 모듈화, OpenAI Vision 기반 냉장고 사진 식재료 인식, 스마트 장보기 → AI 냉장고 자동 입고 파이프라인 담당
-- **생성형 AI 활용**: 서비스에는 OpenAI API(Supabase Edge Functions로 키 격리)를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
+- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Storage). `"use cache"`와 캐시 태그, DB 장애 시에도 페이지가 렌더되는 구조, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행
+- **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, JWT 관리자 인증, 같은 테스트를 실제 PostgreSQL 17에서도 실행
+- **ESTsoft 프론트엔드 13기 수료**: 3차례 팀 프로젝트 완수. 파이널 '깃 깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식(Edge Functions로 키 격리) · 스마트 장보기 담당
+- **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
 <br/>
 
@@ -39,9 +40,55 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
 
 ## ⭐ Featured Projects
 
+#### 풀스택 · 백엔드
+
 <div align="center">
   <table border="0">
     <tr>
+      <td align="center" valign="top" width="33%">
+        <a href="https://github.com/xoxoworld/jayeon-platform">
+          <b>jayeon-platform</b>
+        </a>
+        <br/>
+        <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
+        <br/>
+        <sub>캐시 태그 · RLS · 장애에도 렌더되는 페이지 · 단위/통합/E2E CI</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
+        <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
+        <br/>
+        <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=2dd4bf" alt="Supabase" />
+        <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/Playwright-1a1b26?style=flat-square&logoColor=2dd4bf" alt="Playwright" />
+        <br/><br/>
+        <a href="https://jayeon-platform.vercel.app">
+          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <br/>
+        <sub>🔓 Public Repo · 원본 <a href="https://github.com/xoxoworld/JAYEON-CONSTRUCTION">정적 사이트</a></sub>
+      </td>
+      <td align="center" valign="top" width="33%">
+        <a href="https://github.com/xoxoworld/visit-booking-api">
+          <b>visit-booking-api</b>
+        </a>
+        <br/>
+        <sub>건설사 현장 방문 견적 예약 REST API · 개인</sub>
+        <br/>
+        <sub>DB 제약으로 동시 중복 예약 차단 · 멱등성 키 · JWT · 실제 Postgres CI</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=2dd4bf" alt="Node.js" />
+        <img src="https://img.shields.io/badge/Express%205-1a1b26?style=flat-square&logo=express&logoColor=2dd4bf" alt="Express 5" />
+        <br/>
+        <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
+        <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/Vitest-1a1b26?style=flat-square&logo=vitest&logoColor=2dd4bf" alt="Vitest" />
+        <br/><br/>
+        <a href="https://github.com/xoxoworld/visit-booking-api#api">
+          <img src="https://img.shields.io/badge/API_Docs-📄-2dd4bf?style=flat-square" alt="API Docs" />
+        </a>
+        <br/>
+        <sub>🔓 Public Repo</sub>
+      </td>
       <td align="center" valign="top" width="33%">
         <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
           <b>깃 깔나는 레시피</b>
@@ -64,7 +111,16 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
         <br/>
         <sub>🔓 Public Repo</sub>
       </td>
-      <td align="center" valign="top" width="33%">
+    </tr>
+  </table>
+</div>
+
+#### UI · 인터랙션
+
+<div align="center">
+  <table border="0">
+    <tr>
+      <td align="center" valign="top" width="50%">
         <b>TOSS</b>
         <br/>
         <sub>토스 메인 &amp; 금융 상품 소개 페이지 리플리카</sub>
@@ -80,7 +136,7 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
         <br/>
         <sub>🔒 Private Repo</sub>
       </td>
-      <td align="center" valign="top" width="33%">
+      <td align="center" valign="top" width="50%">
         <b>slowpage</b>
         <br/>
         <sub>감성 북 아카이브 — GSAP 가로 스크롤 &amp; 3D 북 플립</sub>
@@ -104,53 +160,119 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
 
 ## 🛠️ Tech Stack
 
-#### 주력 기술
+#### Frontend
 
 <p>
-  <img src="https://img.shields.io/badge/HTML5-1a1b26?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1a1b26?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
   <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
   <img src="https://img.shields.io/badge/JavaScript-1a1b26?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
   <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
   <img src="https://img.shields.io/badge/Next.js-1a1b26?style=flat-square&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Tailwind--CSS%20v4-1a1b26?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Sass%20%2F%20SCSS-1a1b26?style=flat-square&logo=sass&logoColor=CC6699" alt="Sass/SCSS" />
+  <img src="https://img.shields.io/badge/Tailwind--CSS%20v4-1a1b26?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind-CSS v4" />
+  <img src="https://img.shields.io/badge/Sass%20%2F%20SCSS-1a1b26?style=flat-square&logo=sass&logoColor=CC6699" alt="Sass / SCSS" />
   <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP" />
+  <img src="https://img.shields.io/badge/HTML5-1a1b26?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1a1b26?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
+</p>
+
+#### Backend · Database
+
+<p>
+  <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express" />
   <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Figma-1a1b26?style=flat-square&logo=figma&logoColor=F24E1E" alt="Figma" />
+  <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Zod-1a1b26?style=flat-square&logo=zod&logoColor=3E67B1" alt="Zod" />
+  <img src="https://img.shields.io/badge/JWT-1a1b26?style=flat-square&logo=jsonwebtokens&logoColor=FFFFFF" alt="JWT" />
+</p>
+
+#### Test · CI/CD · Deploy
+
+<p>
+  <img src="https://img.shields.io/badge/Vitest-1a1b26?style=flat-square&logo=vitest&logoColor=6E9F18" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-1a1b26?style=flat-square&logoColor=2EAD33" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Testing%20Library-1a1b26?style=flat-square&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b26?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Vercel-1a1b26?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Git-1a1b26?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
 </p>
 
 #### 사용해 본 기술
 
 <p>
+  <img src="https://img.shields.io/badge/FastAPI-1a1b26?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Firebase-1a1b26?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase" />
   <img src="https://img.shields.io/badge/Astro-1a1b26?style=flat-square&logo=astro&logoColor=FF5D01" alt="Astro" />
   <img src="https://img.shields.io/badge/Vite-1a1b26?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
-  <img src="https://img.shields.io/badge/styled--components-1a1b26?style=flat-square&logo=styledcomponents&logoColor=DB7093" alt="styled-components" />
-  <img src="https://img.shields.io/badge/Swiper-1a1b26?style=flat-square&logo=swiper&logoColor=6332F6" alt="Swiper" />
   <img src="https://img.shields.io/badge/Redux-1a1b26?style=flat-square&logo=redux&logoColor=764ABC" alt="Redux" />
   <img src="https://img.shields.io/badge/React%20Router-1a1b26?style=flat-square&logo=reactrouter&logoColor=CA4245" alt="React Router" />
+  <img src="https://img.shields.io/badge/styled--components-1a1b26?style=flat-square&logo=styledcomponents&logoColor=DB7093" alt="styled-components" />
+  <img src="https://img.shields.io/badge/Swiper-1a1b26?style=flat-square&logo=swiper&logoColor=6332F6" alt="Swiper" />
   <img src="https://img.shields.io/badge/Axios-1a1b26?style=flat-square&logo=axios&logoColor=5A29E4" alt="Axios" />
   <img src="https://img.shields.io/badge/Three.js-1a1b26?style=flat-square&logo=threedotjs&logoColor=FFFFFF" alt="Three.js" />
   <img src="https://img.shields.io/badge/WebGL-1a1b26?style=flat-square&logo=webgl&logoColor=990000" alt="WebGL" />
-  <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=node.js&logoColor=339933" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express.js-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express.js" />
-  <img src="https://img.shields.io/badge/FastAPI-1a1b26?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Firebase-1a1b26?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase" />
-  <img src="https://img.shields.io/badge/Vercel-1a1b26?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Jest-1a1b26?style=flat-square&logo=jest&logoColor=C21325" alt="Jest" />
   <img src="https://img.shields.io/badge/Oxlint-1a1b26?style=flat-square&logo=oxlint&logoColor=F0B429" alt="Oxlint" />
   <img src="https://img.shields.io/badge/ESLint-1a1b26?style=flat-square&logo=eslint&logoColor=4B32C3" alt="ESLint" />
   <img src="https://img.shields.io/badge/Prettier-1a1b26?style=flat-square&logo=prettier&logoColor=F7B93E" alt="Prettier" />
-  <img src="https://img.shields.io/badge/Jest-1a1b26?style=flat-square&logo=jest&logoColor=C21325" alt="Jest" />
-  <img src="https://img.shields.io/badge/Testing%20Library-1a1b26?style=flat-square&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b26?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" />
-  <img src="https://img.shields.io/badge/Git-1a1b26?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
-  <img src="https://img.shields.io/badge/Gemini-1a1b26?style=flat-square&logo=googlegemini&logoColor=8E75C2" alt="Gemini" />
+</p>
+
+#### Design · AI
+
+<p>
+  <img src="https://img.shields.io/badge/Figma-1a1b26?style=flat-square&logo=figma&logoColor=F24E1E" alt="Figma" />
+  <img src="https://img.shields.io/badge/OpenAI%20API-1a1b26?style=flat-square&logoColor=FFFFFF" alt="OpenAI API" />
   <img src="https://img.shields.io/badge/Claude-1a1b26?style=flat-square&logo=claude&logoColor=D97756" alt="Claude" />
+  <img src="https://img.shields.io/badge/Gemini-1a1b26?style=flat-square&logo=googlegemini&logoColor=8E75C2" alt="Gemini" />
 </p>
 
 ---
 
 ## 🚀 Projects & Showcases
+
+<details>
+  <summary>🧩 <b>Full-Stack & Backend</b></summary>
+  <br/>
+  <div align="center">
+    <table border="0">
+      <tr>
+        <td align="center" valign="top" width="50%">
+          <a href="https://github.com/xoxoworld/jayeon-platform"><b>jayeon-platform</b></a>
+          <br/>
+          <sub>Next.js 16 · Supabase · RLS · Vitest · Playwright</sub>
+          <br/>
+          <sub>🔓 Public Repo</sub>
+          <br/><br/>
+        </td>
+        <td align="center" valign="top" width="50%">
+          <a href="https://github.com/xoxoworld/visit-booking-api"><b>visit-booking-api</b></a>
+          <br/>
+          <sub>Express 5 · TypeScript · PostgreSQL · Vitest</sub>
+          <br/>
+          <sub>🔓 Public Repo</sub>
+          <br/><br/>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" valign="top" width="50%">
+          <a href="https://github.com/xoxoworld/JAYEON-CONSTRUCTION"><b>JAYEON-CONSTRUCTION</b></a>
+          <br/>
+          <sub>jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 (Vite · SCSS · GSAP)</sub>
+          <br/>
+          <sub>🔓 Public Repo</sub>
+          <br/><br/>
+        </td>
+        <td align="center" valign="top" width="50%">
+          <img src="https://img.shields.io/badge/SBS%20Academy-React%20%2F%20FastAPI%20%2F%20Python-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="SBS Academy" />
+          <br/>
+          <sub>SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 (React + FastAPI)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
+        </td>
+      </tr>
+    </table>
+  </div>
+</details>
 
 <details>
   <summary>💻 <b>Web Clones & Interactive Sites</b></summary>
@@ -368,17 +490,6 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
           <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SBS%20Academy-React%20%2F%20FastAPI%20%2F%20Python-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="SBS Academy" />
-          <br/>
-          <sub>SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 (React + FastAPI)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%"></td>
       </tr>
     </table>
   </div>
