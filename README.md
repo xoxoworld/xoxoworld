@@ -913,14 +913,6 @@
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/Pull-Shark-">
-            <b>Pull-Shark-</b>
-          </a>
-          <br/>
-          <span style="font-size: 12px; color: #888;">GitHub Pull Shark Badge Archive</span>
-          <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
-          <br/><br/>
         </td>
       </tr>
     </table>
@@ -969,20 +961,3 @@
   <!-- 3D Contribution Graph -->
   <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" />
 </div>
-
----
-
-## 📬 Contact & Channels
-
-<p align="left">
-  <a href="mailto:sung021125@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-1a1b26?style=flat-square&logo=gmail&logoColor=EA4335" alt="Gmail" />
-  </a>
-  <a href="https://github.com/xoxoworld">
-    <img src="https://img.shields.io/badge/GitHub-xoxoworld-1a1b26?style=flat-square&logo=github&logoColor=FFFFFF" alt="GitHub" />
-  </a>
-  <a href="https://oreumi.notion.site/33bebaa8982b8014b72dde7249f8a910?source=copy_link">
-    <img src="https://img.shields.io/badge/Notion-Portfolio-1a1b26?style=flat-square&logo=notion&logoColor=FFFFFF" alt="Notion Portfolio" />
-  </a>
-</p>
-<!-- Last updated: 2026-11-12 -->

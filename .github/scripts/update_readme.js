@@ -22,6 +22,9 @@ const MAX_LINES = 6;
 const TIME_ZONE = "Asia/Seoul";
 const COMMITS_PER_PAGE = 100;
 
+/** Repos hidden from the feed (the profile repo itself is mostly bot commits). */
+const EXCLUDED_REPOS = new Set([`${USERNAME}/${USERNAME}`]);
+
 const TOKEN = process.env.ACTIVITY_TOKEN || process.env.GITHUB_TOKEN;
 
 function headers() {
@@ -87,7 +90,7 @@ async function commitActivities() {
     const iso = item.commit?.author?.date || item.commit?.committer?.date;
     if (!iso) continue;
     const fullName = item.repository?.full_name || "";
-    if (!fullName) continue;
+    if (!fullName || EXCLUDED_REPOS.has(fullName)) continue;
     const key = `${fullName}|${dayKey(iso)}`;
     const message = cleanMessage(item.commit?.message, 64);
     const existing = groups.get(key);
@@ -129,7 +132,7 @@ async function eventActivities() {
 
   for (const event of events) {
     const repoName = event.repo?.name || "";
-    if (!repoName) continue;
+    if (!repoName || EXCLUDED_REPOS.has(repoName)) continue;
     const shortRepoName = repoName.split("/")[1];
     const repoUrl = `https://github.com/${repoName}`;
     const eventTime = koDate(event.created_at);
