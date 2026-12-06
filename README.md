@@ -43,7 +43,7 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
   <table border="0">
     <tr>
       <td align="center" valign="top" width="33%">
-        <a href="https://github.com/xoxoworld/EST_fe_13_3st_Finalproject">
+        <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
           <b>깃 깔나는 레시피</b>
         </a>
         <br/>
@@ -391,7 +391,7 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
     <table border="0">
       <tr>
         <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_fe_13_3st_Finalproject">
+          <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
             <b>FE13 · 3rd Team Project (Final)</b>
           </a>
           <br/>
@@ -405,7 +405,7 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_fe_13_2st_project">
+          <a href="https://github.com/xoxoworld/EST_fe_13_2nd_project">
             <b>FE13 · 2nd Team Project</b>
           </a>
           <br/>
@@ -413,7 +413,7 @@ Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 �
           <br/>
           <sub>🔓 Public Repo</sub>
           <br/><br/>
-          <a href="https://xoxoworld.github.io/EST_fe_13_2st_project/">
+          <a href="https://xoxoworld.github.io/EST_fe_13_2nd_project/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
           </a>
           <br/><br/>
