@@ -41,8 +41,12 @@ jobs:
           git add README.md
           if ! git diff-index --quiet HEAD; then
             git commit -m "docs: Update recent activity [skip ci]"
-            git pull --rebase
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase && git push && break
+              echo "push failed (attempt $attempt), retrying..."
+              [ "$attempt" -eq 5 ] && exit 1
+              sleep $((attempt * 5))
+            done
           else
             echo "No changes to commit"
           fi
