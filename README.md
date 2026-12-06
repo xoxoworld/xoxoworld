@@ -1,12 +1,8 @@
 <!-- Header Section -->
 <div align="center">
   <!-- Dynamic capsule render for header banner -->
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=auto&height=220&section=header&text=xoxo._.world&fontSize=45&animation=fadeIn&fontAlignY=45" alt="Header Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=auto&height=220&section=header&text=xoxo._.world&fontSize=45&animation=fadeIn&fontAlignY=38&desc=Frontend%20Developer&descAlignY=58&descSize=18" alt="Header Banner" />
   
-<br/><br/>
-
-  <!-- Hits Counter -->
-  <img src="https://komarev.com/ghpvc/?username=xoxoworld&color=2dd4bf&style=flat-square" alt="Hits" />
 </div>
 
 <br/>
@@ -18,8 +14,9 @@
 디자인 시안(Figma)의 정교한 디테일을 왜곡 없이 모던한 마크업과 코드(React 19, Next.js, Tailwind v4, SCSS)로 옮겨내는 것을 좋아합니다. 단순히 작동하는 페이지를 만드는 것을 넘어, 사용자가 직접 만지고 느끼는 프리미엄 디지털 경험과 매끄러운 웹 애니메이션을 만드는 데 집중하고 있습니다.
 
 #### 📌 Key Highlights
-- **ESTsoft 프론트엔드 13기 수료**: 1차 EST CAMP, 2차 ROUNZ, 파이널 AI 맞춤형 레시피 커뮤니티(React 19, Supabase) 등 3차례 팀 프로젝트 완수
-- **AI-Native Engineering**: Gemini & 최신 LLM 툴체인을 적극 활용한 신속한 프로토타이핑 및 코드 품질 고도화
+- **ESTsoft 프론트엔드 13기 수료**: 1차 EST CAMP, 2차 ROUNZ, 파이널 '깃 깔나는 레시피'까지 3차례 팀 프로젝트 완수
+- **파이널 프로젝트 (4인 팀)**: 메인 홈 7개 섹션 모듈화, OpenAI Vision 기반 냉장고 사진 식재료 인식, 스마트 장보기 → AI 냉장고 자동 입고 파이프라인 담당
+- **생성형 AI 활용**: 서비스에는 OpenAI API(Supabase Edge Functions로 키 격리)를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
 <br/>
 
@@ -40,100 +37,6 @@
 
 ---
 
-## 🌤️ 오늘의 날씨
-
-<div align="center">
-  <!-- START_SECTION:weather -->
-  <img src="./assets/weather.svg?v=2026120700" alt="오늘의 날씨 — 서울 (매일 자동 갱신)" width="840" />
-  <!-- END_SECTION:weather -->
-</div>
-
----
-
-## 🎧 Now Spinning
-
-<div align="center">
-  <a href="https://music.youtube.com/watch?v=1OZDaRhHHyM">
-    <img src="./assets/now-playing-banner-v9.gif" alt="Playlist player card - Merry Christmas Mr. Lawrence" width="760" />
-  </a>
-  <p><i>🎵 Ryuichi Sakamoto — Merry Christmas Mr. Lawrence</i></p>
-</div>
-
----
-
-## 🛠️ Technology Orbit
-
-### 🌐 Core Frontend & Frameworks
-
-<p>
-  <img src="https://img.shields.io/badge/HTML5-1a1b26?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1a1b26?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-1a1b26?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-  <img src="https://img.shields.io/badge/Next.js-1a1b26?style=flat-square&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js" />
-  <img src="https://img.shields.io/badge/Astro-1a1b26?style=flat-square&logo=astro&logoColor=FF5D01" alt="Astro" />
-  <img src="https://img.shields.io/badge/Vite-1a1b26?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
-</p>
-
-### 🎨 Styling, UI Systems & Components
-
-<p>
-  <img src="https://img.shields.io/badge/Tailwind--CSS%20v4-1a1b26?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Sass%20%2F%20SCSS-1a1b26?style=flat-square&logo=sass&logoColor=CC6699" alt="Sass/SCSS" />
-  <img src="https://img.shields.io/badge/styled--components-1a1b26?style=flat-square&logo=styledcomponents&logoColor=DB7093" alt="styled-components" />
-  <img src="https://img.shields.io/badge/Swiper-1a1b26?style=flat-square&logo=swiper&logoColor=6332F6" alt="Swiper" />
-</p>
-
-### ⚡ State & Routing & Data Fetching
-
-<p>
-  <img src="https://img.shields.io/badge/Redux-1a1b26?style=flat-square&logo=redux&logoColor=764ABC" alt="Redux" />
-  <img src="https://img.shields.io/badge/React%20Router-1a1b26?style=flat-square&logo=reactrouter&logoColor=CA4245" alt="React Router" />
-  <img src="https://img.shields.io/badge/Axios-1a1b26?style=flat-square&logo=axios&logoColor=5A29E4" alt="Axios" />
-</p>
-
-### 🎬 Animation & Visual Graphics
-
-<p>
-  <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP" />
-  <img src="https://img.shields.io/badge/Three.js-1a1b26?style=flat-square&logo=threedotjs&logoColor=FFFFFF" alt="Three.js" />
-  <img src="https://img.shields.io/badge/WebGL-1a1b26?style=flat-square&logo=webgl&logoColor=990000" alt="WebGL" />
-</p>
-
-### 🗄️ Backend, Database & Cloud
-
-<p>
-  <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=node.js&logoColor=339933" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express.js-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express.js" />
-  <img src="https://img.shields.io/badge/FastAPI-1a1b26?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Firebase-1a1b26?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase" />
-  <img src="https://img.shields.io/badge/Vercel-1a1b26?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
-</p>
-
-### 🛡️ Code Quality, Testing & Dev Automation
-
-<p>
-  <img src="https://img.shields.io/badge/Oxlint-1a1b26?style=flat-square&logo=oxlint&logoColor=F0B429" alt="Oxlint" />
-  <img src="https://img.shields.io/badge/ESLint-1a1b26?style=flat-square&logo=eslint&logoColor=4B32C3" alt="ESLint" />
-  <img src="https://img.shields.io/badge/Prettier-1a1b26?style=flat-square&logo=prettier&logoColor=F7B93E" alt="Prettier" />
-  <img src="https://img.shields.io/badge/Jest-1a1b26?style=flat-square&logo=jest&logoColor=C21325" alt="Jest" />
-  <img src="https://img.shields.io/badge/Testing%20Library-1a1b26?style=flat-square&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
-  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b26?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" />
-</p>
-
-### 🎨 Design & AI Coding Tools
-
-<p>
-  <img src="https://img.shields.io/badge/Figma-1a1b26?style=flat-square&logo=figma&logoColor=F24E1E" alt="Figma" />
-  <img src="https://img.shields.io/badge/Git-1a1b26?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
-  <img src="https://img.shields.io/badge/Gemini-1a1b26?style=flat-square&logo=googlegemini&logoColor=8E75C2" alt="Gemini" />
-  <img src="https://img.shields.io/badge/Claude-1a1b26?style=flat-square&logo=claude&logoColor=D97756" alt="Claude" />
-</p>
-
----
-
 ## ⭐ Featured Projects
 
 <div align="center">
@@ -144,14 +47,16 @@
           <b>깃 깔나는 레시피</b>
         </a>
         <br/>
-        <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티</sub>
+        <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티 · 4인 팀</sub>
+        <br/>
+        <sub>담당: 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=2dd4bf" alt="React 19" />
         <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=2dd4bf" alt="Supabase" />
         <br/>
         <img src="https://img.shields.io/badge/MUI-1a1b26?style=flat-square&logo=mui&logoColor=2dd4bf" alt="MUI" />
         <img src="https://img.shields.io/badge/Emotion-1a1b26?style=flat-square&logo=emotion&logoColor=2dd4bf" alt="Emotion" />
-        <img src="https://img.shields.io/badge/Oxlint-1a1b26?style=flat-square&logo=oxlint&logoColor=2dd4bf" alt="Oxlint" />
+        <img src="https://img.shields.io/badge/OpenAI%20API-1a1b26?style=flat-square" alt="OpenAI" />
         <br/><br/>
         <a href="https://est-fe-13-3st-finalproject.vercel.app">
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
@@ -194,6 +99,54 @@
     </tr>
   </table>
 </div>
+
+---
+
+## 🛠️ Tech Stack
+
+#### 주력 기술
+
+<p>
+  <img src="https://img.shields.io/badge/HTML5-1a1b26?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1a1b26?style=flat-square&logo=css3&logoColor=1572B6" alt="CSS3" />
+  <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/JavaScript-1a1b26?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Next.js-1a1b26?style=flat-square&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Tailwind--CSS%20v4-1a1b26?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Sass%20%2F%20SCSS-1a1b26?style=flat-square&logo=sass&logoColor=CC6699" alt="Sass/SCSS" />
+  <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP" />
+  <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Figma-1a1b26?style=flat-square&logo=figma&logoColor=F24E1E" alt="Figma" />
+</p>
+
+#### 사용해 본 기술
+
+<p>
+  <img src="https://img.shields.io/badge/Astro-1a1b26?style=flat-square&logo=astro&logoColor=FF5D01" alt="Astro" />
+  <img src="https://img.shields.io/badge/Vite-1a1b26?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
+  <img src="https://img.shields.io/badge/styled--components-1a1b26?style=flat-square&logo=styledcomponents&logoColor=DB7093" alt="styled-components" />
+  <img src="https://img.shields.io/badge/Swiper-1a1b26?style=flat-square&logo=swiper&logoColor=6332F6" alt="Swiper" />
+  <img src="https://img.shields.io/badge/Redux-1a1b26?style=flat-square&logo=redux&logoColor=764ABC" alt="Redux" />
+  <img src="https://img.shields.io/badge/React%20Router-1a1b26?style=flat-square&logo=reactrouter&logoColor=CA4245" alt="React Router" />
+  <img src="https://img.shields.io/badge/Axios-1a1b26?style=flat-square&logo=axios&logoColor=5A29E4" alt="Axios" />
+  <img src="https://img.shields.io/badge/Three.js-1a1b26?style=flat-square&logo=threedotjs&logoColor=FFFFFF" alt="Three.js" />
+  <img src="https://img.shields.io/badge/WebGL-1a1b26?style=flat-square&logo=webgl&logoColor=990000" alt="WebGL" />
+  <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=node.js&logoColor=339933" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express.js-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express.js" />
+  <img src="https://img.shields.io/badge/FastAPI-1a1b26?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Firebase-1a1b26?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase" />
+  <img src="https://img.shields.io/badge/Vercel-1a1b26?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Oxlint-1a1b26?style=flat-square&logo=oxlint&logoColor=F0B429" alt="Oxlint" />
+  <img src="https://img.shields.io/badge/ESLint-1a1b26?style=flat-square&logo=eslint&logoColor=4B32C3" alt="ESLint" />
+  <img src="https://img.shields.io/badge/Prettier-1a1b26?style=flat-square&logo=prettier&logoColor=F7B93E" alt="Prettier" />
+  <img src="https://img.shields.io/badge/Jest-1a1b26?style=flat-square&logo=jest&logoColor=C21325" alt="Jest" />
+  <img src="https://img.shields.io/badge/Testing%20Library-1a1b26?style=flat-square&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b26?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Git-1a1b26?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
+  <img src="https://img.shields.io/badge/Gemini-1a1b26?style=flat-square&logo=googlegemini&logoColor=8E75C2" alt="Gemini" />
+  <img src="https://img.shields.io/badge/Claude-1a1b26?style=flat-square&logo=claude&logoColor=D97756" alt="Claude" />
+</p>
 
 ---
 
@@ -814,56 +767,13 @@
           <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/20260309">
-            <b>20260309</b>
-          </a>
-          <br/>
-          <sub>Daily Coding Archive</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/git_ex">
-            <b>git_ex</b>
-          </a>
-          <br/>
-          <sub>Git Learning Workflow</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/hello_git">
-            <b>hello_git</b>
-          </a>
-          <br/>
-          <sub>Git Init Check</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/github-readme-stats">
-            <b>github-readme-stats</b>
-          </a>
-          <br/>
-          <sub>Self-hosted GitHub Readme Stats API on Vercel</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-        </td>
+        <td align="center" valign="top" width="50%"></td>
       </tr>
     </table>
   </div>
 </details>
+
+---
 
 ## ⚡ Recent Activity
 
@@ -876,12 +786,6 @@
 - 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **1개 커밋** 푸시 — *"first commit"* (2026년 12월 1일)
 
 <!-- END_SECTION:activity -->
-
-## 🐍 Contribution Snake
-
-<div align="center">
-  <img src="./assets/snake.svg" alt="GitHub Contribution Snake" width="840" />
-</div>
 
 ---
 
@@ -905,4 +809,31 @@
 
   <!-- 3D Contribution Graph -->
   <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Graph" />
+</div>
+
+---
+
+## ☕ Off Duty
+
+### 🌤️ 오늘의 서울 날씨
+
+<div align="center">
+  <!-- START_SECTION:weather -->
+  <img src="./assets/weather.svg?v=2026120700" alt="오늘의 날씨 — 서울 (매일 자동 갱신)" width="840" />
+  <!-- END_SECTION:weather -->
+</div>
+
+### 🎧 Now Spinning
+
+<div align="center">
+  <a href="https://music.youtube.com/watch?v=1OZDaRhHHyM">
+    <img src="./assets/now-playing-banner-v9.gif" alt="Playlist player card - Merry Christmas Mr. Lawrence" width="760" />
+  </a>
+  <p><i>🎵 Ryuichi Sakamoto — Merry Christmas Mr. Lawrence</i></p>
+</div>
+
+### 🐍 Contribution Snake
+
+<div align="center">
+  <img src="./assets/snake.svg" alt="GitHub Contribution Snake" width="840" />
 </div>
