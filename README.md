@@ -869,12 +869,11 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"docs: Update 3D contribution graph"* · *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* (2026년 12월 6일)
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **5개 커밋** 푸시 — *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* · *"docs: Update 3D contribution graph"* (2026년 12월 5일)
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"docs: Update 3D contribution graph"* · *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* (2026년 12월 4일)
+- 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **2개 커밋** 푸시 — *"Merge pull request #2 from xoxoworld/feat/initial-site"* · *"feat: 오시는 길 지도 · 견적문의 전송 · 숫자 섹션 · 메뉴 확장"* (2026년 12월 6일)
+- 🔀 [**JAYEON-CONSTRUCTION**](https://github.com/xoxoworld/JAYEON-CONSTRUCTION)에 PR [#2](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/pull/2) 오픈 (2026년 12월 6일)
 - 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **2개 커밋** 푸시 — *"Merge pull request #1 from xoxoworld/feat/initial-site"* · *"feat: 자연건축 반응형 홈페이지 1차 퍼블리싱"* (2026년 12월 4일)
 - 🔀 [**JAYEON-CONSTRUCTION**](https://github.com/xoxoworld/JAYEON-CONSTRUCTION)에 PR [#1](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/pull/1) 오픈 (2026년 12월 4일)
-- 🔨 [`xoxoworld`](https://github.com/xoxoworld/xoxoworld/commits)에 **4개 커밋** 푸시 — *"docs: Update 3D contribution graph"* · *"chore: Update today's weather card [skip ci]"* · *"docs: Update recent activity [skip ci]"* (2026년 12월 3일)
+- 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **1개 커밋** 푸시 — *"first commit"* (2026년 12월 1일)
 
 <!-- END_SECTION:activity -->
 
