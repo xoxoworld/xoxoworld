@@ -144,7 +144,7 @@
           <b>깃 깔나는 레시피</b>
         </a>
         <br/>
-        <span style="font-size: 12px; color: #888;">AI 맞춤형 레시피 &amp; 요리 커뮤니티</span>
+        <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=2dd4bf" alt="React 19" />
         <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=2dd4bf" alt="Supabase" />
@@ -157,12 +157,12 @@
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
-        <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+        <sub>🔓 Public Repo</sub>
       </td>
       <td align="center" valign="top" width="33%">
         <b>TOSS</b>
         <br/>
-        <span style="font-size: 12px; color: #888;">토스 메인 &amp; 금융 상품 소개 페이지 리플리카</span>
+        <sub>토스 메인 &amp; 금융 상품 소개 페이지 리플리카</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
@@ -173,12 +173,12 @@
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
-        <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+        <sub>🔒 Private Repo</sub>
       </td>
       <td align="center" valign="top" width="33%">
         <b>slowpage</b>
         <br/>
-        <span style="font-size: 12px; color: #888;">감성 북 아카이브 — GSAP 가로 스크롤 &amp; 3D 북 플립</span>
+        <sub>감성 북 아카이브 — GSAP 가로 스크롤 &amp; 3D 북 플립</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=2dd4bf" alt="GSAP" />
         <img src="https://img.shields.io/badge/SCSS-1a1b26?style=flat-square&logo=sass&logoColor=2dd4bf" alt="SCSS" />
@@ -189,7 +189,7 @@
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
-        <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+        <sub>🔒 Private Repo</sub>
       </td>
     </tr>
   </table>
@@ -208,17 +208,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/PORSCHE-HTML%20%2F%20Astro%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="PORSCHE" />
           <br/>
-          <span style="font-size: 12px; color: #888;">포르쉐코리아 공식 웹사이트 고정밀 클론 코딩 (PDS & Astro 통합)</span>
+          <sub>포르쉐코리아 공식 웹사이트 고정밀 클론 코딩 (PDS & Astro 통합)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/Ferrari-React%20%2F%20Vite%20%2F%20Oxlint-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="Ferrari" />
           <br/>
-          <span style="font-size: 12px; color: #888;">페라리 공식 웹사이트 고해상도 비주얼 및 인터랙션 클론 코딩</span>
+          <sub>페라리 공식 웹사이트 고해상도 비주얼 및 인터랙션 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -226,17 +226,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/COCA__COLA-HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="COCA_COLA" />
           <br/>
-          <span style="font-size: 12px; color: #888;">한국 코카-콜라 공식 브랜드 웹사이트 트렌디 레이아웃 클론 코딩</span>
+          <sub>한국 코카-콜라 공식 브랜드 웹사이트 트렌디 레이아웃 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/SAMSUNG__CNT-HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="SAMSUNG_CNT" />
           <br/>
-          <span style="font-size: 12px; color: #888;">삼성물산 공식 웹사이트 반응형 네비게이션 및 스크롤 인터랙션 클론</span>
+          <sub>삼성물산 공식 웹사이트 반응형 네비게이션 및 스크롤 인터랙션 클론</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -244,17 +244,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/BMW-HTML%20%2F%20CSS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="BMW" />
           <br/>
-          <span style="font-size: 12px; color: #888;">BMW 코리아 공식 홈페이지 메가 메뉴 & 고해상도 그리드 클론 코딩</span>
+          <sub>BMW 코리아 공식 홈페이지 메가 메뉴 & 고해상도 그리드 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/apple.com-React%20%2F%20TS%20%2F%20Vite%20%2F%20Router-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="apple.com" />
           <br/>
-          <span style="font-size: 12px; color: #888;">애플 코리아 공식 홈페이지 프리미엄 레이아웃 & 네비게이션 클론</span>
+          <sub>애플 코리아 공식 홈페이지 프리미엄 레이아웃 & 네비게이션 클론</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -262,17 +262,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/Starbucks-SCSS%20%2F%20TS%20%2F%20HTML-1a1b26?style=for-the-badge&logo=sass&logoColor=2dd4bf" alt="Starbucks" />
           <br/>
-          <span style="font-size: 12px; color: #888;">스타벅스 코리아 공식 웹사이트 시즌 테마 & 메뉴 슬라이더 클론</span>
+          <sub>스타벅스 코리아 공식 웹사이트 시즌 테마 & 메뉴 슬라이더 클론</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/HYUNDAI__CARD-Express%20%2F%20Node.js%20%2F%20JS-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="HYUNDAI_CARD" />
           <br/>
-          <span style="font-size: 12px; color: #888;">현대카드 공식 웹사이트 고정밀 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션)</span>
+          <sub>현대카드 공식 웹사이트 고정밀 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -280,17 +280,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/shinhan__card-HTML%20%2F%20CSS%20%2F%20MockData-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="shinhan_card" />
           <br/>
-          <span style="font-size: 12px; color: #888;">신한카드 메인 페이지 고해상도 클론 (Vercel POST 제한 우회 Mock Data 파이프라인)</span>
+          <sub>신한카드 메인 페이지 고해상도 클론 (Vercel POST 제한 우회 Mock Data 파이프라인)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/POKEMON-Express%20%2F%20Axios%20%2F%20API%20Proxy-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="POKEMON" />
           <br/>
-          <span style="font-size: 12px; color: #888;">포켓몬 코리아 공식 웹사이트 고해상도 리플리카 (Live API 프록시 백엔드 미들웨어)</span>
+          <sub>포켓몬 코리아 공식 웹사이트 고해상도 리플리카 (Live API 프록시 백엔드 미들웨어)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -298,162 +298,134 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/kakaomap-FastAPI%20%2F%20Rust%20WASM%20%2F%20Leaflet-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="kakaomap" />
           <br/>
-          <span style="font-size: 12px; color: #888;">카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화)</span>
+          <sub>카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/KFC-React%20%2F%20Vite%20%2F%20Oxlint-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="KFC" />
           <br/>
-          <span style="font-size: 12px; color: #888;">KFC 딜리버리 및 메뉴 주문 레이아웃 픽셀 단위 정밀 클론 코딩</span>
+          <sub>KFC 딜리버리 및 메뉴 주문 레이아웃 픽셀 단위 정밀 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
       <tr>
         <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/TOSS-Next.js%20%2F%20TS-1a1b26?style=for-the-badge&logo=nextdotjs&logoColor=2dd4bf" alt="TOSS" />
-          <br/>
-          <span style="font-size: 12px; color: #888;">토스 메인 & 금융 상품 소개 페이지 클론 코딩</span>
-          <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
-          <br/><br/>
-          <a href="https://toss-flax.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/themuze.kr-JavaScript%20%2F%20HTML-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="themuze.kr" />
           <br/>
-          <span style="font-size: 12px; color: #888;">더뮤즈엔터테인먼트 공식 웹사이트 고해상도 클론 코딩</span>
+          <sub>더뮤즈엔터테인먼트 공식 웹사이트 고해상도 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
           <a href="https://themuze-kr.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
           </a>
           <br/><br/>
         </td>
-      </tr>
-      <tr>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/blue--ocean-Next.js%20%2F%20TS%20%2F%20Tailwind-1a1b26?style=for-the-badge&logo=nextdotjs&logoColor=2dd4bf" alt="blue-ocean" />
           <br/>
-          <span style="font-size: 12px; color: #888;">비프의 푸른 바다 모험 - AI 인터랙티브 동화책</span>
+          <sub>비프의 푸른 바다 모험 - AI 인터랙티브 동화책</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
           <a href="https://blue-ocean-eight.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
           </a>
           <br/><br/>
         </td>
+      </tr>
+      <tr>
         <td align="center" valign="top" width="50%">
           <a href="https://github.com/xoxoworld/acme">
             <b>acme</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Static Landing Page & Corporate Design</span>
+          <sub>Static Landing Page & Corporate Design</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/acme/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
           </a>
           <br/><br/>
         </td>
-      </tr>
-      <tr>
         <td align="center" valign="top" width="50%">
-          <b>HYUNDAI</b>
+          <img src="https://img.shields.io/badge/HYUNDAI-1a1b26?style=for-the-badge" alt="HYUNDAI" />
           <br/>
-          <span style="font-size: 12px; color: #888;">현대자동차그룹 메인 추천 기능 클론 코딩</span>
+          <sub>현대자동차그룹 메인 추천 기능 클론 코딩</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
+      </tr>
+      <tr>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/SHINSEGAE-Vite%20%2F%20jQuery%20%2F%20TweenMax-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="SHINSEGAE" />
           <br/>
-          <span style="font-size: 12px; color: #888;">신세계백화점 공식 홈페이지 메인 페이지 고해상도 클론 코딩 (VIP 로그인 시뮬레이션)</span>
+          <sub>신세계백화점 공식 홈페이지 메인 페이지 고해상도 클론 코딩 (VIP 로그인 시뮬레이션)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
-      </tr>
-      <tr>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/THE%20HYUNDAI-Vite%20%2F%20HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="THE HYUNDAI" />
           <br/>
-          <span style="font-size: 12px; color: #888;">현대백화점 공식 포털 사이트 정밀 클론 코딩 (Happiness-Sans 폰트 & API 미들웨어)</span>
+          <sub>현대백화점 공식 포털 사이트 정밀 클론 코딩 (Happiness-Sans 폰트 & API 미들웨어)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SCENE--FLIX-HTML%20%2F%20SCSS%20%2F%20JS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="SCENE-FLIX" />
-          <br/>
-          <span style="font-size: 12px; color: #888;">리센느(RESCENE) 팬메이드 아카이브 웹 애플리케이션 (극장식 모달 플레이어 & PWA)</span>
-          <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
       <tr>
         <td align="center" valign="top" width="50%">
-          <!-- Empty for grid balance -->
+          <img src="https://img.shields.io/badge/SCENE--FLIX-HTML%20%2F%20SCSS%20%2F%20JS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="SCENE-FLIX" />
+          <br/>
+          <sub>리센느(RESCENE) 팬메이드 아카이브 웹 애플리케이션 (극장식 모달 플레이어 & PWA)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/Spotify%20Web%20Player-React%2019%20%2F%20TS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="Spotify Web Player" />
           <br/>
-          <span style="font-size: 12px; color: #888;">React 19과 TS 기반 스포티파이 웹 플레이어 클론 코딩 (가사 동기화 & 동적 테마)</span>
+          <sub>React 19과 TS 기반 스포티파이 웹 플레이어 클론 코딩 (가사 동기화 & 동적 테마)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
       <tr>
         <td align="center" valign="top" width="50%">
-          <b>kakaobank_</b>
+          <img src="https://img.shields.io/badge/kakaobank__-HTML%20%2F%20SCSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=sass&logoColor=2dd4bf" alt="kakaobank_" />
           <br/>
-          <span style="font-size: 12px; color: #888;">카카오뱅크 공식 홈페이지 메인 페이지 클론 코딩 (스크롤 감지 & Swiper)</span>
+          <sub>카카오뱅크 공식 홈페이지 메인 페이지 클론 코딩 (스크롤 감지 & Swiper)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/Starfield-HTML%20%2F%20SCSS%20%2F%20Tailwind%20v4-1a1b26?style=for-the-badge&logo=tailwindcss&logoColor=2dd4bf" alt="Starfield" />
           <br/>
-          <span style="font-size: 12px; color: #888;">스타필드 하남 공식 홈페이지 반응형 클론 코딩 (메가 메뉴 & Swiper 3D 카드)</span>
+          <sub>스타필드 하남 공식 홈페이지 반응형 클론 코딩 (메가 메뉴 & Swiper 3D 카드)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
       <tr>
         <td align="center" valign="top" width="50%">
-          <b>slowpage</b>
-          <br/>
-          <span style="font-size: 12px; color: #888;">책과 함께 여유로운 시간을 보내는 공간, 슬로우 페이지 (GSAP 가로 스크롤 & 3D 북 플립)</span>
-          <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
-          <br/><br/>
-          <a href="http://s1.slowpage.shop">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/SBS%20Academy-React%20%2F%20FastAPI%20%2F%20Python-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="SBS Academy" />
           <br/>
-          <span style="font-size: 12px; color: #888;">SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 (React + FastAPI)</span>
+          <sub>SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 (React + FastAPI)</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
+        <td align="center" valign="top" width="50%"></td>
       </tr>
     </table>
   </div>
@@ -470,9 +442,9 @@
             <b>EST_fe_13_3st_Finalproject</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">3rd Team Project (Final) - '깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 (React 19, Supabase, MUI, Emotion, Oxlint)</span>
+          <sub>3rd Team Project (Final) - '깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 (React 19, Supabase, MUI, Emotion, Oxlint)</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://est-fe-13-3st-finalproject.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -484,9 +456,9 @@
             <b>EST_fe_13_2st_project</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">2nd Team Project - ROUNZ (Public Mirror)</span>
+          <sub>2nd Team Project - ROUNZ (Public Mirror)</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/EST_fe_13_2st_project/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -500,9 +472,9 @@
             <b>EST_fe_13_1st_project</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">1st Team Project - EST CAMP (Public Mirror)</span>
+          <sub>1st Team Project - EST CAMP (Public Mirror)</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/EST_fe_13_1st_project/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -512,9 +484,9 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/news--app-Next.js%20%2F%20JS%20%2F%20Tailwind-1a1b26?style=for-the-badge&logo=nextdotjs&logoColor=2dd4bf" alt="news-app" />
           <br/>
-          <span style="font-size: 12px; color: #888;">Bootcamp News App Project</span>
+          <sub>Bootcamp News App Project</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -524,18 +496,16 @@
             <b>EST_shop</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Shopping Cart Practice</span>
+          <sub>Shopping Cart Practice</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/EST_shop/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
           </a>
           <br/><br/>
         </td>
-        <td align="center" valign="top" width="50%">
-          <!-- Empty for grid balance -->
-        </td>
+        <td align="center" valign="top" width="50%"></td>
       </tr>
     </table>
   </div>
@@ -552,9 +522,9 @@
             <b>Basic-Review-Mission-8</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React 19 & Oxlint Linter Review Mission 8</span>
+          <sub>React 19 & Oxlint Linter Review Mission 8</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://basic-review-mission-8.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -566,9 +536,9 @@
             <b>React-Basic-Review-Mission-7-</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Basic Review Mission 7</span>
+          <sub>React Basic Review Mission 7</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://react-basic-review-mission-7-dusky.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -582,9 +552,9 @@
             <b>React-Basic-Mission---5</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Basic Mission 5</span>
+          <sub>React Basic Mission 5</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://react-basic-mission-5.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -596,9 +566,9 @@
             <b>React-Basic-Mission---3</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Basic Mission 3</span>
+          <sub>React Basic Mission 3</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://react-basic-mission-3.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -612,9 +582,9 @@
             <b>React-Basic-Mission---2</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Basic Mission 2</span>
+          <sub>React Basic Mission 2</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://react-basic-mission-2.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -626,9 +596,9 @@
             <b>React-Basic-Mission-1</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Template Mission</span>
+          <sub>React Template Mission</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/React-Basic-Mission-1/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -642,9 +612,9 @@
             <b>map_api</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Kakao Map API Practice</span>
+          <sub>Kakao Map API Practice</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://xoxoworld.github.io/map_api/">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -656,9 +626,9 @@
             <b>openweathermap</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Weather API Practice</span>
+          <sub>Weather API Practice</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -668,9 +638,9 @@
             <b>hooks-starter</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Hooks Study Starter Template</span>
+          <sub>React Hooks Study Starter Template</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -678,9 +648,9 @@
             <b>usestate</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React useState hook state management</span>
+          <sub>React useState hook state management</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -690,9 +660,9 @@
             <b>lifeCycle</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Class Component Lifecycle & useEffect Hook</span>
+          <sub>React Class Component Lifecycle & useEffect Hook</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -700,9 +670,9 @@
             <b>contexAPI</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Context API global state management</span>
+          <sub>React Context API global state management</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -712,9 +682,9 @@
             <b>ajax</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React AJAX data fetching with axios & fetch API</span>
+          <sub>React AJAX data fetching with axios & fetch API</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -722,9 +692,9 @@
             <b>todolist_ls</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Todo List application with LocalStorage persistence</span>
+          <sub>Todo List application with LocalStorage persistence</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -734,9 +704,9 @@
             <b>Router</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React Router navigation & page transitions</span>
+          <sub>React Router navigation & page transitions</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -744,9 +714,9 @@
             <b>Redux</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Redux and global state management</span>
+          <sub>Redux and global state management</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -756,9 +726,9 @@
             <b>swiper</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Swiper library integration in React</span>
+          <sub>Swiper library integration in React</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -766,9 +736,9 @@
             <b>NODEBOX</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">React 19 컴포넌트, State & 이벤트 기초 실습</span>
+          <sub>React 19 컴포넌트, State & 이벤트 기초 실습</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://nodebox-nu.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -789,17 +759,17 @@
         <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/Squarespace--Foundations-Node.js%20%2F%20TS%20%2F%20Python-1a1b26?style=for-the-badge&logo=typescript&logoColor=2dd4bf" alt="Squarespace-Foundations" />
           <br/>
-          <span style="font-size: 12px; color: #888;">Squarespace Foundations 템플릿 모듈 아키텍처 리팩토링</span>
+          <sub>Squarespace Foundations 템플릿 모듈 아키텍처 리팩토링</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
-          <b>web_portfolio_ex</b>
+          <img src="https://img.shields.io/badge/web__portfolio__ex-React%2019%20%2F%20Tailwind%20v4-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="web_portfolio_ex" />
           <br/>
-          <span style="font-size: 12px; color: #888;">React 19 + Tailwind v4 3대 브랜드(ESSENCE LAB, ROM&ND, SERENIQ) 포트폴리오</span>
+          <sub>React 19 + Tailwind v4 3대 브랜드(ESSENCE LAB, ROM&ND, SERENIQ) 포트폴리오</sub>
           <br/>
-          <span style="font-size: 11px; color: #e15554;">🔒 Private Repo</span>
+          <sub>🔒 Private Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -809,9 +779,9 @@
             <b>portfolio-nextjs_supabase</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Next.js & Supabase Portfolio</span>
+          <sub>Next.js & Supabase Portfolio</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://portfolio-nextjs-supabase-tau.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -823,9 +793,9 @@
             <b>portfolio_ex</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Vite React Portfolio</span>
+          <sub>Vite React Portfolio</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
           <a href="https://portfolio-ex-two.vercel.app">
             <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
@@ -839,9 +809,9 @@
             <b>1st-project-ex</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">HTML/CSS Practice</span>
+          <sub>HTML/CSS Practice</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -849,9 +819,9 @@
             <b>20260309</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Daily Coding Archive</span>
+          <sub>Daily Coding Archive</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -861,9 +831,9 @@
             <b>git_ex</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Git Learning Workflow</span>
+          <sub>Git Learning Workflow</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
@@ -871,9 +841,9 @@
             <b>hello_git</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Git Init Check</span>
+          <sub>Git Init Check</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
       </tr>
@@ -883,9 +853,9 @@
             <b>github-readme-stats</b>
           </a>
           <br/>
-          <span style="font-size: 12px; color: #888;">Self-hosted GitHub Readme Stats API on Vercel</span>
+          <sub>Self-hosted GitHub Readme Stats API on Vercel</sub>
           <br/>
-          <span style="font-size: 11px; color: #2e7d32;">🔓 Public Repo</span>
+          <sub>🔓 Public Repo</sub>
           <br/><br/>
         </td>
         <td align="center" valign="top" width="50%">
