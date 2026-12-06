@@ -9,9 +9,9 @@
 
 ## 👤 About Me
 
-안녕하세요, 디테일한 인터랙션과 픽셀 단위의 완결성을 고민하는 프론트엔드 개발자 **xoxo**입니다.
+안녕하세요, 프론트엔드 개발자 **xoxo**입니다.
 
-디자인 시안(Figma)의 정교한 디테일을 왜곡 없이 모던한 마크업과 코드(React 19, Next.js, Tailwind v4, SCSS)로 옮겨내는 것을 좋아합니다. 단순히 작동하는 페이지를 만드는 것을 넘어, 사용자가 직접 만지고 느끼는 프리미엄 디지털 경험과 매끄러운 웹 애니메이션을 만드는 데 집중하고 있습니다.
+Figma 시안을 React · Next.js · Tailwind · SCSS 코드로 옮기고, 그 위에 인터랙션을 더하는 일을 좋아합니다. GSAP 가로 스크롤과 3D 북 플립을 구현한 **slowpage**, OpenAI Vision으로 냉장고 사진 속 식재료를 인식하는 팀 프로젝트 **깃 깔나는 레시피**처럼 — 보기 좋은 화면과 실제로 동작하는 기능을 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
 - **ESTsoft 프론트엔드 13기 수료**: 1차 EST CAMP, 2차 ROUNZ, 파이널 '깃 깔나는 레시피'까지 3차례 팀 프로젝트 완수
@@ -159,6 +159,42 @@
     <table border="0">
       <tr>
         <td align="center" valign="top" width="50%">
+          <img src="https://img.shields.io/badge/kakaomap-FastAPI%20%2F%20Rust%20WASM%20%2F%20Leaflet-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="kakaomap" />
+          <br/>
+          <sub>카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
+        </td>
+        <td align="center" valign="top" width="50%">
+          <img src="https://img.shields.io/badge/HYUNDAI__CARD-Express%20%2F%20Node.js%20%2F%20JS-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="HYUNDAI_CARD" />
+          <br/>
+          <sub>현대카드 공식 웹사이트 고정밀 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" valign="top" width="50%">
+          <img src="https://img.shields.io/badge/POKEMON-Express%20%2F%20Axios%20%2F%20API%20Proxy-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="POKEMON" />
+          <br/>
+          <sub>포켓몬 코리아 공식 웹사이트 고해상도 리플리카 (Live API 프록시 백엔드 미들웨어)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
+        </td>
+        <td align="center" valign="top" width="50%">
+          <img src="https://img.shields.io/badge/shinhan__card-HTML%20%2F%20CSS%20%2F%20MockData-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="shinhan_card" />
+          <br/>
+          <sub>신한카드 메인 페이지 고해상도 클론 (Vercel POST 제한 우회 Mock Data 파이프라인)</sub>
+          <br/>
+          <sub>🔒 Private Repo</sub>
+          <br/><br/>
+        </td>
+      </tr>
+      <tr>
+        <td align="center" valign="top" width="50%">
           <img src="https://img.shields.io/badge/PORSCHE-HTML%20%2F%20Astro%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="PORSCHE" />
           <br/>
           <sub>포르쉐코리아 공식 웹사이트 고정밀 클론 코딩 (PDS & Astro 통합)</sub>
@@ -216,42 +252,6 @@
           <img src="https://img.shields.io/badge/Starbucks-SCSS%20%2F%20TS%20%2F%20HTML-1a1b26?style=for-the-badge&logo=sass&logoColor=2dd4bf" alt="Starbucks" />
           <br/>
           <sub>스타벅스 코리아 공식 웹사이트 시즌 테마 & 메뉴 슬라이더 클론</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/HYUNDAI__CARD-Express%20%2F%20Node.js%20%2F%20JS-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="HYUNDAI_CARD" />
-          <br/>
-          <sub>현대카드 공식 웹사이트 고정밀 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/shinhan__card-HTML%20%2F%20CSS%20%2F%20MockData-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="shinhan_card" />
-          <br/>
-          <sub>신한카드 메인 페이지 고해상도 클론 (Vercel POST 제한 우회 Mock Data 파이프라인)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/POKEMON-Express%20%2F%20Axios%20%2F%20API%20Proxy-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="POKEMON" />
-          <br/>
-          <sub>포켓몬 코리아 공식 웹사이트 고해상도 리플리카 (Live API 프록시 백엔드 미들웨어)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/kakaomap-FastAPI%20%2F%20Rust%20WASM%20%2F%20Leaflet-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="kakaomap" />
-          <br/>
-          <sub>카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화)</sub>
           <br/>
           <sub>🔒 Private Repo</sub>
           <br/><br/>
@@ -392,10 +392,10 @@
       <tr>
         <td align="center" valign="top" width="50%">
           <a href="https://github.com/xoxoworld/EST_fe_13_3st_Finalproject">
-            <b>EST_fe_13_3st_Finalproject</b>
+            <b>FE13 · 3rd Team Project (Final)</b>
           </a>
           <br/>
-          <sub>3rd Team Project (Final) - '깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 (React 19, Supabase, MUI, Emotion, Oxlint)</sub>
+          <sub>'깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 (React 19, Supabase, MUI, Emotion, Oxlint)</sub>
           <br/>
           <sub>🔓 Public Repo</sub>
           <br/><br/>
@@ -406,10 +406,10 @@
         </td>
         <td align="center" valign="top" width="50%">
           <a href="https://github.com/xoxoworld/EST_fe_13_2st_project">
-            <b>EST_fe_13_2st_project</b>
+            <b>FE13 · 2nd Team Project</b>
           </a>
           <br/>
-          <sub>2nd Team Project - ROUNZ (Public Mirror)</sub>
+          <sub>ROUNZ (Public Mirror)</sub>
           <br/>
           <sub>🔓 Public Repo</sub>
           <br/><br/>
@@ -422,10 +422,10 @@
       <tr>
         <td align="center" valign="top" width="50%">
           <a href="https://github.com/xoxoworld/EST_fe_13_1st_project">
-            <b>EST_fe_13_1st_project</b>
+            <b>FE13 · 1st Team Project</b>
           </a>
           <br/>
-          <sub>1st Team Project - EST CAMP (Public Mirror)</sub>
+          <sub>EST CAMP (Public Mirror)</sub>
           <br/>
           <sub>🔓 Public Repo</sub>
           <br/><br/>
