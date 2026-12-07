@@ -890,11 +890,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **2개 커밋** 푸시 — *"Merge pull request #2 from xoxoworld/feat/initial-site"* · *"feat: 오시는 길 지도 · 견적문의 전송 · 숫자 섹션 · 메뉴 확장"* (2026년 12월 6일)
-- 🔀 [**JAYEON-CONSTRUCTION**](https://github.com/xoxoworld/JAYEON-CONSTRUCTION)에 PR [#2](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/pull/2) 오픈 (2026년 12월 6일)
-- 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **2개 커밋** 푸시 — *"Merge pull request #1 from xoxoworld/feat/initial-site"* · *"feat: 자연건축 반응형 홈페이지 1차 퍼블리싱"* (2026년 12월 4일)
-- 🔀 [**JAYEON-CONSTRUCTION**](https://github.com/xoxoworld/JAYEON-CONSTRUCTION)에 PR [#1](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/pull/1) 오픈 (2026년 12월 4일)
-- 🔨 [`JAYEON-CONSTRUCTION`](https://github.com/xoxoworld/JAYEON-CONSTRUCTION/commits)에 **1개 커밋** 푸시 — *"first commit"* (2026년 12월 1일)
+- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **5개 커밋** 푸시 — *"Merge GitHub's initial commit (placeholder README replaced)"* · *"first commit"* · *"docs: README with design decisions, API and local setup"* (2026년 12월 7일)
+- 🔨 [`EST_fe_13_3rd_Finalproject`](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject/commits)에 **4개 커밋** 푸시 — *"Merge pull request #119 from xoxoworld/fix/vision-cart-readme"* · *"docs: Add my contribution section to README"* · *"fix(home): Report photo recognition failures instead of inventi…"* (2026년 12월 7일)
+- 🔀 [**EST_fe_13_3rd_Finalproject**](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject)에 PR [#119](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject/pull/119) 오픈 (2026년 12월 7일)
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **25개 커밋** 푸시 — *"Merge pull request #3 from xoxoworld/docs/demo-link"* · *"docs: Add live demo link to README"* · *"Merge pull request #2 from xoxoworld/fix/stage1-minors"* (2026년 12월 7일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#3](https://github.com/xoxoworld/jayeon-platform/pull/3) 오픈 (2026년 12월 7일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#2](https://github.com/xoxoworld/jayeon-platform/pull/2) 오픈 (2026년 12월 7일)
 
 <!-- END_SECTION:activity -->
 
