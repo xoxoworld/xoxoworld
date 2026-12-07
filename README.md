@@ -31,7 +31,7 @@
     <img src="https://img.shields.io/badge/GitHub-xoxoworld-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
   </a>
   &nbsp;
-  <a href="https://oreumi.notion.site/33bebaa8982b8014b72dde7249f8a910?source=copy_link">
+  <a href="https://square-digestion-18d.notion.site/xoxo-42fc202fe43c8142bbdcdf74ef60424e">
     <img src="https://img.shields.io/badge/Notion-Portfolio-000000?style=flat-square&logo=notion&logoColor=white" alt="Notion Portfolio" />
   </a>
   &nbsp;
