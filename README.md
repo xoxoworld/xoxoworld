@@ -156,7 +156,7 @@
         <br/>
         <img src="https://img.shields.io/badge/JavaScript-1a1b26?style=flat-square&logo=javascript&logoColor=2dd4bf" alt="JavaScript" />
         <br/><br/>
-        <a href="http://s1.slowpage.shop">
+        <a href="https://s1.slowpage.shop">
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
@@ -250,659 +250,100 @@
 
 ## 🚀 Projects & Showcases
 
+대표 프로젝트 외의 작업 전체 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
+
 <details>
-  <summary>🧩 <b>Full-Stack & Backend</b></summary>
-  <br/>
-  <div align="center">
-    <table border="0">
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/jayeon-platform"><b>jayeon-platform</b></a>
-          <br/>
-          <sub>Next.js 16 · Supabase Auth · RLS · Zod · Vitest · Playwright</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/visit-booking-api"><b>visit-booking-api</b></a>
-          <br/>
-          <sub>Express 5 · TypeScript · PostgreSQL · Vitest</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/JAYEON-CONSTRUCTION"><b>JAYEON-CONSTRUCTION</b></a>
-          <br/>
-          <sub>jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 (Vite · SCSS · GSAP)</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SBS%20Academy-React%20%2F%20FastAPI%20%2F%20Python-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="SBS Academy" />
-          <br/>
-          <sub>SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 (React + FastAPI)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-    </table>
-  </div>
+<summary><b>🧩 풀스택 · 백엔드</b> (4)</summary>
+
+| 프로젝트 | 내용 | 기술 | 링크 |
+| --- | --- | --- | --- |
+| jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth / RLS / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
+| visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Vitest | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
+| JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
+| SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
+
 </details>
 
 <details>
-  <summary>💻 <b>Web Clones & Interactive Sites</b></summary>
-  <br/>
-  <div align="center">
-    <table border="0">
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/kakaomap-FastAPI%20%2F%20Rust%20WASM%20%2F%20Leaflet-1a1b26?style=for-the-badge&logo=fastapi&logoColor=2dd4bf" alt="kakaomap" />
-          <br/>
-          <sub>카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/HYUNDAI__CARD-Express%20%2F%20Node.js%20%2F%20JS-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="HYUNDAI_CARD" />
-          <br/>
-          <sub>현대카드 공식 웹사이트 고정밀 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/POKEMON-Express%20%2F%20Axios%20%2F%20API%20Proxy-1a1b26?style=for-the-badge&logo=express&logoColor=2dd4bf" alt="POKEMON" />
-          <br/>
-          <sub>포켓몬 코리아 공식 웹사이트 고해상도 리플리카 (Live API 프록시 백엔드 미들웨어)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/shinhan__card-HTML%20%2F%20CSS%20%2F%20MockData-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="shinhan_card" />
-          <br/>
-          <sub>신한카드 메인 페이지 고해상도 클론 (Vercel POST 제한 우회 Mock Data 파이프라인)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/PORSCHE-HTML%20%2F%20Astro%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="PORSCHE" />
-          <br/>
-          <sub>포르쉐코리아 공식 웹사이트 고정밀 클론 코딩 (PDS & Astro 통합)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/Ferrari-React%20%2F%20Vite%20%2F%20Oxlint-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="Ferrari" />
-          <br/>
-          <sub>페라리 공식 웹사이트 고해상도 비주얼 및 인터랙션 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/COCA__COLA-HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="COCA_COLA" />
-          <br/>
-          <sub>한국 코카-콜라 공식 브랜드 웹사이트 트렌디 레이아웃 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SAMSUNG__CNT-HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="SAMSUNG_CNT" />
-          <br/>
-          <sub>삼성물산 공식 웹사이트 반응형 네비게이션 및 스크롤 인터랙션 클론</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/BMW-HTML%20%2F%20CSS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="BMW" />
-          <br/>
-          <sub>BMW 코리아 공식 홈페이지 메가 메뉴 & 고해상도 그리드 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/apple.com-React%20%2F%20TS%20%2F%20Vite%20%2F%20Router-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="apple.com" />
-          <br/>
-          <sub>애플 코리아 공식 홈페이지 프리미엄 레이아웃 & 네비게이션 클론</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/Starbucks-SCSS%20%2F%20TS%20%2F%20HTML-1a1b26?style=for-the-badge&logo=sass&logoColor=2dd4bf" alt="Starbucks" />
-          <br/>
-          <sub>스타벅스 코리아 공식 웹사이트 시즌 테마 & 메뉴 슬라이더 클론</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/KFC-React%20%2F%20Vite%20%2F%20Oxlint-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="KFC" />
-          <br/>
-          <sub>KFC 딜리버리 및 메뉴 주문 레이아웃 픽셀 단위 정밀 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/themuze.kr-JavaScript%20%2F%20HTML-1a1b26?style=for-the-badge&logo=javascript&logoColor=2dd4bf" alt="themuze.kr" />
-          <br/>
-          <sub>더뮤즈엔터테인먼트 공식 웹사이트 고해상도 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-          <a href="https://themuze-kr.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/blue--ocean-Next.js%20%2F%20TS%20%2F%20Tailwind-1a1b26?style=for-the-badge&logo=nextdotjs&logoColor=2dd4bf" alt="blue-ocean" />
-          <br/>
-          <sub>비프의 푸른 바다 모험 - AI 인터랙티브 동화책</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-          <a href="https://blue-ocean-eight.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/acme">
-            <b>acme</b>
-          </a>
-          <br/>
-          <sub>Static Landing Page & Corporate Design</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/acme/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/HYUNDAI-1a1b26?style=for-the-badge" alt="HYUNDAI" />
-          <br/>
-          <sub>현대자동차그룹 메인 추천 기능 클론 코딩</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SHINSEGAE-Vite%20%2F%20jQuery%20%2F%20TweenMax-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="SHINSEGAE" />
-          <br/>
-          <sub>신세계백화점 공식 홈페이지 메인 페이지 고해상도 클론 코딩 (VIP 로그인 시뮬레이션)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/THE%20HYUNDAI-Vite%20%2F%20HTML%20%2F%20CSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="THE HYUNDAI" />
-          <br/>
-          <sub>현대백화점 공식 포털 사이트 정밀 클론 코딩 (Happiness-Sans 폰트 & API 미들웨어)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/SCENE--FLIX-HTML%20%2F%20SCSS%20%2F%20JS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=vite&logoColor=2dd4bf" alt="SCENE-FLIX" />
-          <br/>
-          <sub>리센느(RESCENE) 팬메이드 아카이브 웹 애플리케이션 (극장식 모달 플레이어 & PWA)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/Spotify%20Web%20Player-React%2019%20%2F%20TS%20%2F%20Vite-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="Spotify Web Player" />
-          <br/>
-          <sub>React 19과 TS 기반 스포티파이 웹 플레이어 클론 코딩 (가사 동기화 & 동적 테마)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/kakaobank__-HTML%20%2F%20SCSS%20%2F%20JS-1a1b26?style=for-the-badge&logo=sass&logoColor=2dd4bf" alt="kakaobank_" />
-          <br/>
-          <sub>카카오뱅크 공식 홈페이지 메인 페이지 클론 코딩 (스크롤 감지 & Swiper)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/Starfield-HTML%20%2F%20SCSS%20%2F%20Tailwind%20v4-1a1b26?style=for-the-badge&logo=tailwindcss&logoColor=2dd4bf" alt="Starfield" />
-          <br/>
-          <sub>스타필드 하남 공식 홈페이지 반응형 클론 코딩 (메가 메뉴 & Swiper 3D 카드)</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-    </table>
-  </div>
+<summary><b>💻 웹 클론 · 인터랙티브 사이트</b> (22)</summary>
+
+| 프로젝트 | 내용 | 기술 | 링크 |
+| --- | --- | --- | --- |
+| kakaomap | 카카오맵 클론 코딩 (Rust Wasm Dijkstra 경로 최단 연산 고도화) | FastAPI / Rust WASM / Leaflet | 비공개 |
+| HYUNDAI_CARD | 현대카드 공식 웹사이트 클론 (Express 혜택 API & 인터랙티브 카드 시뮬레이션) | Express / Node.js / JS | 비공개 |
+| POKEMON | 포켓몬 코리아 공식 웹사이트 리플리카 (Live API 프록시 백엔드 미들웨어) | Express / Axios / API Proxy | 비공개 |
+| shinhan_card | 신한카드 메인 페이지 클론 (Vercel POST 제한 우회 Mock Data 파이프라인) | HTML / CSS / MockData | 비공개 |
+| PORSCHE | 포르쉐코리아 공식 웹사이트 클론 코딩 (PDS & Astro 통합) | HTML / Astro / Vite | 비공개 |
+| Ferrari | 페라리 공식 웹사이트 비주얼 및 인터랙션 클론 코딩 | React / Vite / Oxlint | 비공개 |
+| COCA_COLA | 한국 코카-콜라 공식 브랜드 웹사이트 레이아웃 클론 코딩 | HTML / CSS / JS | 비공개 |
+| SAMSUNG_CNT | 삼성물산 공식 웹사이트 반응형 네비게이션 및 스크롤 인터랙션 클론 | HTML / CSS / JS | 비공개 |
+| BMW | BMW 코리아 공식 홈페이지 메가 메뉴 & 그리드 클론 코딩 | HTML / CSS / Vite | 비공개 |
+| apple.com | 애플 코리아 공식 홈페이지 레이아웃 & 네비게이션 클론 | React / TS / Vite / Router | 비공개 |
+| Starbucks | 스타벅스 코리아 공식 웹사이트 시즌 테마 & 메뉴 슬라이더 클론 | SCSS / TS / HTML | 비공개 |
+| KFC | KFC 딜리버리 및 메뉴 주문 레이아웃 클론 코딩 | React / Vite / Oxlint | 비공개 |
+| themuze.kr | 더뮤즈엔터테인먼트 공식 웹사이트 클론 코딩 | JavaScript / HTML | [데모](https://themuze-kr.vercel.app) (비공개) |
+| blue-ocean | 비프의 푸른 바다 모험 - AI 인터랙티브 동화책 | Next.js / TS / Tailwind | [데모](https://blue-ocean-eight.vercel.app) (비공개) |
+| acme | Static Landing Page & Corporate Design | — | [코드](https://github.com/xoxoworld/acme) · [데모](https://xoxoworld.github.io/acme/) |
+| HYUNDAI | 현대자동차그룹 메인 추천 기능 클론 코딩 | — | 비공개 |
+| SHINSEGAE | 신세계백화점 공식 홈페이지 메인 페이지 클론 코딩 (VIP 로그인 시뮬레이션) | Vite / jQuery / TweenMax | 비공개 |
+| THE HYUNDAI | 현대백화점 공식 포털 사이트 클론 코딩 (Happiness-Sans 폰트 & API 미들웨어) | Vite / HTML / CSS / JS | 비공개 |
+| SCENE-FLIX | 리센느(RESCENE) 팬메이드 아카이브 웹 애플리케이션 (극장식 모달 플레이어 & PWA) | HTML / SCSS / JS / Vite | 비공개 |
+| Spotify Web Player | React 19과 TS 기반 스포티파이 웹 플레이어 클론 코딩 (가사 동기화 & 동적 테마) | React 19 / TS / Vite | 비공개 |
+| kakaobank | 카카오뱅크 공식 홈페이지 메인 페이지 클론 코딩 (스크롤 감지 & Swiper) | HTML / SCSS / JS | 비공개 |
+| Starfield | 스타필드 하남 공식 홈페이지 반응형 클론 코딩 (메가 메뉴 & Swiper 3D 카드) | HTML / SCSS / Tailwind v4 | 비공개 |
+
 </details>
 
 <details>
-  <summary>🎓 <b>ESTsoft Frontend Bootcamp (FE 13) Projects</b></summary>
-  <br/>
-  <div align="center">
-    <table border="0">
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
-            <b>FE13 · 3rd Team Project (Final)</b>
-          </a>
-          <br/>
-          <sub>'깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 (React 19, Supabase, MUI, Emotion, Oxlint)</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://est-fe-13-3st-finalproject.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_fe_13_2nd_project">
-            <b>FE13 · 2nd Team Project</b>
-          </a>
-          <br/>
-          <sub>ROUNZ (Public Mirror)</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/EST_fe_13_2nd_project/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_fe_13_1st_project">
-            <b>FE13 · 1st Team Project</b>
-          </a>
-          <br/>
-          <sub>EST CAMP (Public Mirror)</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/EST_fe_13_1st_project/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/news--app-Next.js%20%2F%20JS%20%2F%20Tailwind-1a1b26?style=for-the-badge&logo=nextdotjs&logoColor=2dd4bf" alt="news-app" />
-          <br/>
-          <sub>Bootcamp News App Project</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/EST_shop">
-            <b>EST_shop</b>
-          </a>
-          <br/>
-          <sub>Shopping Cart Practice</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/EST_shop/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%"></td>
-      </tr>
-    </table>
-  </div>
+<summary><b>🎓 ESTsoft 프론트엔드 13기 프로젝트</b> (5)</summary>
+
+| 프로젝트 | 내용 | 기술 | 링크 |
+| --- | --- | --- | --- |
+| FE13 · 3rd Team Project (Final) | '깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 | React 19 / Supabase / MUI / Emotion / Oxlint | [코드](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject) · [데모](https://est-fe-13-3st-finalproject.vercel.app) |
+| FE13 · 2nd Team Project | ROUNZ (팀 저장소 공개 미러) | — | [코드](https://github.com/xoxoworld/EST_fe_13_2nd_project) · [데모](https://xoxoworld.github.io/EST_fe_13_2nd_project/) |
+| FE13 · 1st Team Project | EST CAMP (팀 저장소 공개 미러) | — | [코드](https://github.com/xoxoworld/EST_fe_13_1st_project) · [데모](https://xoxoworld.github.io/EST_fe_13_1st_project/) |
+| news-app | Bootcamp News App Project | Next.js / JS / Tailwind | 비공개 |
+| EST_shop | Shopping Cart Practice | — | [코드](https://github.com/xoxoworld/EST_shop) · [데모](https://xoxoworld.github.io/EST_shop/) |
+
 </details>
 
 <details>
-  <summary>🧪 <b>React & API Labs Archive</b></summary>
-  <br/>
-  <div align="center">
-    <table border="0">
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/Basic-Review-Mission-8">
-            <b>Basic-Review-Mission-8</b>
-          </a>
-          <br/>
-          <sub>React 19 & Oxlint Linter Review Mission 8</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://basic-review-mission-8.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/React-Basic-Review-Mission-7-">
-            <b>React-Basic-Review-Mission-7-</b>
-          </a>
-          <br/>
-          <sub>React Basic Review Mission 7</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://react-basic-review-mission-7-dusky.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/React-Basic-Mission---5">
-            <b>React-Basic-Mission---5</b>
-          </a>
-          <br/>
-          <sub>React Basic Mission 5</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://react-basic-mission-5.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/React-Basic-Mission---3">
-            <b>React-Basic-Mission---3</b>
-          </a>
-          <br/>
-          <sub>React Basic Mission 3</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://react-basic-mission-3.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/React-Basic-Mission---2">
-            <b>React-Basic-Mission---2</b>
-          </a>
-          <br/>
-          <sub>React Basic Mission 2</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://react-basic-mission-2.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/React-Basic-Mission-1">
-            <b>React-Basic-Mission-1</b>
-          </a>
-          <br/>
-          <sub>React Template Mission</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/React-Basic-Mission-1/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/map_api">
-            <b>map_api</b>
-          </a>
-          <br/>
-          <sub>Kakao Map API Practice</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://xoxoworld.github.io/map_api/">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/openweathermap">
-            <b>openweathermap</b>
-          </a>
-          <br/>
-          <sub>Weather API Practice</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/hooks-starter">
-            <b>hooks-starter</b>
-          </a>
-          <br/>
-          <sub>React Hooks Study Starter Template</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/usestate">
-            <b>usestate</b>
-          </a>
-          <br/>
-          <sub>React useState hook state management</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/lifeCycle">
-            <b>lifeCycle</b>
-          </a>
-          <br/>
-          <sub>React Class Component Lifecycle & useEffect Hook</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/contexAPI">
-            <b>contexAPI</b>
-          </a>
-          <br/>
-          <sub>React Context API global state management</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/ajax">
-            <b>ajax</b>
-          </a>
-          <br/>
-          <sub>React AJAX data fetching with axios & fetch API</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/todolist_ls">
-            <b>todolist_ls</b>
-          </a>
-          <br/>
-          <sub>Todo List application with LocalStorage persistence</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/Router">
-            <b>Router</b>
-          </a>
-          <br/>
-          <sub>React Router navigation & page transitions</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/Redux">
-            <b>Redux</b>
-          </a>
-          <br/>
-          <sub>Redux and global state management</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/swiper">
-            <b>swiper</b>
-          </a>
-          <br/>
-          <sub>Swiper library integration in React</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/NODEBOX">
-            <b>NODEBOX</b>
-          </a>
-          <br/>
-          <sub>React 19 컴포넌트, State & 이벤트 기초 실습</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://nodebox-nu.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-    </table>
-  </div>
+<summary><b>🧪 React · API 실습</b> (18)</summary>
+
+| 저장소 | 내용 | 링크 |
+| --- | --- | --- |
+| Basic-Review-Mission-8 | React 19 & Oxlint Linter Review Mission 8 | [코드](https://github.com/xoxoworld/Basic-Review-Mission-8) · [데모](https://basic-review-mission-8.vercel.app) |
+| React-Basic-Review-Mission-7- | React Basic Review Mission 7 | [코드](https://github.com/xoxoworld/React-Basic-Review-Mission-7-) · [데모](https://react-basic-review-mission-7-dusky.vercel.app) |
+| React-Basic-Mission---5 | React Basic Mission 5 | [코드](https://github.com/xoxoworld/React-Basic-Mission---5) · [데모](https://react-basic-mission-5.vercel.app) |
+| React-Basic-Mission---3 | React Basic Mission 3 | [코드](https://github.com/xoxoworld/React-Basic-Mission---3) · [데모](https://react-basic-mission-3.vercel.app) |
+| React-Basic-Mission---2 | React Basic Mission 2 | [코드](https://github.com/xoxoworld/React-Basic-Mission---2) · [데모](https://react-basic-mission-2.vercel.app) |
+| React-Basic-Mission-1 | React Template Mission | [코드](https://github.com/xoxoworld/React-Basic-Mission-1) · [데모](https://xoxoworld.github.io/React-Basic-Mission-1/) |
+| map_api | Kakao Map API Practice | [코드](https://github.com/xoxoworld/map_api) · [데모](https://xoxoworld.github.io/map_api/) |
+| openweathermap | Weather API Practice | [코드](https://github.com/xoxoworld/openweathermap) |
+| hooks-starter | React Hooks Study Starter Template | [코드](https://github.com/xoxoworld/hooks-starter) |
+| usestate | React useState hook state management | [코드](https://github.com/xoxoworld/usestate) |
+| lifeCycle | React Class Component Lifecycle & useEffect Hook | [코드](https://github.com/xoxoworld/lifeCycle) |
+| contexAPI | React Context API global state management | [코드](https://github.com/xoxoworld/contexAPI) |
+| ajax | React AJAX data fetching with axios & fetch API | [코드](https://github.com/xoxoworld/ajax) |
+| todolist_ls | Todo List application with LocalStorage persistence | [코드](https://github.com/xoxoworld/todolist_ls) |
+| Router | React Router navigation & page transitions | [코드](https://github.com/xoxoworld/Router) |
+| Redux | Redux and global state management | [코드](https://github.com/xoxoworld/Redux) |
+| swiper | Swiper library integration in React | [코드](https://github.com/xoxoworld/swiper) |
+| NODEBOX | React 19 컴포넌트, State & 이벤트 기초 실습 | [코드](https://github.com/xoxoworld/NODEBOX) · [데모](https://nodebox-nu.vercel.app) |
+
 </details>
 
 <details>
-  <summary>📂 <b>Portfolio Sandbox & Architecture Lab</b></summary>
-  <br/>
-  <div align="center">
-    <table border="0">
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/Squarespace--Foundations-Node.js%20%2F%20TS%20%2F%20Python-1a1b26?style=for-the-badge&logo=typescript&logoColor=2dd4bf" alt="Squarespace-Foundations" />
-          <br/>
-          <sub>Squarespace Foundations 템플릿 모듈 아키텍처 리팩토링</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <img src="https://img.shields.io/badge/web__portfolio__ex-React%2019%20%2F%20Tailwind%20v4-1a1b26?style=for-the-badge&logo=react&logoColor=2dd4bf" alt="web_portfolio_ex" />
-          <br/>
-          <sub>React 19 + Tailwind v4 3대 브랜드(ESSENCE LAB, ROM&ND, SERENIQ) 포트폴리오</sub>
-          <br/>
-          <sub>🔒 Private Repo</sub>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/portfolio-nextjs_supabase">
-            <b>portfolio-nextjs_supabase</b>
-          </a>
-          <br/>
-          <sub>Next.js & Supabase Portfolio</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://portfolio-nextjs-supabase-tau.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/portfolio_ex">
-            <b>portfolio_ex</b>
-          </a>
-          <br/>
-          <sub>Vite React Portfolio</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-          <a href="https://portfolio-ex-two.vercel.app">
-            <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Demo" />
-          </a>
-          <br/><br/>
-        </td>
-      </tr>
-      <tr>
-        <td align="center" valign="top" width="50%">
-          <a href="https://github.com/xoxoworld/1st-project-ex">
-            <b>1st-project-ex</b>
-          </a>
-          <br/>
-          <sub>HTML/CSS Practice</sub>
-          <br/>
-          <sub>🔓 Public Repo</sub>
-          <br/><br/>
-        </td>
-        <td align="center" valign="top" width="50%"></td>
-      </tr>
-    </table>
-  </div>
+<summary><b>📂 포트폴리오 · 템플릿 실험</b> (5)</summary>
+
+| 프로젝트 | 내용 | 기술 | 링크 |
+| --- | --- | --- | --- |
+| Squarespace-Foundations | Squarespace Foundations 템플릿 모듈 아키텍처 리팩토링 | Node.js / TS / Python | 비공개 |
+| web_portfolio_ex | React 19 + Tailwind v4 3대 브랜드(ESSENCE LAB, ROM&ND, SERENIQ) 포트폴리오 | React 19 / Tailwind v4 | 비공개 |
+| portfolio-nextjs_supabase | Next.js & Supabase Portfolio | — | [코드](https://github.com/xoxoworld/portfolio-nextjs_supabase) · [데모](https://portfolio-nextjs-supabase-tau.vercel.app) |
+| portfolio_ex | Vite React Portfolio | — | [코드](https://github.com/xoxoworld/portfolio_ex) · [데모](https://portfolio-ex-two.vercel.app) |
+| 1st-project-ex | HTML/CSS Practice | — | [코드](https://github.com/xoxoworld/1st-project-ex) |
+
 </details>
 
 ---
