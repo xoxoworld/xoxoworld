@@ -14,7 +14,7 @@
 프론트엔드에서 출발해 화면 뒤의 데이터 · 권한 · API까지 직접 설계하고 테스트하는 쪽으로 범위를 넓혀 왔습니다. 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase**로 다시 만든 **jayeon-platform**, 동시에 들어오는 예약 요청을 DB 제약으로 막는 **Express + PostgreSQL** 예약 API **visit-booking-api**처럼 — 보기 좋은 화면과 믿을 수 있는 서버를 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
-- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Storage). `"use cache"`와 캐시 태그, DB 장애 시에도 페이지가 렌더되는 구조, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행
+- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행
 - **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, JWT 관리자 인증, 같은 테스트를 실제 PostgreSQL 17에서도 실행
 - **ESTsoft 프론트엔드 13기 수료**: 3차례 팀 프로젝트 완수. 파이널 '깃 깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식(Edge Functions로 키 격리) · 스마트 장보기 담당
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
@@ -52,7 +52,7 @@
         <br/>
         <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
         <br/>
-        <sub>캐시 태그 · RLS · 장애에도 렌더되는 페이지 · 단위/통합/E2E CI</sub>
+        <sub>견적문의 API · 관리자 문의 관리 · 역할별 RLS · 단위/통합/E2E CI</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
@@ -63,6 +63,9 @@
         <br/><br/>
         <a href="https://jayeon-platform.vercel.app">
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <a href="https://jayeon-platform.vercel.app/admin">
+          <img src="https://img.shields.io/badge/Admin_Demo-🔑-2dd4bf?style=flat-square" alt="Admin Demo" />
         </a>
         <br/>
         <sub>🔓 Public Repo · 원본 <a href="https://github.com/xoxoworld/JAYEON-CONSTRUCTION">정적 사이트</a></sub>
@@ -238,7 +241,7 @@
         <td align="center" valign="top" width="50%">
           <a href="https://github.com/xoxoworld/jayeon-platform"><b>jayeon-platform</b></a>
           <br/>
-          <sub>Next.js 16 · Supabase · RLS · Vitest · Playwright</sub>
+          <sub>Next.js 16 · Supabase Auth · RLS · Zod · Vitest · Playwright</sub>
           <br/>
           <sub>🔓 Public Repo</sub>
           <br/><br/>
