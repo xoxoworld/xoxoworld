@@ -911,12 +911,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **5개 커밋** 푸시 — *"Merge GitHub's initial commit (placeholder README replaced)"* · *"first commit"* · *"docs: README with design decisions, API and local setup"* (2026년 12월 7일)
-- 🔨 [`EST_fe_13_3rd_Finalproject`](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject/commits)에 **4개 커밋** 푸시 — *"Merge pull request #119 from xoxoworld/fix/vision-cart-readme"* · *"docs: Add my contribution section to README"* · *"fix(home): Report photo recognition failures instead of inventi…"* (2026년 12월 7일)
-- 🔀 [**EST_fe_13_3rd_Finalproject**](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject)에 PR [#119](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject/pull/119) 오픈 (2026년 12월 7일)
-- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **25개 커밋** 푸시 — *"Merge pull request #3 from xoxoworld/docs/demo-link"* · *"docs: Add live demo link to README"* · *"Merge pull request #2 from xoxoworld/fix/stage1-minors"* (2026년 12월 7일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#3](https://github.com/xoxoworld/jayeon-platform/pull/3) 오픈 (2026년 12월 7일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#2](https://github.com/xoxoworld/jayeon-platform/pull/2) 오픈 (2026년 12월 7일)
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **18개 커밋** 푸시 — *"Merge pull request #8 from xoxoworld/fix/visit-stale-error"* · *"fix(visit): Clear the error message when another date or time i…"* · *"Merge pull request #7 from xoxoworld/fix/visit-validation-detai…"* (2026년 12월 8일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#8](https://github.com/xoxoworld/jayeon-platform/pull/8) 오픈 (2026년 12월 8일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#7](https://github.com/xoxoworld/jayeon-platform/pull/7) 오픈 (2026년 12월 8일)
+- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **10개 커밋** 푸시 — *"Merge pull request #4 from xoxoworld/feat/demo-reset"* · *"ci: Reset the public demo daily and keep the API awake by day"* · *"feat: Add daily demo reset (bookings cleared, slots refilled in…"* (2026년 12월 8일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#6](https://github.com/xoxoworld/jayeon-platform/pull/6) 오픈 (2026년 12월 8일)
+- 🔀 [**visit-booking-api**](https://github.com/xoxoworld/visit-booking-api)에 PR [#4](https://github.com/xoxoworld/visit-booking-api/pull/4) 오픈 (2026년 12월 8일)
 
 <!-- END_SECTION:activity -->
 
