@@ -176,6 +176,7 @@
 - [**동시에 들어온 예약 10개 중 1개만 성공시키기**](https://velog.io/@xoxoworld/%EB%8F%99%EC%8B%9C%EC%97%90-%EB%93%A4%EC%96%B4%EC%98%A8-%EC%98%88%EC%95%BD-10%EA%B0%9C-%EC%A4%91-1%EA%B0%9C%EB%A7%8C-%EC%84%B1%EA%B3%B5%EC%8B%9C%ED%82%A4%EA%B8%B0-%EB%B6%80%EB%B6%84-%EC%9C%A0%EB%8B%88%ED%81%AC-%EC%9D%B8%EB%8D%B1%EC%8A%A4%EC%99%80-%EB%A9%B1%EB%93%B1%EC%84%B1-%ED%82%A4) — 부분 유니크 인덱스와 멱등성 키로 중복 예약을 DB에서 차단
 - [**RLS 정책을 만들었는데 permission denied**](https://velog.io/@xoxoworld/RLS-%EC%A0%95%EC%B1%85%EC%9D%84-%EB%A7%8C%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0-permission-denied-Supabase%EC%97%90%EC%84%9C-RLS%EC%99%80-GRANT%EB%8A%94-%EB%8B%A4%EB%A5%B8-%EB%AC%B8%EC%9D%B4%EB%8B%A4) — RLS는 "어떤 행", GRANT는 "어떤 동작" — 환경마다 다른 기본 권한에 기대지 않기
 - [**E2E는 통과했는데 예약 완료 화면이 안 보였다**](https://velog.io/@xoxoworld/E2E%EB%8A%94-%ED%86%B5%EA%B3%BC%ED%96%88%EB%8A%94%EB%8D%B0-%EC%98%88%EC%95%BD-%EC%99%84%EB%A3%8C-%ED%99%94%EB%A9%B4%EC%9D%B4-%EC%95%88-%EB%B3%B4%EC%98%80%EB%8B%A4-%EC%8A%A4%ED%81%AC%EB%A1%A4-%EB%93%B1%EC%9E%A5-%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%EA%B3%BC-toBeVisible%EC%9D%98-%ED%95%A8%EC%A0%95) — 스크롤 등장 애니메이션과 `toBeVisible`이 `opacity: 0`을 놓친 이유
+- [**다른 서비스의 로그인을 믿는 법**](https://velog.io/@xoxoworld/%EB%8B%A4%EB%A5%B8-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9D%84-%EB%AF%BF%EB%8A%94-%EB%B2%95-%EB%B9%84%EB%B0%80%EA%B0%92-%EA%B3%B5%EC%9C%A0-%EC%97%86%EC%9D%B4-Supabase-%ED%86%A0%ED%81%B0%EC%9D%84-JWKS%EB%A1%9C-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0) — 비밀값 공유 없이 Supabase 토큰을 JWKS(ES256)로 검증하고, Custom Access Token Hook으로 역할 전달
 
 ---
 
