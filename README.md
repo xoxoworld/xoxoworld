@@ -14,8 +14,8 @@
 프론트엔드에서 출발해 화면 뒤의 데이터 · 권한 · API까지 직접 설계하고 테스트하는 쪽으로 범위를 넓혀 왔습니다. 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase**로 다시 만든 **jayeon-platform**, 동시에 들어오는 예약 요청을 DB 제약으로 막는 **Express + PostgreSQL** 예약 API **visit-booking-api**처럼 — 보기 좋은 화면과 믿을 수 있는 서버를 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
-- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. 방문 예약 화면은 따로 배포한 visit-booking-api를 브라우저에서 직접 호출(CORS · 콜드 스타트 안내 · 멱등성 키로 재시도 시 중복 예약 방지)
-- **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, JWT 관리자 인증, 같은 테스트를 실제 PostgreSQL 17에서도 실행. **Render + Neon에 배포**해 jayeon-platform이 실제로 사용하며, Cloudflare · Render 프록시 체인을 실측해 요청 횟수 제한이 진짜 클라이언트 IP를 보도록 고치고, GitHub Actions로 매일 데모 초기화
+- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. 방문 예약 화면은 따로 배포한 visit-booking-api를 브라우저에서 직접 호출(CORS · 콜드 스타트 안내 · 멱등성 키로 재시도 시 중복 예약 방지)하고, 관리자 화면에서는 직원의 Supabase 로그인 토큰을 서버에서 API로 전달해 방문 예약 · 예약 가능 시간을 관리 (Custom Access Token Hook으로 역할을 토큰에 넣음)
+- **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, 자체 JWT 로그인과 함께 jayeon-platform의 **Supabase 로그인 토큰을 JWKS(ES256)로 직접 검증**해 역할별 권한 적용(공유 비밀값 없음, 데모 역할은 시드 데이터만), 같은 테스트를 실제 PostgreSQL 17에서도 실행. **Render + Neon에 배포**해 jayeon-platform이 실제로 사용하며, Cloudflare · Render 프록시 체인을 실측해 요청 횟수 제한이 진짜 클라이언트 IP를 보도록 고치고, GitHub Actions로 매일 데모 초기화
 - **ESTsoft 프론트엔드 13기 수료**: 3차례 팀 프로젝트 완수. 파이널 '깃 깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식(Edge Functions로 키 격리) · 스마트 장보기 담당
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
@@ -56,7 +56,7 @@
         <br/>
         <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
         <br/>
-        <sub>견적문의 API · 관리자 문의 관리 · 역할별 RLS · 방문 예약(외부 API 연동) · 단위/통합/E2E CI</sub>
+        <sub>견적문의 API · 관리자 문의 · 방문 예약 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
@@ -81,7 +81,7 @@
         <br/>
         <sub>건설사 현장 방문 견적 예약 REST API · 개인</sub>
         <br/>
-        <sub>DB 제약으로 동시 중복 예약 차단 · 멱등성 키 · JWT · CORS · Render + Neon 배포</sub>
+        <sub>DB 제약으로 동시 중복 예약 차단 · 멱등성 키 · Supabase 토큰 JWKS 검증 · Render + Neon 배포</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=2dd4bf" alt="Node.js" />
         <img src="https://img.shields.io/badge/Express%205-1a1b26?style=flat-square&logo=express&logoColor=2dd4bf" alt="Express 5" />
