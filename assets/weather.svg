@@ -44,7 +44,7 @@
   <text x="40" y="160" font-size="66">🌧️</text>
   <text class="ui" x="132" y="164" font-size="56" font-weight="800" fill="#ffffff">7°</text>
   <text class="ui" x="252" y="150" font-size="22" font-weight="600" fill="#c0caf5">약한 비</text>
-  <text class="ui" x="252" y="176" font-size="13" fill="#7aa2f7">체감 5° · 습도 91% · 바람 6.0 m/s</text>
+  <text class="ui" x="252" y="176" font-size="13" fill="#7aa2f7">체감 4° · 습도 73% · 바람 7.9 m/s</text>
 
   <!-- stats -->
   <line x1="466" y1="86" x2="466" y2="176" stroke="#2ac3de" stroke-opacity="0.18"/>
