@@ -206,6 +206,7 @@
   <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Zod-1a1b26?style=flat-square&logo=zod&logoColor=3E67B1" alt="Zod" />
   <img src="https://img.shields.io/badge/JWT-1a1b26?style=flat-square&logo=jsonwebtokens&logoColor=FFFFFF" alt="JWT" />
+  <img src="https://img.shields.io/badge/Resend-1a1b26?style=flat-square&logo=resend&logoColor=FFFFFF" alt="Resend" />
 </p>
 
 #### Test · CI/CD · Deploy
@@ -216,6 +217,8 @@
   <img src="https://img.shields.io/badge/Testing%20Library-1a1b26?style=flat-square&logo=testinglibrary&logoColor=E33332" alt="Testing Library" />
   <img src="https://img.shields.io/badge/GitHub%20Actions-1a1b26?style=flat-square&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" />
   <img src="https://img.shields.io/badge/Vercel-1a1b26?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Render-1a1b26?style=flat-square&logo=render&logoColor=FFFFFF" alt="Render" />
+  <img src="https://img.shields.io/badge/Neon-1a1b26?style=flat-square&logo=neon&logoColor=00E599" alt="Neon" />
   <img src="https://img.shields.io/badge/Git-1a1b26?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
 </p>
 
@@ -260,7 +263,7 @@
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth / RLS / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
-| visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Vitest | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
+| visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
