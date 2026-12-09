@@ -357,12 +357,12 @@
 
 <!-- START_SECTION:activity -->
 
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **13개 커밋** 푸시 — *"Merge pull request #14 from xoxoworld/feat/stage4-faq-settings"* · *"fix: Stage 4 final review fixes (isolation tests, UI messages, …"* · *"docs: Correct README ER and RLS roles for works and faqs"* (2026년 12월 10일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#14](https://github.com/xoxoworld/jayeon-platform/pull/14) 오픈 (2026년 12월 10일)
+- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **2개 커밋** 푸시 — *"Merge pull request #9 from xoxoworld/feat/claim-token"* · *"feat: Guard outbox writes with a random claim token"* (2026년 12월 10일)
+- 🔀 [**visit-booking-api**](https://github.com/xoxoworld/visit-booking-api)에 PR [#9](https://github.com/xoxoworld/visit-booking-api/pull/9) 오픈 (2026년 12월 10일)
 - 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **40개 커밋** 푸시 — *"Merge pull request #13 from xoxoworld/feat/works-cms"* · *"fix(works): Cap demo pending uploads and pre-check the upload q…"* · *"fix(works): Make work titles optional; README deploy notes"* (2026년 12월 9일)
 - 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#13](https://github.com/xoxoworld/jayeon-platform/pull/13) 오픈 (2026년 12월 9일)
-- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **23개 커밋** 푸시 — *"Merge pull request #8 from xoxoworld/fix/summary-pending"* · *"fix: Count all waiting notifications in the admin summary"* · *"Merge pull request #7 from xoxoworld/feat/booking-notifications"* (2026년 12월 9일)
-- 🔀 [**visit-booking-api**](https://github.com/xoxoworld/visit-booking-api)에 PR [#8](https://github.com/xoxoworld/visit-booking-api/pull/8) 오픈 (2026년 12월 9일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#12](https://github.com/xoxoworld/jayeon-platform/pull/12) 오픈 (2026년 12월 9일)
-- 🔀 [**visit-booking-api**](https://github.com/xoxoworld/visit-booking-api)에 PR [#7](https://github.com/xoxoworld/visit-booking-api/pull/7) 오픈 (2026년 12월 9일)
 
 <!-- END_SECTION:activity -->
 
