@@ -14,7 +14,7 @@
 프론트엔드에서 출발해 화면 뒤의 데이터 · 권한 · API까지 직접 설계하고 테스트하는 쪽으로 범위를 넓혀 왔습니다. 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase**로 다시 만든 **jayeon-platform**, 동시에 들어오는 예약 요청을 DB 제약으로 막는 **Express + PostgreSQL** 예약 API **visit-booking-api**처럼 — 보기 좋은 화면과 믿을 수 있는 서버를 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
-- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. 방문 예약 화면은 따로 배포한 visit-booking-api를 브라우저에서 직접 호출(CORS · 콜드 스타트 안내 · 멱등성 키로 재시도 시 중복 예약 방지)하고, 관리자 화면에서는 직원의 Supabase 로그인 토큰을 서버에서 API로 전달해 방문 예약 · 예약 가능 시간을 관리 (Custom Access Token Hook으로 역할을 토큰에 넣음), 예약 목록에서 예약별 알림 발송 상태와 오늘 알림 현황을 함께 확인
+- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. 방문 예약 화면은 따로 배포한 visit-booking-api를 브라우저에서 직접 호출(CORS · 콜드 스타트 안내 · 멱등성 키로 재시도 시 중복 예약 방지)하고, 관리자 화면에서는 직원의 Supabase 로그인 토큰을 서버에서 API로 전달해 방문 예약 · 예약 가능 시간을 관리 (Custom Access Token Hook으로 역할을 토큰에 넣음), 예약 목록에서 예약별 알림 발송 상태와 오늘 알림 현황을 함께 확인. **시공실적 CMS**에서는 관리자가 실적과 사진을 관리하고(브라우저 → 비공개 버킷 서명 URL 업로드 → 서버에서 sharp로 회전 보정 · 메타데이터 제거 · WebP 원본/썸네일 생성), 저장 즉시 `updateTag`로 공개 페이지를 갱신. 데모 계정의 실적 · 사진은 RLS로 공개 사이트에서 제외되고 실적 · 사진 · 업로드 개수 한도를 DB 함수가 강제하며, service role 키는 두 서버 모듈에서만 쓰도록 테스트로 고정
 - **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, 자체 JWT 로그인과 함께 jayeon-platform의 **Supabase 로그인 토큰을 JWKS(ES256)로 직접 검증**해 역할별 권한 적용(공유 비밀값 없음, 데모 역할은 시드 데이터만), 새 예약이 들어오면 운영자에게 **이메일 알림**(예약과 같은 SQL 문장에 Outbox 행 저장 · 일시적 오류만 재시도 · 중복 발송 방지 키 · 하루 발송 상한), 같은 테스트를 실제 PostgreSQL 17에서도 실행. **Render + Neon에 배포**해 jayeon-platform이 실제로 사용하며, Cloudflare · Render 프록시 체인을 실측해 요청 횟수 제한이 진짜 클라이언트 IP를 보도록 고치고, GitHub Actions로 매일 데모 초기화
 - **ESTsoft 프론트엔드 13기 수료**: 3차례 팀 프로젝트 완수. 파이널 '깃 깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식(Edge Functions로 키 격리) · 스마트 장보기 담당
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
@@ -56,7 +56,7 @@
         <br/>
         <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
         <br/>
-        <sub>견적문의 API · 관리자 문의 · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
+        <sub>견적문의 API · 관리자 문의 · 시공실적 CMS · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
@@ -262,7 +262,7 @@
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
-| jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth / RLS / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
+| jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
