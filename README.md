@@ -369,12 +369,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **32개 커밋** 푸시 — *"Merge pull request #17 from xoxoworld/docs/lighthouse-prod-note"* · *"docs: Note the production home Lighthouse result"* · *"docs: Record Lighthouse before/after"* (2026년 12월 10일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#17](https://github.com/xoxoworld/jayeon-platform/pull/17) 오픈 (2026년 12월 10일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#16](https://github.com/xoxoworld/jayeon-platform/pull/16) 오픈 (2026년 12월 10일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#15](https://github.com/xoxoworld/jayeon-platform/pull/15) 오픈 (2026년 12월 10일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#14](https://github.com/xoxoworld/jayeon-platform/pull/14) 오픈 (2026년 12월 10일)
-- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **2개 커밋** 푸시 — *"Merge pull request #9 from xoxoworld/feat/claim-token"* · *"feat: Guard outbox writes with a random claim token"* (2026년 12월 10일)
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **37개 커밋** 푸시 — *"Merge pull request #23 from xoxoworld/fix/hero-quick-cta"* · *"fix: Let the home contact strip start below the hero"* · *"Merge pull request #22 from xoxoworld/fix/home-a11y"* (2026년 12월 11일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#23](https://github.com/xoxoworld/jayeon-platform/pull/23) 오픈 (2026년 12월 11일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#22](https://github.com/xoxoworld/jayeon-platform/pull/22) 오픈 (2026년 12월 11일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#21](https://github.com/xoxoworld/jayeon-platform/pull/21) 오픈 (2026년 12월 11일)
+- 🔨 [`visit-booking-api`](https://github.com/xoxoworld/visit-booking-api/commits)에 **2개 커밋** 푸시 — *"Merge pull request #10 from xoxoworld/feat/observability"* · *"feat: Add request ids, structured JSON logs and a readiness che…"* (2026년 12월 11일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#20](https://github.com/xoxoworld/jayeon-platform/pull/20) 오픈 (2026년 12월 11일)
 
 <!-- END_SECTION:activity -->
 
