@@ -24,6 +24,7 @@
   - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 중복 방지
   - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해 공유 비밀값 없이 역할별 권한 적용
   - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 프록시 체인을 실측해 요청 횟수 제한 수정
+  - **운영 관측**: 요청 ID(`X-Request-Id`)를 jayeon-platform과 주고받아 Vercel · Render 로그를 한 요청으로 연결, JSON 한 줄 로그(개인정보 · 쿼리 제외), DB까지 확인하는 `/health/ready`와 GitHub Actions 가동 확인(실패 시 메일)
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
@@ -89,7 +90,7 @@
         <br/>
         <sub>건설사 현장 방문 견적 예약 REST API · 개인</sub>
         <br/>
-        <sub>DB 제약으로 동시 중복 예약 차단 · 멱등성 키 · Supabase 토큰 JWKS 검증 · Outbox 이메일 알림 · Render + Neon 배포</sub>
+        <sub>DB 제약으로 동시 중복 예약 차단 · 멱등성 키 · Supabase 토큰 JWKS 검증 · Outbox 이메일 알림 · 요청 ID · 구조화 로그 · Render + Neon 배포</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=2dd4bf" alt="Node.js" />
         <img src="https://img.shields.io/badge/Express%205-1a1b26?style=flat-square&logo=express&logoColor=2dd4bf" alt="Express 5" />
