@@ -14,9 +14,17 @@
 웹디자인 · 퍼블리싱에서 출발해 프론트엔드, 그리고 화면 뒤의 데이터 · 권한 · API까지 직접 설계하고 테스트하는 쪽으로 범위를 넓혀 왔습니다. 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase**로 다시 만든 **jayeon-platform**, 동시에 들어오는 예약 요청을 DB 제약으로 막는 **Express + PostgreSQL** 예약 API **visit-booking-api**처럼 — 보기 좋은 화면과 믿을 수 있는 서버를 함께 만드는 것을 목표로 합니다.
 
 #### 📌 Key Highlights
-- **풀스택 · jayeon-platform**: Next.js 16 App Router + Supabase(Postgres · RLS · Auth). 공개 견적문의 API(Zod 검증 · DB 트랜잭션 안의 요청 횟수 제한 · 허니팟)와 관리자 문의 관리(로그인 · 상태 · 담당자 · 메모)를 만들고, owner · staff · demo 역할별 권한을 화면이 아니라 **RLS와 컬럼 권한으로 DB에서 강제**. 공개 데모 계정 · 야간 자동 초기화, 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. 방문 예약 화면은 따로 배포한 visit-booking-api를 브라우저에서 직접 호출(CORS · 콜드 스타트 안내 · 멱등성 키로 재시도 시 중복 예약 방지)하고, 관리자 화면에서는 직원의 Supabase 로그인 토큰을 서버에서 API로 전달해 방문 예약 · 예약 가능 시간을 관리 (Custom Access Token Hook으로 역할을 토큰에 넣음), 예약 목록에서 예약별 알림 발송 상태와 오늘 알림 현황을 함께 확인. **시공실적 CMS**에서는 관리자가 실적과 사진을 관리하고(브라우저 → 비공개 버킷 서명 URL 업로드 → 서버에서 sharp로 회전 보정 · 메타데이터 제거 · WebP 원본/썸네일 생성), 저장 즉시 `updateTag`로 공개 페이지를 갱신. 데모 계정의 실적 · 사진은 RLS로 공개 사이트에서 제외되고 실적 · 사진 · 업로드 개수 한도를 DB 함수가 강제하며, service role 키는 두 서버 모듈에서만 쓰도록 테스트로 고정. **FAQ · 메인 숫자 관리**도 같은 방식으로 데모를 격리(데모는 밤마다 다시 만드는 자기 사본만 수정, 공개 읽기 정책은 anon 전용)하고, 순서 바꾸기 · 숫자 일괄 저장은 하나의 트랜잭션 DB 함수로 처리해 로드맵 1~4단계를 완료. 5단계 **시공실적 고도화**에서는 검색 · 연도 · 상태 필터, 시·군·구 지역별 실적, 실적 상세 페이지(지역 · 공사기간 · 규모), 메인 대표 실적을 더했고, 지역은 주소 입력 대신 고정 `regions` 테이블 코드로 저장하며 시드는 실적 id가 바뀌지 않는 upsert로 바꿈. 이어서 공개 사이트를 **Lighthouse로 측정 → 원인 분리 → 수정**해 모바일 서브 페이지 성능 60~79 → 94~97 · LCP 5.3~6.5초 → 2.6~3.1초, 메인 LCP 7.6초 → 3.1~5.0초(측정 주소에 따라 다름), 접근성 100으로 개선(폰트가 첫 화면을 막지 않게 하고 이미지 로딩 순서 정리, 시공실적 CLS 0.501 → 0, robots · sitemap · OG 이미지)
-- **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL을 ORM 없이 SQL로 작성. 부분 유니크 인덱스로 동시 중복 예약 차단, 멱등성 키, 자체 JWT 로그인과 함께 jayeon-platform의 **Supabase 로그인 토큰을 JWKS(ES256)로 직접 검증**해 역할별 권한 적용(공유 비밀값 없음, 데모 역할은 시드 데이터만), 새 예약이 들어오면 운영자에게 **이메일 알림**(예약과 같은 SQL 문장에 Outbox 행 저장 · 일시적 오류만 재시도 · 중복 발송 방지 키 · 하루 발송 상한), 같은 테스트를 실제 PostgreSQL 17에서도 실행. **Render + Neon에 배포**해 jayeon-platform이 실제로 사용하며, Cloudflare · Render 프록시 체인을 실측해 요청 횟수 제한이 진짜 클라이언트 IP를 보도록 고치고, GitHub Actions로 매일 데모 초기화
-- **ESTsoft 프론트엔드 13기 수료**: 3차례 팀 프로젝트 완수. 파이널 '깃 깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식(Edge Functions로 키 격리) · 스마트 장보기 담당
+- **풀스택 · jayeon-platform** — 직접 퍼블리싱한 건설사 정적 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
+  - **권한은 DB가 강제**: owner · staff · demo 역할을 화면이 아니라 RLS와 컬럼 권한으로 나누고, 공개 데모 계정은 밤마다 다시 만드는 자기 사본만 수정
+  - **관리 기능**: 견적문의 API(Zod · 허니팟 · 트랜잭션 안의 요청 횟수 제한)와 문의 관리, 시공실적 CMS(서명 URL 업로드 → `sharp` WebP 변환 → `updateTag` 즉시 반영), FAQ · 메인 숫자 관리
+  - **시공실적 고도화**: 검색 · 연도 · 상태 필터, 네이버 지도 위 시·군·구 지역별 실적, 실적 상세 페이지, 메인 대표 실적
+  - **서비스 연동**: 따로 배포한 visit-booking-api를 방문 예약 화면이 호출하고, 관리자 화면은 Supabase 로그인 토큰을 API로 전달(Custom Access Token Hook으로 역할 포함)
+  - **품질**: 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행, Lighthouse 모바일 서브 페이지 성능 60~79 → 94~97 · 접근성 100
+- **백엔드 · visit-booking-api** — Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
+  - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 중복 방지
+  - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해 공유 비밀값 없이 역할별 권한 적용
+  - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 프록시 체인을 실측해 요청 횟수 제한 수정
+- **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
 <br/>
@@ -101,7 +109,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
-          <b>깃 깔나는 레시피</b>
+          <b>깃깔나는 레시피</b>
         </a>
         <br/>
         <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티 · 4인 팀</sub>
@@ -179,7 +187,7 @@
 - [**다른 서비스의 로그인을 믿는 법**](https://velog.io/@xoxoworld/%EB%8B%A4%EB%A5%B8-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9D%84-%EB%AF%BF%EB%8A%94-%EB%B2%95-%EB%B9%84%EB%B0%80%EA%B0%92-%EA%B3%B5%EC%9C%A0-%EC%97%86%EC%9D%B4-Supabase-%ED%86%A0%ED%81%B0%EC%9D%84-JWKS%EB%A1%9C-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0) — 비밀값 공유 없이 Supabase 토큰을 JWKS(ES256)로 검증하고, Custom Access Token Hook으로 역할 전달
 - [**예약은 저장됐는데 알림 메일이 빠진다면?**](https://velog.io/@xoxoworld/%EC%98%88%EC%95%BD%EC%9D%80-%EC%A0%80%EC%9E%A5%EB%90%90%EB%8A%94%EB%8D%B0-%EC%95%8C%EB%A6%BC-%EB%A9%94%EC%9D%BC%EC%9D%B4-%EB%B9%A0%EC%A7%84%EB%8B%A4%EB%A9%B4-Outbox-%ED%8C%A8%ED%84%B4%EC%9C%BC%EB%A1%9C-%EB%88%84%EB%9D%BD-%EC%97%86%EC%9D%B4-%EB%91%90-%EB%B2%88-%EA%B0%80%EC%A7%80-%EC%95%8A%EA%B2%8C-%EB%B3%B4%EB%82%B4%EA%B8%B0) — Outbox 패턴으로 누락 없이, skip locked · 잠금 토큰 · Idempotency-Key로 두 번 가지 않게 이메일 알림 보내기
 - [**공개 데모 계정에게 진짜 데이터를 숨기는 법**](https://velog.io/@xoxoworld/%EA%B3%B5%EA%B0%9C-%EB%8D%B0%EB%AA%A8-%EA%B3%84%EC%A0%95%EC%97%90%EA%B2%8C-%EC%A7%84%EC%A7%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EC%88%A8%EA%B8%B0%EB%8A%94-%EB%B2%95-RLS-%EC%A0%95%EC%B1%85%EC%9D%80-OR%EB%A1%9C-%ED%95%A9%EC%B3%90%EC%A7%84%EB%8B%A4) — RLS 정책은 OR로 합쳐진다: 공개 읽기 정책을 anon 전용으로 좁히고, 데모는 밤마다 다시 만드는 자기 사본만 수정
-- [**실제로는 0.2초에 보이는데 Lighthouse는 왜 6초라고 할까**](https://velog.io/@xoxoworld/%EC%8B%A4%EC%A0%9C%EB%A1%9C%EB%8A%94-0.2%EC%B4%88%EC%97%90-%EB%B3%B4%EC%9D%B4%EB%8A%94%EB%8D%B0-Lighthouse%EB%8A%94-%EC%99%9C-6%EC%B4%88%EB%9D%BC%EA%B3%A0-%ED%95%A0%EA%B9%8C-%EB%A9%94%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80-LCP%EB%A5%BC-%EC%AB%93%EC%95%84%EA%B0%84-%EA%B8%B0%EB%A1%9D) — LCP 요소를 직접 찍고, 요청을 종류별로 막아 시뮬레이션이 무엇을 세는지 확인해 메인 모바일 LCP를 7.6초 → 3.1초로
+- [**실제로는 0.2초에 보이는데 Lighthouse는 왜 6초라고 할까**](https://velog.io/@xoxoworld/%EC%8B%A4%EC%A0%9C%EB%A1%9C%EB%8A%94-0.2%EC%B4%88%EC%97%90-%EB%B3%B4%EC%9D%B4%EB%8A%94%EB%8D%B0-Lighthouse%EB%8A%94-%EC%99%9C-6%EC%B4%88%EB%9D%BC%EA%B3%A0-%ED%95%A0%EA%B9%8C-%EB%A9%94%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80-LCP%EB%A5%BC-%EC%AB%93%EC%95%84%EA%B0%84-%EA%B8%B0%EB%A1%9D) — LCP 요소를 직접 찍고, 요청을 종류별로 막아 시뮬레이션이 무엇을 세는지 확인해 메인 모바일 LCP를 7.6초 → 3.1~5.0초로(측정 주소에 따라 다름)
 
 ---
 
@@ -306,7 +314,7 @@
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
-| FE13 · 3rd Team Project (Final) | '깃 깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 | React 19 / Supabase / MUI / Emotion / Oxlint | [코드](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject) · [데모](https://est-fe-13-3st-finalproject.vercel.app) |
+| FE13 · 3rd Team Project (Final) | '깃깔나는 레시피' AI 맞춤형 레시피 & 요리 커뮤니티 | React 19 / Supabase / MUI / Emotion / Oxlint | [코드](https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject) · [데모](https://est-fe-13-3st-finalproject.vercel.app) |
 | FE13 · 2nd Team Project | ROUNZ (팀 저장소 공개 미러) | — | [코드](https://github.com/xoxoworld/EST_fe_13_2nd_project) · [데모](https://xoxoworld.github.io/EST_fe_13_2nd_project/) |
 | FE13 · 1st Team Project | EST CAMP (팀 저장소 공개 미러) | — | [코드](https://github.com/xoxoworld/EST_fe_13_1st_project) · [데모](https://xoxoworld.github.io/EST_fe_13_1st_project/) |
 | news-app | Bootcamp News App Project | Next.js / JS / Tailwind | 비공개 |
