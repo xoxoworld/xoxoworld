@@ -18,8 +18,9 @@
   - **권한은 DB가 강제**: owner · staff · demo 역할을 화면이 아니라 RLS와 컬럼 권한으로 나누고, 공개 데모 계정은 밤마다 다시 만드는 자기 사본만 수정
   - **관리 기능**: 견적문의 API(Zod · 허니팟 · 트랜잭션 안의 요청 횟수 제한)와 문의 관리, 시공실적 CMS(서명 URL 업로드 → `sharp` WebP 변환 → `updateTag` 즉시 반영), FAQ · 메인 숫자 관리
   - **시공실적 고도화**: 검색 · 연도 · 상태 필터, 네이버 지도 위 시·군·구 지역별 실적, 실적 상세 페이지, 메인 대표 실적
+  - **상담 전환 설계**: 메인을 8 → 15개 섹션으로 늘려 견적문의 · 방문예약 동선을 곳곳에 두고, 모바일 하단 상담 바 추가. 신뢰 요소(인증 · 후기 · 연혁 · 협력사)는 가상 데이터임을 배지로 표시
   - **서비스 연동**: 따로 배포한 visit-booking-api를 방문 예약 화면이 호출하고, 관리자 화면은 Supabase 로그인 토큰을 API로 전달(Custom Access Token Hook으로 역할 포함)
-  - **품질**: 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행, Lighthouse 모바일 서브 페이지 성능 60~79 → 94~97 · 접근성 100
+  - **품질**: 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행, Lighthouse 모바일 서브 페이지 성능 60~79 → 94~97 · 메인 74 → 93(섹션을 15개로 늘린 뒤 운영 주소) · 접근성 100
 - **백엔드 · visit-booking-api** — Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
   - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 중복 방지
   - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해 공유 비밀값 없이 역할별 권한 적용
@@ -65,7 +66,7 @@
         <br/>
         <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
         <br/>
-        <sub>견적문의 API · 관리자 문의 · 시공실적 CMS · 실적 필터 · 지역별 실적 · FAQ · 사이트 설정 · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
+        <sub>견적문의 API · 관리자 문의 · 시공실적 CMS · 실적 필터 · 지역별 실적 · 상담 동선 · FAQ · 사이트 설정 · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
