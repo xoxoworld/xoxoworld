@@ -26,6 +26,10 @@
   - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해 공유 비밀값 없이 역할별 권한 적용
   - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 프록시 체인을 실측해 요청 횟수 제한 수정
   - **운영 관측**: 요청 ID(`X-Request-Id`)를 jayeon-platform과 주고받아 Vercel · Render 로그를 한 요청으로 연결, JSON 한 줄 로그(개인정보 · 쿼리 제외), DB까지 확인하는 `/health/ready`와 외부 모니터링(UptimeRobot) 가동 확인(실패 시 메일). 알림 워커는 보낼 알림이 있을 때만 DB를 조회해 무료 DB가 쉬는 동안 잠들 수 있게 함
+- **B2B SaaS · sitequote (진행 중, 배포 전)** — 여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16
+  - **회사 격리**: 모든 회사 데이터가 회사 범위를 강제하는 한 계층을 거치고, `(tenant_id, id)` 복합 키로 DB에서도 다른 회사 행을 가리킬 수 없음. 대표 · 매니저 · 견적 담당 역할과 1회용 초대
+  - **견적 승인 흐름**: 작성 → 승인 요청 → 승인 / 반려(사유) → 새 판. 상태 변경은 전이표 하나와 조건부 갱신으로, 두 사람이 동시에 승인하면 한 명만 성공(409). 금액은 서버가 원 단위 정수로 계산
+  - **직원 화면**: 토큰은 httpOnly 쿠키에만 두고 프록시에서 갱신(동시 갱신을 하나로 합쳐 재사용 감지 오작동 방지), 버튼은 API가 허용한 동작만 표시. 단위 122 · 통합 115(실제 Postgres · Redis) · E2E 10개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
@@ -271,12 +275,13 @@
 대표 프로젝트 외의 작업 전체 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
 
 <details>
-<summary><b>🧩 풀스택 · 백엔드</b> (4)</summary>
+<summary><b>🧩 풀스택 · 백엔드</b> (5)</summary>
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (진행 중: 인증 · 회사 격리 · 견적 승인 · 직원 화면) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis / Next.js 16 / Vitest / Playwright | [코드](https://github.com/xoxoworld/sitequote) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
