@@ -370,12 +370,12 @@
 
 <!-- START_SECTION:activity -->
 
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#4](https://github.com/xoxoworld/sitequote/pull/4) 오픈 (2026년 12월 15일)
 - 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **31개 커밋** 푸시 — *"Merge pull request #3 from xoxoworld/stage3a-quotes-api"* · *"fix(api): Reject impossible validUntil dates"* · *"feat(api): Start new versions and allow only one live version"* (2026년 12월 13일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#3](https://github.com/xoxoworld/sitequote/pull/3) 오픈 (2026년 12월 13일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#2](https://github.com/xoxoworld/sitequote/pull/2) 오픈 (2026년 12월 13일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#1](https://github.com/xoxoworld/sitequote/pull/1) 오픈 (2026년 12월 13일)
 - 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **6개 커밋** 푸시 — *"Merge pull request #26 from xoxoworld/docs/readme-refresh"* · *"docs: Bring the README up to date with stage 6 and the design r…"* · *"Merge pull request #25 from xoxoworld/style/nature-palette"* (2026년 12월 13일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#26](https://github.com/xoxoworld/jayeon-platform/pull/26) 오픈 (2026년 12월 13일)
 
 <!-- END_SECTION:activity -->
 
