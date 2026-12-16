@@ -383,12 +383,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **19개 커밋** 푸시 — *"Merge pull request #6 from xoxoworld/stage4b-customer-screens"* · *"fix(api): Re-queue PDF jobs that used up their retries and time…"* · *"test(web): Cover the customer link flow end to end and document…"* (2026년 12월 16일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **22개 커밋** 푸시 — *"Merge pull request #9 from xoxoworld/stage6b-progress-screens"* · *"fix(web): Refresh and explain when a step or photo was deleted …"* · *"test(web): Cover progress screens end to end and document stage…"* (2026년 12월 17일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#9](https://github.com/xoxoworld/sitequote/pull/9) 오픈 (2026년 12월 17일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#8](https://github.com/xoxoworld/sitequote/pull/8) 오픈 (2026년 12월 17일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#7](https://github.com/xoxoworld/sitequote/pull/7) 오픈 (2026년 12월 17일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **26개 커밋** 푸시 — *"test(web): Cover live notifications end to end and document sta…"* · *"feat(web): Show live notifications in the staff header"* · *"feat(api): Push notifications over Socket.IO with single-use ti…"* (2026년 12월 16일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#6](https://github.com/xoxoworld/sitequote/pull/6) 오픈 (2026년 12월 16일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#5](https://github.com/xoxoworld/sitequote/pull/5) 오픈 (2026년 12월 16일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#4](https://github.com/xoxoworld/sitequote/pull/4) 오픈 (2026년 12월 15일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **1개 커밋** 푸시 — *"fix(web): Send a revoked session from a button press to /login"* (2026년 12월 15일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **41개 커밋** 푸시 — *"fix: Safe sign-in redirects, shared token refresh, per-person r…"* · *"test(web): End-to-end approval and session tests in CI, README …"* · *"feat(web): Quote list, item editor with live totals, and review…"* (2026년 12월 13일)
 
 <!-- END_SECTION:activity -->
 
