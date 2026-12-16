@@ -31,7 +31,8 @@
   - **견적 승인 흐름**: 작성 → 승인 요청 → 승인 / 반려(사유) → 새 판. 상태 변경은 전이표 하나와 조건부 갱신으로, 두 사람이 동시에 승인하면 한 명만 성공(409). 금액은 서버가 원 단위 정수로 계산
   - **직원 화면**: 토큰은 httpOnly 쿠키에만 두고 프록시에서 갱신(동시 갱신을 하나로 합쳐 재사용 감지 오작동 방지), 버튼은 API가 허용한 동작만 표시
   - **고객 링크 · PDF**: 고객은 로그인 없이 링크에서 승인 · 수정 요청 · 거절(토큰은 해시만 저장, 회수 · 재발송 · 자동 만료). 승인과 같은 트랜잭션에 아웃박스로 PDF 작업을 남겨 한 번만 생성하고, 저장소(S3 호환)가 멈추거나 꺼져도 승인은 되고 작업은 다시 시도. PDF는 브라우저 없이 PDFKit · 한글 글꼴로 만들어 무료 서버 512 MB에서도 동작 ([화면](https://github.com/xoxoworld/sitequote#고객-화면--pdf-4단계-b))
-  - **실시간 알림**: 견적 상태가 바뀌는 트랜잭션 안에서 알림을 기록하고, 커밋 후 Redis를 거쳐 Socket.IO로 받는 사람에게만 전달. 브라우저는 토큰 대신 웹 서버가 발급한 30초 1회용 입장권으로 접속하고, 끊겼다 다시 붙으면 놓친 알림 수를 다시 셈. 단위 217 · 통합 201(실제 Postgres · Redis · S3) · E2E 20개를 CI에서 실행 ([화면](https://github.com/xoxoworld/sitequote#실시간-알림-5단계))
+  - **실시간 알림**: 견적 상태가 바뀌는 트랜잭션 안에서 알림을 기록하고, 커밋 후 Redis를 거쳐 Socket.IO로 받는 사람에게만 전달. 브라우저는 토큰 대신 웹 서버가 발급한 30초 1회용 입장권으로 접속하고, 끊겼다 다시 붙으면 놓친 알림 수를 다시 셈 ([화면](https://github.com/xoxoworld/sitequote#실시간-알림-5단계))
+  - **공정 관리**: 고객이 승인하면 같은 트랜잭션에서 공종별 공정을 만들고, 직원은 일정 · 진행률 · 사진을 기록, 고객은 같은 링크에서 진행 상황을 봄(메모는 직원만). 사진은 형식을 앞 바이트로 확인하고 큐가 sharp로 방향을 바로잡고 위치 정보를 지운 WebP로 변환. 업로드는 Server Action의 1MB 제한 대신 웹 서버가 본문을 흘려 API로 넘기고, 다른 사이트 요청과 10MB 초과는 API에 닿기 전에 차단. 모두 끝나고 90일 뒤 고객 링크를 닫음. 단위 263 · 통합 240(실제 Postgres · Redis · S3) · E2E 27개를 CI에서 실행 ([화면](https://github.com/xoxoworld/sitequote#공정-관리-화면-6단계-b))
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 등 AI 코딩 도구를 활용
 
@@ -283,7 +284,7 @@
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
-| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (진행 중: 인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / Next.js 16 / Vitest / Playwright | [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (진행 중: 인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Vitest / Playwright | [코드](https://github.com/xoxoworld/sitequote) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
