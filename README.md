@@ -15,7 +15,7 @@
 
 - **jayeon-platform**: 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase** 풀스택으로 다시 만들었습니다.
 - **visit-booking-api**: 동시에 들어온 예약 중 하나만 받도록 DB 제약으로 막는 **Express + PostgreSQL** 예약 API입니다.
-- **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들고 있습니다.
+- **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들어 공개 데모로 배포했습니다.
 
 #### 📌 Key Highlights
 - **풀스택 · jayeon-platform**: 건설사 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
@@ -30,14 +30,15 @@
   - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해, 비밀값을 공유하지 않고 역할별 권한 적용
   - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 프록시 체인을 실측해 요청 횟수 제한 수정
   - **운영 관측**: 요청 ID(`X-Request-Id`)로 Vercel · Render 로그를 한 요청으로 연결, 개인정보를 뺀 JSON 한 줄 로그, DB까지 확인하는 `/health/ready`와 UptimeRobot 감시(실패 시 메일)
-- **B2B SaaS · sitequote (진행 중, 배포 전)**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16
+- **B2B SaaS · [sitequote](https://github.com/xoxoworld/sitequote)** ([라이브 데모](https://sitequote-web.vercel.app)): 여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16
   - **회사 격리**: 모든 회사 데이터가 회사 범위를 강제하는 한 계층을 거치고, `(tenant_id, id)` 복합 키로 DB에서도 다른 회사 행을 가리킬 수 없음. 대표 · 팀장 · 견적담당 역할과 1회용 초대
   - **견적 승인 흐름**: 작성 → 승인 요청 → 승인 또는 반려(사유) → 새 판. 전이표 하나와 조건부 갱신으로 두 사람이 동시에 승인해도 한 명만 성공(409). 금액은 서버가 원 단위 정수로 계산
   - **직원 화면**: 토큰은 httpOnly 쿠키에만 두고 프록시에서 갱신(동시 갱신을 하나로 합쳐 재사용 감지가 오작동하지 않게 함). 버튼은 API가 허용한 동작만 표시
   - **고객 링크 · PDF**: 고객은 로그인 없이 링크에서 승인 · 수정 요청 · 거절(토큰은 해시만 저장, 회수 · 재발송 · 자동 만료). 승인과 같은 트랜잭션에 PDF 작업을 남겨 한 번만 만들고, 저장소가 멈춰도 승인은 되고 작업은 다시 시도. PDF는 브라우저 없이 PDFKit과 한글 글꼴로 만들어 512 MB 무료 서버에서도 동작 ([화면](https://github.com/xoxoworld/sitequote#고객-화면--pdf-4단계-b))
   - **실시간 알림**: 상태가 바뀌는 트랜잭션 안에서 알림을 기록하고, 커밋 뒤 Redis를 거쳐 Socket.IO로 받는 사람에게만 전달. 브라우저는 토큰 대신 30초짜리 1회용 입장권으로 접속하고, 다시 연결되면 놓친 알림 수를 다시 셈 ([화면](https://github.com/xoxoworld/sitequote#실시간-알림-5단계))
-  - **공정 관리**: 고객이 승인하면 같은 트랜잭션에서 공종별 공정을 만들고, 직원은 일정 · 진행률 · 사진을 기록, 고객은 같은 링크에서 진행 상황을 확인(메모는 직원만). 사진은 앞 바이트로 형식을 확인하고, 작업 큐가 방향을 바로잡고 위치 정보를 지운 WebP로 변환. 업로드는 웹 서버가 본문을 그대로 API로 넘기고, 다른 사이트 요청과 10MB 초과는 API에 닿기 전에 차단 ([화면](https://github.com/xoxoworld/sitequote#공정-관리-화면-6단계-b))
-  - **테스트**: 단위 263 · 통합 240(실제 Postgres · Redis · S3) · E2E 27개를 CI에서 실행
+  - **공정 관리**: 고객이 승인하면 같은 트랜잭션에서 공종별 공정을 만들고, 직원은 일정 · 진행률 · 사진을 기록, 고객은 같은 링크에서 진행 상황을 확인(메모는 직원만). 사진은 앞 바이트로 형식을 확인하고, 작업 큐가 방향을 바로잡고 위치 정보를 지운 WebP로 변환. 올리기 전에 브라우저가 사진을 줄여 Vercel의 4.5MB 본문 한도를 피하고, 다른 사이트 요청과 4MB 초과는 API에 닿기 전에 차단 ([화면](https://github.com/xoxoworld/sitequote#공정-관리-화면-6단계-b))
+  - **배포 · 공개 데모**: Vercel · Render · Neon · Cloudflare R2에 무료로 배포. 가입 없이 역할별 버튼으로 체험하고, 데모 데이터는 API가 매일 04:00에 스스로 초기화. 실제 주소를 브라우저로 끝까지 점검해 로컬 · CI에서는 보이지 않던 문제 4가지(프록시 수, 여러 웹 서버의 동시 로그인 갱신 등)를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+  - **테스트**: 단위 336 · 통합 276(실제 Postgres · Redis · S3) · E2E 37개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
@@ -71,7 +72,29 @@
 <div align="center">
   <table border="0">
     <tr>
-      <td align="center" valign="top" width="33%">
+      <td align="center" valign="top" width="50%">
+        <a href="https://github.com/xoxoworld/sitequote">
+          <b>sitequote</b>
+        </a>
+        <br/>
+        <sub>여러 시공사가 함께 쓰는 건설 견적 · 공정 관리 B2B SaaS · 개인</sub>
+        <br/>
+        <sub>회사별 데이터 격리 · 역할별 견적 승인 · 로그인 없는 고객 링크 · PDF · 실시간 알림 · 공정 사진 · Vercel + Render 배포</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/NestJS%2012-1a1b26?style=flat-square&logo=nestjs&logoColor=2dd4bf" alt="NestJS 12" />
+        <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
+        <br/>
+        <img src="https://img.shields.io/badge/Prisma%207-1a1b26?style=flat-square&logo=prisma&logoColor=2dd4bf" alt="Prisma 7" />
+        <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/Redis-1a1b26?style=flat-square&logo=redis&logoColor=2dd4bf" alt="Redis" />
+        <br/><br/>
+        <a href="https://sitequote-web.vercel.app">
+          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <br/>
+        <sub>🔓 Public Repo · 가입 없이 역할별 체험</sub>
+      </td>
+      <td align="center" valign="top" width="50%">
         <a href="https://github.com/xoxoworld/jayeon-platform">
           <b>jayeon-platform</b>
         </a>
@@ -96,7 +119,9 @@
         <br/>
         <sub>🔓 Public Repo · 원본 <a href="https://github.com/xoxoworld/JAYEON-CONSTRUCTION">정적 사이트</a></sub>
       </td>
-      <td align="center" valign="top" width="33%">
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="50%">
         <a href="https://github.com/xoxoworld/visit-booking-api">
           <b>visit-booking-api</b>
         </a>
@@ -121,7 +146,7 @@
         <br/>
         <sub>🔓 Public Repo</sub>
       </td>
-      <td align="center" valign="top" width="33%">
+      <td align="center" valign="top" width="50%">
         <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
           <b>깃깔나는 레시피</b>
         </a>
@@ -203,6 +228,7 @@
 - [**공개 데모 계정에게 진짜 데이터를 숨기는 법**](https://velog.io/@xoxoworld/%EA%B3%B5%EA%B0%9C-%EB%8D%B0%EB%AA%A8-%EA%B3%84%EC%A0%95%EC%97%90%EA%B2%8C-%EC%A7%84%EC%A7%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EC%88%A8%EA%B8%B0%EB%8A%94-%EB%B2%95-RLS-%EC%A0%95%EC%B1%85%EC%9D%80-OR%EB%A1%9C-%ED%95%A9%EC%B3%90%EC%A7%84%EB%8B%A4) — RLS 정책은 OR로 합쳐진다: 공개 읽기 정책을 anon 전용으로 좁히고, 데모는 밤마다 다시 만드는 자기 사본만 수정
 - [**실제로는 0.2초에 보이는데 Lighthouse는 왜 6초라고 할까**](https://velog.io/@xoxoworld/%EC%8B%A4%EC%A0%9C%EB%A1%9C%EB%8A%94-0.2%EC%B4%88%EC%97%90-%EB%B3%B4%EC%9D%B4%EB%8A%94%EB%8D%B0-Lighthouse%EB%8A%94-%EC%99%9C-6%EC%B4%88%EB%9D%BC%EA%B3%A0-%ED%95%A0%EA%B9%8C-%EB%A9%94%EC%9D%B8-%ED%8E%98%EC%9D%B4%EC%A7%80-LCP%EB%A5%BC-%EC%AB%93%EC%95%84%EA%B0%84-%EA%B8%B0%EB%A1%9D) — LCP 요소를 직접 찍고, 요청을 종류별로 막아 시뮬레이션이 무엇을 세는지 확인해 메인 모바일 LCP를 7.6초 → 3.1~5.0초로(측정 주소에 따라 다름)
 - [**Vercel 로그에서 본 오류를 Render 로그에서 어떻게 찾을까**](https://velog.io/@xoxoworld/Vercel-%EB%A1%9C%EA%B7%B8%EC%97%90%EC%84%9C-%EB%B3%B8-%EC%98%A4%EB%A5%98%EB%A5%BC-Render-%EB%A1%9C%EA%B7%B8%EC%97%90%EC%84%9C-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%B0%BE%EC%9D%84%EA%B9%8C-%EC%9A%94%EC%B2%AD-ID-%ED%95%98%EB%82%98%EB%A1%9C-%EB%91%90-%EC%84%9C%EB%B2%84-%EC%9E%87%EA%B8%B0) — 요청 ID를 jayeon(Vercel)→API(Render)로 넘기고 JSON 로그로 맞춰 두 서버 로그를 잇기. 확인하다 10분 주기 keep-alive가 하루 1~2회만 돌던 것도 발견
+- [**로컬과 CI를 모두 통과했는데 배포하니 네 군데가 깨졌다**](https://velog.io/@xoxoworld/%EB%A1%9C%EC%BB%AC%EA%B3%BC-CI%EB%A5%BC-%EB%AA%A8%EB%91%90-%ED%86%B5%EA%B3%BC%ED%96%88%EB%8A%94%EB%8D%B0-%EB%B0%B0%ED%8F%AC%ED%95%98%EB%8B%88-%EB%84%A4-%EA%B5%B0%EB%8D%B0%EA%B0%80-%EA%B9%A8%EC%A1%8C%EB%8B%A4-Vercel-Render-R2%EC%97%90%EC%84%9C-%EC%B0%BE%EC%9D%80-%EB%AC%B8%EC%A0%9C%EB%93%A4) — 이유를 가린 사전 확인, 프록시 수, 환경 변수 속 공백, 여러 웹 서버의 동시 로그인 갱신을 실제 주소에서 찾아 고친 기록
 
 ---
 
@@ -289,7 +315,7 @@
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
-| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (진행 중: 인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Vitest / Playwright | [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
