@@ -409,12 +409,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **22개 커밋** 푸시 — *"Merge pull request #9 from xoxoworld/stage6b-progress-screens"* · *"fix(web): Refresh and explain when a step or photo was deleted …"* · *"test(web): Cover progress screens end to end and document stage…"* (2026년 12월 17일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#9](https://github.com/xoxoworld/sitequote/pull/9) 오픈 (2026년 12월 17일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#8](https://github.com/xoxoworld/sitequote/pull/8) 오픈 (2026년 12월 17일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#7](https://github.com/xoxoworld/sitequote/pull/7) 오픈 (2026년 12월 17일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **26개 커밋** 푸시 — *"test(web): Cover live notifications end to end and document sta…"* · *"feat(web): Show live notifications in the staff header"* · *"feat(api): Push notifications over Socket.IO with single-use ti…"* (2026년 12월 16일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#6](https://github.com/xoxoworld/sitequote/pull/6) 오픈 (2026년 12월 16일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **23개 커밋** 푸시 — *"Merge pull request #13 from xoxoworld/stage8b-docs"* · *"docs: Add the measured wake-up time"* · *"docs: State the session check as it was measured"* (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#13](https://github.com/xoxoworld/sitequote/pull/13) 오픈 (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#12](https://github.com/xoxoworld/sitequote/pull/12) 오픈 (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#11](https://github.com/xoxoworld/sitequote/pull/11) 오픈 (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#10](https://github.com/xoxoworld/sitequote/pull/10) 오픈 (2026년 12월 18일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **23개 커밋** 푸시 — *"docs: Draft stage 8 deploy and demo design"* · *"Merge pull request #9 from xoxoworld/stage6b-progress-screens"* · *"fix(web): Refresh and explain when a step or photo was deleted …"* (2026년 12월 17일)
 
 <!-- END_SECTION:activity -->
 
