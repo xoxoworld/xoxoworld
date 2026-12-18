@@ -18,28 +18,21 @@
 - **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들어 공개 데모로 배포했습니다.
 
 #### 📌 Key Highlights
-- **풀스택 · jayeon-platform**: 건설사 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
+- **풀스택 · [jayeon-platform](https://github.com/xoxoworld/jayeon-platform)** ([라이브](https://jayeon-platform.vercel.app)): 건설사 정적 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
   - **DB가 강제하는 권한**: owner · staff · demo 역할을 화면이 아니라 RLS와 컬럼 권한으로 나누고, 공개 데모 계정은 밤마다 다시 만드는 자기 사본만 수정
-  - **관리 기능**: 견적문의 API(Zod · 허니팟 · 트랜잭션 안의 요청 횟수 제한)와 문의 관리, 시공실적 CMS(서명 URL 업로드 → `sharp` WebP 변환 → `updateTag`로 즉시 반영), FAQ · 메인 숫자 관리
-  - **시공실적**: 검색 · 연도 · 상태 필터, 네이버 지도 위 시·군·구별 실적, 실적 상세 페이지, 메인 대표 실적
-  - **상담 전환**: 메인을 8개에서 15개 섹션으로 늘려 견적문의 · 방문예약 동선을 곳곳에 두고, 모바일 하단 상담 바 추가. 인증 · 후기 · 연혁 · 협력사는 가상 데이터라고 배지로 표시
-  - **서비스 연동**: 방문 예약 화면이 따로 배포한 visit-booking-api를 호출하고, 관리자 화면은 역할이 담긴 Supabase 로그인 토큰(Custom Access Token Hook)을 API로 전달. 견적문의는 응답 뒤(`after()`) sitequote로 자동 전달하고, 실패하면 UptimeRobot이 5분마다 부르는 주소로 5분 ~ 12시간 간격 재시도(보내기 전에 `for update skip locked`로 행을 차지해 두 번 보내지 않음)
-  - **품질**: 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. Lighthouse 모바일 성능은 서브 페이지 60~79 → 94~97, 메인 74 → 93(운영 주소), 접근성 100
-- **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
+  - **관리 기능**: 견적문의 API(Zod · 허니팟 · 트랜잭션 안의 요청 횟수 제한)와 문의 관리, 시공실적 CMS(서명 URL 업로드 → `sharp` WebP → `updateTag`로 즉시 반영), FAQ · 메인 숫자 관리
+  - **서비스 연동**: 방문 예약은 visit-booking-api에 역할이 담긴 Supabase 토큰을 넘겨 호출하고, 견적문의는 응답 뒤 sitequote로 전달. 실패하면 5분 ~ 12시간 간격으로 다시 보내고 `for update skip locked`로 한 번만
+  - **품질**: 단위 · 통합(실제 DB) · E2E를 GitHub Actions에서 실행. Lighthouse 모바일 성능 메인 74 → 93 · 서브 페이지 94~97, 접근성 100
+- **백엔드 · [visit-booking-api](https://github.com/xoxoworld/visit-booking-api)**: Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
   - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 시 중복 방지
   - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해, 비밀값을 공유하지 않고 역할별 권한 적용
-  - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 프록시 체인을 실측해 요청 횟수 제한 수정
-  - **운영 관측**: 요청 ID(`X-Request-Id`)로 Vercel · Render 로그를 한 요청으로 연결, 개인정보를 뺀 JSON 한 줄 로그, DB까지 확인하는 `/health/ready`와 UptimeRobot 감시(실패 시 메일)
+  - Outbox 패턴 **이메일 알림**(일시적 오류만 재시도 · 중복 발송 방지 · 하루 상한), 요청 ID로 Vercel · Render 로그를 한 요청으로 연결
 - **B2B SaaS · [sitequote](https://github.com/xoxoworld/sitequote)** ([라이브 데모](https://sitequote-web.vercel.app)): 여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16
-  - **회사 격리**: 모든 회사 데이터가 회사 범위를 강제하는 한 계층을 거치고, `(tenant_id, id)` 복합 키로 DB에서도 다른 회사 행을 가리킬 수 없음. 대표 · 팀장 · 견적담당 역할과 1회용 초대
-  - **견적 승인 흐름**: 작성 → 승인 요청 → 승인 또는 반려(사유) → 새 판. 전이표 하나와 조건부 갱신으로 두 사람이 동시에 승인해도 한 명만 성공(409). 금액은 서버가 원 단위 정수로 계산
-  - **직원 화면**: 토큰은 httpOnly 쿠키에만 두고 프록시에서 갱신(동시 갱신을 하나로 합쳐 재사용 감지가 오작동하지 않게 함). 버튼은 API가 허용한 동작만 표시
-  - **고객 링크 · PDF**: 고객은 로그인 없이 링크에서 승인 · 수정 요청 · 거절(토큰은 해시만 저장, 회수 · 재발송 · 자동 만료). 승인과 같은 트랜잭션에 PDF 작업을 남겨 한 번만 만들고, 저장소가 멈춰도 승인은 되고 작업은 다시 시도. PDF는 브라우저 없이 PDFKit과 한글 글꼴로 만들어 512 MB 무료 서버에서도 동작 ([화면](https://github.com/xoxoworld/sitequote#고객-화면--pdf-4단계-b))
-  - **실시간 알림**: 상태가 바뀌는 트랜잭션 안에서 알림을 기록하고, 커밋 뒤 Redis를 거쳐 Socket.IO로 받는 사람에게만 전달. 브라우저는 토큰 대신 30초짜리 1회용 입장권으로 접속하고, 다시 연결되면 놓친 알림 수를 다시 셈 ([화면](https://github.com/xoxoworld/sitequote#실시간-알림-5단계))
-  - **공정 관리**: 고객이 승인하면 같은 트랜잭션에서 공종별 공정을 만들고, 직원은 일정 · 진행률 · 사진을 기록, 고객은 같은 링크에서 진행 상황을 확인(메모는 직원만). 사진은 앞 바이트로 형식을 확인하고, 작업 큐가 방향을 바로잡고 위치 정보를 지운 WebP로 변환. 올리기 전에 브라우저가 사진을 줄여 Vercel의 4.5MB 본문 한도를 피하고, 다른 사이트 요청과 4MB 초과는 API에 닿기 전에 차단 ([화면](https://github.com/xoxoworld/sitequote#공정-관리-화면-6단계-b))
-  - **jayeon 연동**: jayeon-platform 견적문의가 연동 키(SHA-256 해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 되고 직원에게 실시간 알림. 데모 회사는 받을 때 이름 · 전화번호를 가려 저장해 실제 개인정보가 견적서 · PDF로 이어지지 않음 ([설명](https://github.com/xoxoworld/sitequote#jayeon-연동-7단계))
-  - **배포 · 공개 데모**: Vercel · Render · Neon · Cloudflare R2에 무료로 배포. 가입 없이 역할별 버튼으로 체험하고, 데모 데이터는 API가 매일 04:00에 스스로 초기화. 실제 주소를 브라우저로 끝까지 점검해 로컬 · CI에서는 보이지 않던 문제 4가지(프록시 수, 여러 웹 서버의 동시 로그인 갱신 등)를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
-  - **테스트**: 단위 336 · 통합 276(실제 Postgres · Redis · S3) · E2E 37개를 CI에서 실행
+  - **회사 격리 · 승인 흐름**: 모든 회사 데이터가 회사 범위를 강제하는 한 계층을 거치고 `(tenant_id, id)` 복합 키로 DB에서도 막음. 견적은 전이표 하나와 조건부 갱신이라 두 사람이 동시에 승인해도 한 명만 성공(409)
+  - **고객 링크 · PDF · 알림**: 고객은 로그인 없이 링크에서 승인(토큰은 해시만 저장), 승인과 같은 트랜잭션에 남긴 작업이 PDF를 한 번만 생성. 상태 변경은 커밋 뒤 Redis → Socket.IO로 받는 사람에게만 실시간 알림
+  - **공정 관리 · 현장 사진**: 승인되면 공종별 공정을 만들고 진행률 · 사진을 고객 링크에 공개(메모는 직원만). 사진은 앞 바이트로 형식 확인 후 큐가 방향 보정 · 위치 정보 제거 WebP로 변환
+  - **jayeon 연동**: 다른 서비스의 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 되고, 데모 회사는 받을 때 이름 · 전화번호를 가려 저장
+  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 336 · 통합 276(실제 Postgres · Redis · S3) · E2E 37개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
