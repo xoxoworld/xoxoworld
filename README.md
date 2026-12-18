@@ -404,12 +404,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **23개 커밋** 푸시 — *"Merge pull request #13 from xoxoworld/stage8b-docs"* · *"docs: Add the measured wake-up time"* · *"docs: State the session check as it was measured"* (2026년 12월 18일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#13](https://github.com/xoxoworld/sitequote/pull/13) 오픈 (2026년 12월 18일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#12](https://github.com/xoxoworld/sitequote/pull/12) 오픈 (2026년 12월 18일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#11](https://github.com/xoxoworld/sitequote/pull/11) 오픈 (2026년 12월 18일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#10](https://github.com/xoxoworld/sitequote/pull/10) 오픈 (2026년 12월 18일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **23개 커밋** 푸시 — *"docs: Draft stage 8 deploy and demo design"* · *"Merge pull request #9 from xoxoworld/stage6b-progress-screens"* · *"fix(web): Refresh and explain when a step or photo was deleted …"* (2026년 12월 17일)
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **15개 커밋** 푸시 — *"Merge pull request #30 from xoxoworld/docs/stage7-live"* · *"docs: Add the measured delivery times and the deploy order"* · *"Merge pull request #29 from xoxoworld/stage7b-sitequote-forward…"* (2026년 12월 18일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **36개 커밋** 푸시 — *"Merge pull request #15 from xoxoworld/docs/stage7-live"* · *"docs: Describe the sending side and the measured times"* · *"Merge pull request #14 from xoxoworld/stage7-jayeon-integration"* (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#15](https://github.com/xoxoworld/sitequote/pull/15) 오픈 (2026년 12월 18일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#30](https://github.com/xoxoworld/jayeon-platform/pull/30) 오픈 (2026년 12월 18일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#29](https://github.com/xoxoworld/jayeon-platform/pull/29) 오픈 (2026년 12월 18일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#14](https://github.com/xoxoworld/sitequote/pull/14) 오픈 (2026년 12월 18일)
 
 <!-- END_SECTION:activity -->
 
