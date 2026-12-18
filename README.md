@@ -23,7 +23,7 @@
   - **관리 기능**: 견적문의 API(Zod · 허니팟 · 트랜잭션 안의 요청 횟수 제한)와 문의 관리, 시공실적 CMS(서명 URL 업로드 → `sharp` WebP 변환 → `updateTag`로 즉시 반영), FAQ · 메인 숫자 관리
   - **시공실적**: 검색 · 연도 · 상태 필터, 네이버 지도 위 시·군·구별 실적, 실적 상세 페이지, 메인 대표 실적
   - **상담 전환**: 메인을 8개에서 15개 섹션으로 늘려 견적문의 · 방문예약 동선을 곳곳에 두고, 모바일 하단 상담 바 추가. 인증 · 후기 · 연혁 · 협력사는 가상 데이터라고 배지로 표시
-  - **서비스 연동**: 방문 예약 화면이 따로 배포한 visit-booking-api를 호출하고, 관리자 화면은 역할이 담긴 Supabase 로그인 토큰(Custom Access Token Hook)을 API로 전달
+  - **서비스 연동**: 방문 예약 화면이 따로 배포한 visit-booking-api를 호출하고, 관리자 화면은 역할이 담긴 Supabase 로그인 토큰(Custom Access Token Hook)을 API로 전달. 견적문의는 응답 뒤(`after()`) sitequote로 자동 전달하고, 실패하면 UptimeRobot이 5분마다 부르는 주소로 5분 ~ 12시간 간격 재시도(보내기 전에 `for update skip locked`로 행을 차지해 두 번 보내지 않음)
   - **품질**: 단위 · 통합(실제 DB) · E2E 테스트를 GitHub Actions에서 실행. Lighthouse 모바일 성능은 서브 페이지 60~79 → 94~97, 메인 74 → 93(운영 주소), 접근성 100
 - **백엔드 · visit-booking-api**: Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
   - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 시 중복 방지
@@ -37,6 +37,7 @@
   - **고객 링크 · PDF**: 고객은 로그인 없이 링크에서 승인 · 수정 요청 · 거절(토큰은 해시만 저장, 회수 · 재발송 · 자동 만료). 승인과 같은 트랜잭션에 PDF 작업을 남겨 한 번만 만들고, 저장소가 멈춰도 승인은 되고 작업은 다시 시도. PDF는 브라우저 없이 PDFKit과 한글 글꼴로 만들어 512 MB 무료 서버에서도 동작 ([화면](https://github.com/xoxoworld/sitequote#고객-화면--pdf-4단계-b))
   - **실시간 알림**: 상태가 바뀌는 트랜잭션 안에서 알림을 기록하고, 커밋 뒤 Redis를 거쳐 Socket.IO로 받는 사람에게만 전달. 브라우저는 토큰 대신 30초짜리 1회용 입장권으로 접속하고, 다시 연결되면 놓친 알림 수를 다시 셈 ([화면](https://github.com/xoxoworld/sitequote#실시간-알림-5단계))
   - **공정 관리**: 고객이 승인하면 같은 트랜잭션에서 공종별 공정을 만들고, 직원은 일정 · 진행률 · 사진을 기록, 고객은 같은 링크에서 진행 상황을 확인(메모는 직원만). 사진은 앞 바이트로 형식을 확인하고, 작업 큐가 방향을 바로잡고 위치 정보를 지운 WebP로 변환. 올리기 전에 브라우저가 사진을 줄여 Vercel의 4.5MB 본문 한도를 피하고, 다른 사이트 요청과 4MB 초과는 API에 닿기 전에 차단 ([화면](https://github.com/xoxoworld/sitequote#공정-관리-화면-6단계-b))
+  - **jayeon 연동**: jayeon-platform 견적문의가 연동 키(SHA-256 해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 되고 직원에게 실시간 알림. 데모 회사는 받을 때 이름 · 전화번호를 가려 저장해 실제 개인정보가 견적서 · PDF로 이어지지 않음 ([설명](https://github.com/xoxoworld/sitequote#jayeon-연동-7단계))
   - **배포 · 공개 데모**: Vercel · Render · Neon · Cloudflare R2에 무료로 배포. 가입 없이 역할별 버튼으로 체험하고, 데모 데이터는 API가 매일 04:00에 스스로 초기화. 실제 주소를 브라우저로 끝까지 점검해 로컬 · CI에서는 보이지 않던 문제 4가지(프록시 수, 여러 웹 서버의 동시 로그인 갱신 등)를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
   - **테스트**: 단위 336 · 통합 276(실제 Postgres · Redis · S3) · E2E 37개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
@@ -79,7 +80,7 @@
         <br/>
         <sub>여러 시공사가 함께 쓰는 건설 견적 · 공정 관리 B2B SaaS · 개인</sub>
         <br/>
-        <sub>회사별 데이터 격리 · 역할별 견적 승인 · 로그인 없는 고객 링크 · PDF · 실시간 알림 · 공정 사진 · Vercel + Render 배포</sub>
+        <sub>회사별 데이터 격리 · 역할별 견적 승인 · 로그인 없는 고객 링크 · PDF · 실시간 알림 · 공정 사진 · jayeon 문의 연동 · Vercel + Render 배포</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/NestJS%2012-1a1b26?style=flat-square&logo=nestjs&logoColor=2dd4bf" alt="NestJS 12" />
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
@@ -101,7 +102,7 @@
         <br/>
         <sub>건설사 정적 사이트를 Next.js + Supabase 풀스택으로 재구축 · 개인</sub>
         <br/>
-        <sub>견적문의 API · 관리자 문의 · 시공실적 CMS · 실적 필터 · 지역별 실적 · 상담 동선 · FAQ · 사이트 설정 · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · 단위/통합/E2E CI</sub>
+        <sub>견적문의 API · 관리자 문의 · 시공실적 CMS · 실적 필터 · 지역별 실적 · 상담 동선 · FAQ · 사이트 설정 · 방문 예약 · 알림 관리 · 역할별 RLS · 외부 API 연동 · sitequote 문의 전달 · 단위/통합/E2E CI</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
@@ -315,7 +316,7 @@
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
-| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
