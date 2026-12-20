@@ -404,12 +404,12 @@
 
 <!-- START_SECTION:activity -->
 
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **2개 커밋** 푸시 — *"Merge pull request #17 from xoxoworld/chore/next-16.5.2-security"* · *"chore: next 16.5.2 보안 패치"* (2026년 12월 20일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#17](https://github.com/xoxoworld/sitequote/pull/17) 오픈 (2026년 12월 20일)
+- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **2개 커밋** 푸시 — *"Merge pull request #32 from xoxoworld/chore/next-16.5.2-security"* · *"chore: next 16.5.2 보안 패치"* (2026년 12월 20일)
+- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#32](https://github.com/xoxoworld/jayeon-platform/pull/32) 오픈 (2026년 12월 20일)
 - 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **1개 커밋** 푸시 — *"Initial commit"* (2026년 12월 20일)
 - 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **25개 커밋** 푸시 — *"Merge pull request #16 from xoxoworld/stage9-deposit-payment"* · *"fix(web): Reuse the refund key while the refund body is unchang…"* · *"test(api): Pin the 24 h refund give-up boundary"* (2026년 12월 19일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#16](https://github.com/xoxoworld/sitequote/pull/16) 오픈 (2026년 12월 19일)
-- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **2개 커밋** 푸시 — *"Merge pull request #31 from xoxoworld/fix/forwarding-minors"* · *"fix: Close the sitequote forwarding gaps left from stage 7"* (2026년 12월 19일)
-- 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#31](https://github.com/xoxoworld/jayeon-platform/pull/31) 오픈 (2026년 12월 19일)
-- 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **15개 커밋** 푸시 — *"Merge pull request #30 from xoxoworld/docs/stage7-live"* · *"docs: Add the measured delivery times and the deploy order"* · *"Merge pull request #29 from xoxoworld/stage7b-sitequote-forward…"* (2026년 12월 18일)
 
 <!-- END_SECTION:activity -->
 
