@@ -405,12 +405,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **2개 커밋** 푸시 — *"Merge pull request #17 from xoxoworld/chore/next-16.5.2-security"* · *"chore: next 16.5.2 보안 패치"* (2026년 12월 20일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **8개 커밋** 푸시 — *"Merge pull request #19 from xoxoworld/fix/toss-key-config-errors"* · *"fix(api): Also treat a malformed or invalid Toss key as ours"* · *"style: Format the Toss client test"* (2026년 12월 20일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#19](https://github.com/xoxoworld/sitequote/pull/19) 오픈 (2026년 12월 20일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#18](https://github.com/xoxoworld/sitequote/pull/18) 오픈 (2026년 12월 20일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#17](https://github.com/xoxoworld/sitequote/pull/17) 오픈 (2026년 12월 20일)
 - 🔨 [`jayeon-platform`](https://github.com/xoxoworld/jayeon-platform/commits)에 **2개 커밋** 푸시 — *"Merge pull request #32 from xoxoworld/chore/next-16.5.2-security"* · *"chore: next 16.5.2 보안 패치"* (2026년 12월 20일)
 - 🔀 [**jayeon-platform**](https://github.com/xoxoworld/jayeon-platform)에 PR [#32](https://github.com/xoxoworld/jayeon-platform/pull/32) 오픈 (2026년 12월 20일)
-- 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **1개 커밋** 푸시 — *"Initial commit"* (2026년 12월 20일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **25개 커밋** 푸시 — *"Merge pull request #16 from xoxoworld/stage9-deposit-payment"* · *"fix(web): Reuse the refund key while the refund body is unchang…"* · *"test(api): Pin the 24 h refund give-up boundary"* (2026년 12월 19일)
 
 <!-- END_SECTION:activity -->
 
