@@ -407,12 +407,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **13개 커밋** 푸시 — *"Merge pull request #21 from xoxoworld/fix/billing-minors"* · *"fix(web): Stream billing apart from the quote and keep keyboard…"* · *"fix(api): Keep no billing reset list while billing is off"* (2026년 12월 22일)
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **27개 커밋** 푸시 — *"Merge pull request #22 from xoxoworld/stage11-contract-changes"* · *"fix: Let a refused change be dropped and keep changes, steps an…"* · *"docs: Document stage 11 contract changes and seed one in the de…"* (2026년 12월 22일)
+- 🔨 [`sitequote-billing`](https://github.com/xoxoworld/sitequote-billing/commits)에 **8개 커밋** 푸시 — *"Merge pull request #3 from xoxoworld/stage11-contract-revision"* · *"fix: Do not refuse a claim when a late deposit exceeds the rest…"* · *"fix: Keep the deposit settling exactly after a contract cut"* (2026년 12월 22일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#22](https://github.com/xoxoworld/sitequote/pull/22) 오픈 (2026년 12월 22일)
+- 🔀 [**sitequote-billing**](https://github.com/xoxoworld/sitequote-billing)에 PR [#3](https://github.com/xoxoworld/sitequote-billing/pull/3) 오픈 (2026년 12월 22일)
 - 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#21](https://github.com/xoxoworld/sitequote/pull/21) 오픈 (2026년 12월 22일)
-- 🔨 [`sitequote-billing`](https://github.com/xoxoworld/sitequote-billing/commits)에 **2개 커밋** 푸시 — *"Merge pull request #2 from xoxoworld/docs/render-memory-note"* · *"docs: Note Render memory after deploy"* (2026년 12월 22일)
 - 🔀 [**sitequote-billing**](https://github.com/xoxoworld/sitequote-billing)에 PR [#2](https://github.com/xoxoworld/sitequote-billing/pull/2) 오픈 (2026년 12월 22일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#20](https://github.com/xoxoworld/sitequote/pull/20) 오픈 (2026년 12월 22일)
-- 🔨 [`sitequote-billing`](https://github.com/xoxoworld/sitequote-billing/commits)에 **11개 커밋** 푸시 — *"Merge pull request #1 from xoxoworld/stage10a-billing"* · *"build: Make gradlew executable"* · *"docs: Update test count"* (2026년 12월 21일)
 
 <!-- END_SECTION:activity -->
 
