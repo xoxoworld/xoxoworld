@@ -16,6 +16,7 @@
 - **jayeon-platform**: 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase** 풀스택으로 다시 만들었습니다.
 - **visit-booking-api**: 동시에 들어온 예약 중 하나만 받도록 DB 제약으로 막는 **Express + PostgreSQL** 예약 API입니다.
 - **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들어 공개 데모로 배포했습니다.
+- **harucourse**: 동네와 취향을 고르면 AI가 서울 하루 코스를 짜고, 시간과 영업 여부는 코드가 검사하는 **Next.js + Gemini** 앱입니다.
 
 #### 📌 Key Highlights
 - **풀스택 · [jayeon-platform](https://github.com/xoxoworld/jayeon-platform)** ([라이브](https://jayeon-platform.vercel.app)): 건설사 정적 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
@@ -34,6 +35,10 @@
   - **연동 · 결제**: jayeon 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 됨. 고객은 링크에서 계약금 10%를 Toss(테스트 키)로 결제하고, 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 바꾸며 5분 점검이 놓친 승인 · 환불을 맞춤
   - **기성 청구 · 계약 변경 (Spring Boot)**: 공사 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 공종 금액 × 진행률로 계산하고 계약금은 회차마다 비례 차감, 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같음. 같은 `Idempotency-Key`로 다시 눌러도 한 회차, billing이 잠들어 있으면 그 칸만 "깨우는 중". 설계 변경 · 추가 공사는 고객이 링크에서 승인하면 계약 금액이 바뀌고, 다음 청구가 계약 차수와 함께 새 금액을 전달
   - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 426 · 통합 476(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+- **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Gemini API · 카카오맵
+  - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
+  - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시. 하루 호출 수와 1인당 횟수 제한
+  - **테스트**: 단위 127 · 통합 31(실제 Postgres) · E2E 7개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
@@ -158,6 +163,30 @@
         <img src="https://img.shields.io/badge/OpenAI%20API-1a1b26?style=flat-square" alt="OpenAI" />
         <br/><br/>
         <a href="https://est-fe-13-3st-finalproject.vercel.app">
+          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <br/>
+        <sub>🔓 Public Repo</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="50%">
+        <a href="https://github.com/xoxoworld/harucourse">
+          <b>harucourse</b>
+        </a>
+        <br/>
+        <sub>AI가 짜 주는 서울 하루 코스 · 개인</sub>
+        <br/>
+        <sub>후보 안에서만 고르는 AI · 영업시간 검사 · 모델 전환과 예시 코스 · 호출 한도 · 카카오맵 노선 · Vercel + Neon 배포</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
+        <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
+        <br/>
+        <img src="https://img.shields.io/badge/Gemini%20API-1a1b26?style=flat-square&logo=googlegemini&logoColor=2dd4bf" alt="Gemini API" />
+        <img src="https://img.shields.io/badge/Prisma%207-1a1b26?style=flat-square&logo=prisma&logoColor=2dd4bf" alt="Prisma 7" />
+        <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
+        <br/><br/>
+        <a href="https://harucourse-one.vercel.app">
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
