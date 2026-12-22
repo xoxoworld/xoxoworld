@@ -32,8 +32,8 @@
   - **고객 링크 · PDF · 알림**: 고객은 로그인 없이 링크에서 승인(토큰은 해시만 저장), 승인과 같은 트랜잭션에 남긴 작업이 PDF를 한 번만 생성. 상태 변경은 커밋 뒤 Redis → Socket.IO로 받는 사람에게만 실시간 알림
   - **공정 관리 · 현장 사진**: 승인되면 공종별 공정을 만들고 진행률 · 사진을 고객 링크에 공개(메모는 직원만). 사진은 앞 바이트로 형식 확인 후 큐가 방향 보정 · 위치 정보 제거 WebP로 변환
   - **연동 · 결제**: jayeon 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 됨. 고객은 링크에서 계약금 10%를 Toss(테스트 키)로 결제하고, 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 바꾸며 5분 점검이 놓친 승인 · 환불을 맞춤
-  - **기성 청구 (Spring Boot)**: 공사 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 공종 금액 × 진행률로 계산하고 계약금은 회차마다 비례 차감, 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같음. 같은 `Idempotency-Key`로 다시 눌러도 한 회차, billing이 잠들어 있으면 그 칸만 "깨우는 중"
-  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 391 · 통합 422(실제 Postgres · Redis · S3) · E2E 43개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+  - **기성 청구 · 계약 변경 (Spring Boot)**: 공사 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 공종 금액 × 진행률로 계산하고 계약금은 회차마다 비례 차감, 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같음. 같은 `Idempotency-Key`로 다시 눌러도 한 회차, billing이 잠들어 있으면 그 칸만 "깨우는 중". 설계 변경 · 추가 공사는 고객이 링크에서 승인하면 계약 금액이 바뀌고, 다음 청구가 계약 차수와 함께 새 금액을 전달
+  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 426 · 통합 476(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
@@ -74,7 +74,7 @@
         <br/>
         <sub>여러 시공사가 함께 쓰는 건설 견적 · 공정 관리 B2B SaaS · 개인</sub>
         <br/>
-        <sub>회사별 데이터 격리 · 역할별 견적 승인 · 로그인 없는 고객 링크 · PDF · 실시간 알림 · 공정 사진 · jayeon 문의 연동 · Toss 계약금 결제 · Spring Boot 기성 청구 · Vercel + Render 배포</sub>
+        <sub>회사별 데이터 격리 · 역할별 견적 승인 · 로그인 없는 고객 링크 · PDF · 실시간 알림 · 공정 사진 · jayeon 문의 연동 · Toss 계약금 결제 · Spring Boot 기성 청구 · 계약 변경 · Vercel + Render 배포</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/NestJS%2012-1a1b26?style=flat-square&logo=nestjs&logoColor=2dd4bf" alt="NestJS 12" />
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
@@ -313,7 +313,7 @@
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
-| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · Toss 계약금 결제 · 기성 청구 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · Toss 계약금 결제 · 기성 청구 · 계약 변경 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
