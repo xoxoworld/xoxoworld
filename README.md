@@ -42,7 +42,7 @@
   - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시. 하루 호출 수와 1인당 횟수 제한
   - **테스트**: 단위 175 · 통합 64(실제 Postgres) · E2E 35개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
-- **AI 활용**: 서비스에는 OpenAI API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
+- **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
 <br/>
 
@@ -282,8 +282,12 @@
 <p>
   <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express" />
+  <img src="https://img.shields.io/badge/NestJS-1a1b26?style=flat-square&logo=nestjs&logoColor=E0234E" alt="NestJS" />
+  <img src="https://img.shields.io/badge/Spring%20Boot-1a1b26?style=flat-square&logo=springboot&logoColor=6DB33F" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/Prisma-1a1b26?style=flat-square&logo=prisma&logoColor=FFFFFF" alt="Prisma" />
   <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
   <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Redis-1a1b26?style=flat-square&logo=redis&logoColor=FF4438" alt="Redis" />
   <img src="https://img.shields.io/badge/Zod-1a1b26?style=flat-square&logo=zod&logoColor=3E67B1" alt="Zod" />
   <img src="https://img.shields.io/badge/JWT-1a1b26?style=flat-square&logo=jsonwebtokens&logoColor=FFFFFF" alt="JWT" />
   <img src="https://img.shields.io/badge/Resend-1a1b26?style=flat-square&logo=resend&logoColor=FFFFFF" alt="Resend" />
@@ -335,16 +339,17 @@
 
 ## 🚀 Projects & Showcases
 
-대표 프로젝트 외의 작업 전체 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
+대표 프로젝트를 포함한 작업 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
 
 <details>
-<summary><b>🧩 풀스택 · 백엔드</b> (5)</summary>
+<summary><b>🧩 풀스택 · 백엔드</b> (6)</summary>
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
-| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · Toss 계약금 결제 · 기성 청구 · 계약 변경 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS, 대표 프로젝트 (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · Toss 계약금 결제 · 기성 청구 · 계약 변경 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
+| harucourse | AI가 짜 주는 서울 하루 코스 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / Gemini API / 카카오맵 / Vitest / Playwright | [코드](https://github.com/xoxoworld/harucourse) · [데모](https://harucourse-one.vercel.app) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
