@@ -407,12 +407,12 @@
 
 <!-- START_SECTION:activity -->
 
+- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **13개 커밋** 푸시 — *"Merge pull request #21 from xoxoworld/fix/billing-minors"* · *"fix(web): Stream billing apart from the quote and keep keyboard…"* · *"fix(api): Keep no billing reset list while billing is off"* (2026년 12월 22일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#21](https://github.com/xoxoworld/sitequote/pull/21) 오픈 (2026년 12월 22일)
+- 🔨 [`sitequote-billing`](https://github.com/xoxoworld/sitequote-billing/commits)에 **2개 커밋** 푸시 — *"Merge pull request #2 from xoxoworld/docs/render-memory-note"* · *"docs: Note Render memory after deploy"* (2026년 12월 22일)
+- 🔀 [**sitequote-billing**](https://github.com/xoxoworld/sitequote-billing)에 PR [#2](https://github.com/xoxoworld/sitequote-billing/pull/2) 오픈 (2026년 12월 22일)
+- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#20](https://github.com/xoxoworld/sitequote/pull/20) 오픈 (2026년 12월 22일)
 - 🔨 [`sitequote-billing`](https://github.com/xoxoworld/sitequote-billing/commits)에 **11개 커밋** 푸시 — *"Merge pull request #1 from xoxoworld/stage10a-billing"* · *"build: Make gradlew executable"* · *"docs: Update test count"* (2026년 12월 21일)
-- 🔀 [**sitequote-billing**](https://github.com/xoxoworld/sitequote-billing)에 PR [#1](https://github.com/xoxoworld/sitequote-billing/pull/1) 오픈 (2026년 12월 21일)
-- 🔨 [`sitequote`](https://github.com/xoxoworld/sitequote/commits)에 **8개 커밋** 푸시 — *"Merge pull request #19 from xoxoworld/fix/toss-key-config-errors"* · *"fix(api): Also treat a malformed or invalid Toss key as ours"* · *"style: Format the Toss client test"* (2026년 12월 20일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#19](https://github.com/xoxoworld/sitequote/pull/19) 오픈 (2026년 12월 20일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#18](https://github.com/xoxoworld/sitequote/pull/18) 오픈 (2026년 12월 20일)
-- 🔀 [**sitequote**](https://github.com/xoxoworld/sitequote)에 PR [#17](https://github.com/xoxoworld/sitequote/pull/17) 오픈 (2026년 12월 20일)
 
 <!-- END_SECTION:activity -->
 
