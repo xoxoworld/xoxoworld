@@ -446,12 +446,12 @@
 
 <!-- START_SECTION:activity -->
 
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **1개 커밋** 푸시 — *"Merge pull request #10 from xoxoworld/fix/reason-time"* (2026년 12월 24일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#10](https://github.com/xoxoworld/harucourse/pull/10) 오픈 (2026년 12월 24일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **71개 커밋** 푸시 — *"fix: Hide reasons that contradict the visit time or order"* · *"Merge pull request #9 from xoxoworld/fix/same-taste-runs"* · *"fix: Break up long runs of the same taste"* (2026년 12월 23일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#9](https://github.com/xoxoworld/harucourse/pull/9) 오픈 (2026년 12월 23일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#8](https://github.com/xoxoworld/harucourse/pull/8) 오픈 (2026년 12월 23일)
 - 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#7](https://github.com/xoxoworld/harucourse/pull/7) 오픈 (2026년 12월 23일)
-- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **56개 커밋** 푸시 — *"Merge pull request #6 from xoxoworld/stage3b-popups"* · *"docs: Record stage 3b result"* · *"fix: Say why a popup is missing and let its slot be swapped"* (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#6](https://github.com/xoxoworld/harucourse/pull/6) 오픈 (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#5](https://github.com/xoxoworld/harucourse/pull/5) 오픈 (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#4](https://github.com/xoxoworld/harucourse/pull/4) 오픈 (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#3](https://github.com/xoxoworld/harucourse/pull/3) 오픈 (2026년 12월 23일)
 
 <!-- END_SECTION:activity -->
 
