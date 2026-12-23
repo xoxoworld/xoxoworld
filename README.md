@@ -41,7 +41,8 @@
   - **로그인 · 저장 · 공유**: 구글로 로그인해 코스를 저장하고, 로그인 없이 보는 링크로 공유. 브라우저는 장소 번호와 머무는 시간만 보내고 나머지는 서버가 다시 계산. 구글 토큰 · 프로필 사진 · IP는 저장하지 않음
   - **팝업 등록**: 지도에서 고른 팝업이 기간 안이면 등록한 사람의 코스에만 들어감. 지도가 안 떠도 버튼과 글로 위치를 정할 수 있고, 링크는 공유 화면에 나오지 않음
   - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시. 하루 호출 수와 1인당 횟수 제한
-  - **테스트**: 단위 200 · 통합 79(실제 Postgres) · E2E 48개를 CI에서 실행
+  - **정확도 측정**: 실제 Gemini로 75번 재어 첫 답 8번 · 다시 물은 답 31번 중 9번의 규칙 위반을 확인. 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함 ([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md))
+  - **테스트**: 단위 221 · 통합 79(실제 Postgres) · E2E 48개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
@@ -180,7 +181,7 @@
         <br/>
         <sub>AI가 짜 주는 서울 하루 코스 · 개인</sub>
         <br/>
-        <sub>후보 안에서만 고르는 AI · 영업시간 검사 · 구글 로그인 · 코스 저장 · 공유 링크 · 팝업 등록 · 모델 전환과 예시 코스 · 호출 한도 · 카카오맵 노선 · Vercel + Neon 배포</sub>
+        <sub>후보 안에서만 고르는 AI · 영업시간 검사 · 구글 로그인 · 코스 저장 · 공유 링크 · 팝업 등록 · 모델 전환과 예시 코스 · 정확도 측정 · 호출 한도 · 카카오맵 노선 · Vercel + Neon 배포</sub>
         <br/><br/>
         <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
         <img src="https://img.shields.io/badge/TypeScript-1a1b26?style=flat-square&logo=typescript&logoColor=2dd4bf" alt="TypeScript" />
