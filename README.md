@@ -444,12 +444,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **44개 커밋** 푸시 — *"Merge pull request #4 from xoxoworld/stage3a-save-share"* · *"docs: Record the account deletion check"* · *"docs: Record stage 3a result"* (2026년 12월 23일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#7](https://github.com/xoxoworld/harucourse/pull/7) 오픈 (2026년 12월 23일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **56개 커밋** 푸시 — *"Merge pull request #6 from xoxoworld/stage3b-popups"* · *"docs: Record stage 3b result"* · *"fix: Say why a popup is missing and let its slot be swapped"* (2026년 12월 23일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#6](https://github.com/xoxoworld/harucourse/pull/6) 오픈 (2026년 12월 23일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#5](https://github.com/xoxoworld/harucourse/pull/5) 오픈 (2026년 12월 23일)
 - 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#4](https://github.com/xoxoworld/harucourse/pull/4) 오픈 (2026년 12월 23일)
 - 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#3](https://github.com/xoxoworld/harucourse/pull/3) 오픈 (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#2](https://github.com/xoxoworld/harucourse/pull/2) 오픈 (2026년 12월 23일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#1](https://github.com/xoxoworld/harucourse/pull/1) 오픈 (2026년 12월 23일)
-- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **4개 커밋** 푸시 — *"fix: Show verdict evidence and mask the key before truncating"* · *"chore: Add place data check script"* · *"docs: Switch design to zero-cost data sources and add stage 0 p…"* (2026년 12월 22일)
 
 <!-- END_SECTION:activity -->
 
