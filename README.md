@@ -35,13 +35,14 @@
   - **연동 · 결제**: jayeon 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 됨. 고객은 링크에서 계약금 10%를 Toss(테스트 키)로 결제하고, 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 바꾸며 5분 점검이 놓친 승인 · 환불을 맞춤
   - **기성 청구 · 계약 변경**: 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같고, 같은 `Idempotency-Key`로 다시 눌러도 한 회차. 고객이 변경을 승인하면 다음 청구부터 새 계약 금액으로 계산
   - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 441 · 통합 477(실제 Postgres · Redis · S3) · E2E 49개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
-- **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵
+- **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 12개 동네의 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵
   - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
   - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 시각을 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 실패하면 지금 코스를 그대로 둠
   - **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 직접 찾은 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저가 보낸 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
   - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시
-  - **정확도 측정**: 실제 Gemini로 75번 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 두 시간 넘게 일찍 끝나던 코스는 코드가 채우게 고쳐 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
-  - **테스트**: 단위 251 · 통합 81(실제 Postgres) · E2E 50개를 CI에서 실행
+  - **정확도 측정**: 실제 Gemini로 75번 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 두 시간 넘게 일찍 끝나던 코스는 코드가 채우게 고쳐 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md)). 동네를 3곳에서 12곳으로 넓힌 뒤 새 동네에서 다시 재어, AI가 짠 55개에서도 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md))
+  - **화면과 접근성**: 장소를 접어 하루를 한눈에 보여 주고, 펼치면 사진과 출처를 표시. 다크 모드, 글자 200% 확대, 겹치는 지도 핀 묶기를 지원
+  - **테스트**: 단위 263 · 통합 88(실제 Postgres) · E2E 70개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
