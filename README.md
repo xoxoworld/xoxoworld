@@ -34,7 +34,7 @@
   - **공정 관리 · 현장 사진**: 승인되면 공종별 공정을 만들고 진행률 · 사진을 고객 링크에 공개(메모는 직원만). 사진은 앞 바이트로 형식 확인 후 큐가 방향 보정 · 위치 정보 제거 WebP로 변환
   - **연동 · 결제**: jayeon 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 됨. 고객은 링크에서 계약금 10%를 Toss(테스트 키)로 결제하고, 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 바꾸며 5분 점검이 놓친 승인 · 환불을 맞춤
   - **기성 청구 · 계약 변경 (Spring Boot)**: 공사 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 공종 금액 × 진행률로 계산하고 계약금은 회차마다 비례 차감, 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같음. 같은 `Idempotency-Key`로 다시 눌러도 한 회차, billing이 잠들어 있으면 그 칸만 "깨우는 중". 설계 변경 · 추가 공사는 고객이 링크에서 승인하면 계약 금액이 바뀌고, 다음 청구가 계약 차수와 함께 새 금액을 전달
-  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 426 · 통합 476(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 441 · 통합 477(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
 - **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵
   - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
   - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 시각을 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 실패하면 지금 코스를 그대로 둠
