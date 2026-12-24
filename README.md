@@ -33,16 +33,14 @@
   - **고객 링크 · PDF · 알림**: 고객은 로그인 없이 링크에서 승인(토큰은 해시만 저장), 승인과 같은 트랜잭션에 남긴 작업이 PDF를 한 번만 생성. 상태 변경은 커밋 뒤 Redis → Socket.IO로 받는 사람에게만 실시간 알림
   - **공정 관리 · 현장 사진**: 승인되면 공종별 공정을 만들고 진행률 · 사진을 고객 링크에 공개(메모는 직원만). 사진은 앞 바이트로 형식 확인 후 큐가 방향 보정 · 위치 정보 제거 WebP로 변환
   - **연동 · 결제**: jayeon 문의가 연동 키(해시만 저장) · `Idempotency-Key`로 들어와 견적 요청이 됨. 고객은 링크에서 계약금 10%를 Toss(테스트 키)로 결제하고, 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 바꾸며 5분 점검이 놓친 승인 · 환불을 맞춤
-  - **기성 청구 · 계약 변경 (Spring Boot)**: 공사 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 공종 금액 × 진행률로 계산하고 계약금은 회차마다 비례 차감, 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같음. 같은 `Idempotency-Key`로 다시 눌러도 한 회차, billing이 잠들어 있으면 그 칸만 "깨우는 중". 설계 변경 · 추가 공사는 고객이 링크에서 승인하면 계약 금액이 바뀌고, 다음 청구가 계약 차수와 함께 새 금액을 전달
-  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 426 · 통합 476(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+  - **기성 청구 · 계약 변경**: 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 만들어 HMAC 서명 요청으로 연결. 마지막 회차가 남은 금액을 맞춰 합계가 계약 총액과 같고, 같은 `Idempotency-Key`로 다시 눌러도 한 회차. 고객이 변경을 승인하면 다음 청구부터 새 계약 금액으로 계산
+  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 가입 없는 역할별 데모를 매일 자동 초기화. 단위 441 · 통합 477(실제 Postgres · Redis · S3) · E2E 48개를 CI에서 실행하고, 배포 후 실제 주소에서만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
 - **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵
   - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
   - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 시각을 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 실패하면 지금 코스를 그대로 둠
-  - **로그인 · 저장 · 공유**: 구글로 로그인해 코스를 저장하고, 로그인 없이 보는 링크로 공유. 브라우저는 장소 번호와 머무는 시간만 보내고 나머지는 서버가 다시 계산. 구글 토큰 · 프로필 사진 · IP는 저장하지 않음
-  - **팝업 등록**: 지도에서 고른 팝업이 기간 안이면 등록한 사람의 코스에만 들어감. 지도가 안 떠도 버튼과 글로 위치를 정할 수 있고, 링크는 공유 화면에 나오지 않음
-  - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시. 하루 호출 수와 1인당 횟수 제한
-  - **정확도 측정**: 실제 Gemini로 75번 재어 첫 답 8번 · 다시 물은 답 31번 중 9번의 규칙 위반을 확인. 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함 ([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md))
-  - **긴 하루 채우기**: 측정에서 찾은 약점(두 시간 넘게 일찍 끝난 코스 75개 중 17개)을, 남는 시간을 코드가 가까운 곳 · 빠진 저녁으로 채우게 고쳐 다시 재니 AI가 짠 70개 중 0개. 같은 취향이 길게 이어지면 다른 취향이나 가까운 명소를 끼움 ([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
+  - **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 직접 찾은 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저가 보낸 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
+  - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시
+  - **정확도 측정**: 실제 Gemini로 75번 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 두 시간 넘게 일찍 끝나던 코스는 코드가 채우게 고쳐 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
   - **테스트**: 단위 251 · 통합 81(실제 Postgres) · E2E 49개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
@@ -152,30 +150,6 @@
         <sub>🔓 Public Repo</sub>
       </td>
       <td align="center" valign="top" width="50%">
-        <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
-          <b>깃깔나는 레시피</b>
-        </a>
-        <br/>
-        <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티 · 4인 팀</sub>
-        <br/>
-        <sub>담당: 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기</sub>
-        <br/><br/>
-        <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=2dd4bf" alt="React 19" />
-        <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=2dd4bf" alt="Supabase" />
-        <br/>
-        <img src="https://img.shields.io/badge/MUI-1a1b26?style=flat-square&logo=mui&logoColor=2dd4bf" alt="MUI" />
-        <img src="https://img.shields.io/badge/Emotion-1a1b26?style=flat-square&logo=emotion&logoColor=2dd4bf" alt="Emotion" />
-        <img src="https://img.shields.io/badge/OpenAI%20API-1a1b26?style=flat-square" alt="OpenAI" />
-        <br/><br/>
-        <a href="https://est-fe-13-3st-finalproject.vercel.app">
-          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
-        </a>
-        <br/>
-        <sub>🔓 Public Repo</sub>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="50%">
         <a href="https://github.com/xoxoworld/harucourse">
           <b>harucourse</b>
         </a>
@@ -192,6 +166,30 @@
         <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
         <br/><br/>
         <a href="https://harucourse-one.vercel.app">
+          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <br/>
+        <sub>🔓 Public Repo</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="50%">
+        <a href="https://github.com/xoxoworld/EST_fe_13_3rd_Finalproject">
+          <b>깃깔나는 레시피</b>
+        </a>
+        <br/>
+        <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티 · 4인 팀</sub>
+        <br/>
+        <sub>담당: 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=2dd4bf" alt="React 19" />
+        <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=2dd4bf" alt="Supabase" />
+        <br/>
+        <img src="https://img.shields.io/badge/MUI-1a1b26?style=flat-square&logo=mui&logoColor=2dd4bf" alt="MUI" />
+        <img src="https://img.shields.io/badge/Emotion-1a1b26?style=flat-square&logo=emotion&logoColor=2dd4bf" alt="Emotion" />
+        <img src="https://img.shields.io/badge/OpenAI%20API-1a1b26?style=flat-square" alt="OpenAI" />
+        <br/><br/>
+        <a href="https://est-fe-13-3st-finalproject.vercel.app">
           <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
         </a>
         <br/>
@@ -286,6 +284,7 @@
   <img src="https://img.shields.io/badge/Node.js-1a1b26?style=flat-square&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-1a1b26?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express" />
   <img src="https://img.shields.io/badge/NestJS-1a1b26?style=flat-square&logo=nestjs&logoColor=E0234E" alt="NestJS" />
+  <img src="https://img.shields.io/badge/Java-1a1b26?style=flat-square&logo=openjdk&logoColor=FFFFFF" alt="Java" />
   <img src="https://img.shields.io/badge/Spring%20Boot-1a1b26?style=flat-square&logo=springboot&logoColor=6DB33F" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/Prisma-1a1b26?style=flat-square&logo=prisma&logoColor=FFFFFF" alt="Prisma" />
   <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
@@ -345,13 +344,14 @@
 대표 프로젝트를 포함한 작업 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
 
 <details>
-<summary><b>🧩 풀스택 · 백엔드</b> (6)</summary>
+<summary><b>🧩 풀스택 · 백엔드</b> (7)</summary>
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
 | jayeon-platform | 건설사 정적 사이트를 풀스택으로 재구축 (대표 프로젝트) | Next.js 16 / Supabase Auth · Storage / RLS / sharp / Zod / Vitest / Playwright | [코드](https://github.com/xoxoworld/jayeon-platform) · [데모](https://jayeon-platform.vercel.app) |
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [코드](https://github.com/xoxoworld/visit-booking-api) · [예약 화면](https://jayeon-platform.vercel.app/contact/visit) |
 | sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS, 대표 프로젝트 (인증 · 회사 격리 · 견적 승인 · 직원 화면 · 고객 링크 · PDF · 실시간 알림 · 공정 관리 · jayeon 연동 · Toss 계약금 결제 · 기성 청구 · 계약 변경 · 공개 데모) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / sharp / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote) |
+| sitequote-billing | sitequote의 기성 청구를 맡는 내부 API (회차 계산 · 계약 변경 반영 · HMAC 서명 검증) | Spring Boot 4 / Java 21 / JPA / Flyway / PostgreSQL / Testcontainers | [코드](https://github.com/xoxoworld/sitequote-billing) |
 | harucourse | AI가 짜 주는 서울 하루 코스 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / Gemini API / 카카오맵 / Vitest / Playwright | [코드](https://github.com/xoxoworld/harucourse) · [데모](https://harucourse-one.vercel.app) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | [코드](https://github.com/xoxoworld/JAYEON-CONSTRUCTION) |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
