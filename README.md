@@ -448,12 +448,12 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **23개 커밋** 푸시 — *"Merge pull request #19 from xoxoworld/fix/early-submit"* · *"test: Wait for the submit button before pressing it"* · *"fix: Keep form values when submit is pressed before the page is…"* (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#19](https://github.com/xoxoworld/harucourse/pull/19) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#18](https://github.com/xoxoworld/harucourse/pull/18) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#17](https://github.com/xoxoworld/harucourse/pull/17) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#16](https://github.com/xoxoworld/harucourse/pull/16) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#15](https://github.com/xoxoworld/harucourse/pull/15) 오픈 (2026년 12월 25일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **77개 커밋** 푸시 — *"Merge pull request #27 from xoxoworld/fix/faster-map"* · *"perf: Load a small font subset first and keep zod out of the br…"* · *"Merge pull request #26 from xoxoworld/stage9f-standard"* (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#27](https://github.com/xoxoworld/harucourse/pull/27) 오픈 (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#26](https://github.com/xoxoworld/harucourse/pull/26) 오픈 (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#25](https://github.com/xoxoworld/harucourse/pull/25) 오픈 (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#24](https://github.com/xoxoworld/harucourse/pull/24) 오픈 (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#23](https://github.com/xoxoworld/harucourse/pull/23) 오픈 (2026년 12월 25일)
 
 <!-- END_SECTION:activity -->
 
