@@ -40,9 +40,10 @@
   - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 시각을 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 꼭 갈 곳을 3곳까지 미리 넣을 수 있고, AI가 빼거나 순서를 틀리면 코드가 자리를 찾아 넣음. 실패하면 지금 코스를 그대로 둠
   - **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 직접 찾은 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저가 보낸 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
   - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 안내와 함께 표시
-  - **정확도 측정**: 실제 Gemini로 75번 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 두 시간 넘게 일찍 끝나던 코스는 코드가 채우게 고쳐 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md)). 동네를 3곳에서 12곳으로 넓힌 뒤 새 동네에서 다시 재어, AI가 짠 55개에서, 19곳으로 넓힌 뒤에는 60개에서 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md)). 꼭 갈 곳을 넣은 20번 중 19번은 모두 들어간 코스가 나오고 1번은 이유를 알리고 멈춤([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage7b-result.md))
-  - **화면과 접근성**: 장소를 접어 하루를 한눈에 보여 주고, 펼치면 사진과 출처를 표시. 다크 모드, 글자 200% 확대, 겹치는 지도 핀 묶기를 지원
-  - **테스트**: 단위 269 · 통합 97(실제 Postgres) · E2E 79개를 CI에서 실행
+  - **정확도 측정**: 실제 Gemini로 75번 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 두 시간 넘게 일찍 끝나던 코스는 코드가 채우게 고쳐 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md)). 동네를 3곳에서 12곳으로 넓힌 뒤 새 동네에서 다시 재어, AI가 짠 55개에서, 19곳으로 넓힌 뒤에는 60개에서, 이동 시간 계산을 실제 길에 맞춰 고친 뒤 19곳 모두에서 잰 57개에서 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md), [이동 시간](https://github.com/xoxoworld/harucourse/blob/main/docs/stage8b-result.md)). 꼭 갈 곳을 넣은 20번 중 19번은 모두 들어간 코스가 나오고 1번은 이유를 알리고 멈춤([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage7b-result.md))
+  - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 길과 시간을 받아, 늦어질 때만 시각을 다시 맞춤. 받지 못하면 직선거리로 어림한 값을 그대로 씀. 길 자료는 저장하지 않고 AI에도 보내지 않음
+  - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 휴대폰은 아래쪽 메뉴, PC는 조건 옆에 예시 코스와 지도를 배치. 일정을 스크롤하면 노선 위의 열차가 나아가고 지도가 지금 장소로 움직이며, 당일에는 지금 있을 곳과 출발 · 도착 시각을 표시. 다크 모드, 고대비 설정, 글자 200% 확대, 아이폰의 글자 크기 설정을 지원하고 홈 화면에 앱처럼 추가할 수 있음
+  - **테스트**: 단위 279 · 통합 106(실제 Postgres) · E2E 126개를 CI에서 실행
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
