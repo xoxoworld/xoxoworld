@@ -17,6 +17,8 @@ const path = require("path");
  * Both sources are merged, de-duplicated and sorted newest first.
  *
  * Tech Blog lists the Velog feed newest first. Hand-written lines are kept as they are.
+ * Velog refuses requests from GitHub Actions (seen 2026-12-27), so the daily job leaves that section alone:
+ * after writing a post, run this script on your own computer.
  */
 
 const USERNAME = "xoxoworld";
@@ -256,7 +258,15 @@ async function main() {
         console.error(`[warn] event stream failed: ${error.message}`);
         return [];
       }),
-      fetch(BLOG_FEED).then((response) => response.text()).catch(() => ""),
+      fetch(BLOG_FEED)
+        .then((response) => {
+          if (!response.ok) throw new Error(`${BLOG_FEED} answered ${response.status}`);
+          return response.text();
+        })
+        .catch((error) => {
+          console.error(`[warn] blog feed failed: ${error.message}`);
+          return "";
+        }),
     ]);
 
     if (commits.length === 0 && events.length === 0) {
