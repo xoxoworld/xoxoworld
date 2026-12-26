@@ -458,12 +458,11 @@
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **77개 커밋** 푸시 — *"Merge pull request #27 from xoxoworld/fix/faster-map"* · *"perf: Load a small font subset first and keep zod out of the br…"* · *"Merge pull request #26 from xoxoworld/stage9f-standard"* (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#27](https://github.com/xoxoworld/harucourse/pull/27) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#26](https://github.com/xoxoworld/harucourse/pull/26) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#25](https://github.com/xoxoworld/harucourse/pull/25) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#24](https://github.com/xoxoworld/harucourse/pull/24) 오픈 (2026년 12월 25일)
-- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#23](https://github.com/xoxoworld/harucourse/pull/23) 오픈 (2026년 12월 25일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **14개 커밋** 푸시 — *"fix: Let people load the map again without a page reload"* · *"fix: Leave the previous stop earlier when the course cannot shi…"* · *"feat: Fill in chosen tastes the AI left out"* (2026년 12월 27일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#32](https://github.com/xoxoworld/harucourse/pull/32) · [#31](https://github.com/xoxoworld/harucourse/pull/31) · [#30](https://github.com/xoxoworld/harucourse/pull/30) · [#29](https://github.com/xoxoworld/harucourse/pull/29) · [#28](https://github.com/xoxoworld/harucourse/pull/28) 오픈 (2026년 12월 27일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **2개 커밋** 푸시 — *"feat: Open 16 areas in Gangnam and the southwest"* · *"fix: Import only places inside Seoul"* (2026년 12월 26일)
+- 🔨 [`harucourse`](https://github.com/xoxoworld/harucourse/commits)에 **64개 커밋** 푸시 — *"perf: Load a small font subset first and keep zod out of the br…"* · *"fix: Keep the course on screen when the map fails to load"* · *"test: Press grouped pins without a moving page"* (2026년 12월 25일)
+- 🔀 [**harucourse**](https://github.com/xoxoworld/harucourse)에 PR [#27](https://github.com/xoxoworld/harucourse/pull/27) · [#26](https://github.com/xoxoworld/harucourse/pull/26) 오픈 (2026년 12월 25일)
 
 <!-- END_SECTION:activity -->
 
