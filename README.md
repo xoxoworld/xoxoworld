@@ -19,31 +19,62 @@
 - **harucourse**: 동네와 취향을 고르면 AI가 서울 하루 코스를 짜고, 시간과 영업 여부는 코드가 검사하는 **Next.js + Gemini** 앱입니다.
 
 #### 📌 Key Highlights
-- **풀스택 · [jayeon-platform](https://github.com/xoxoworld/jayeon-platform)** ([라이브](https://jayeon-platform.vercel.app)): 건설사 정적 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영
-  - **DB가 강제하는 권한**: owner · staff · demo 역할을 RLS와 컬럼 권한으로 나누고, 공개 데모 계정은 밤마다 다시 만드는 자기 사본만 수정
-  - **관리 기능**: 견적문의(Zod · 허니팟 · 요청 횟수 제한), 시공실적 CMS(서명 URL 업로드 → `sharp` WebP → `updateTag`로 즉시 반영), FAQ · 메인 숫자 관리
-  - **서비스 연동**: 방문 예약은 역할이 담긴 Supabase 토큰으로 visit-booking-api를 호출하고, 견적문의는 sitequote로 전달. 실패하면 다시 보내되 `for update skip locked`로 한 번만
-  - **품질**: 단위 · 통합(실제 DB) · E2E를 CI에서 실행. Lighthouse 모바일 성능 메인 74 → 93 · 서브 페이지 94~97, 접근성 100
-- **백엔드 · [visit-booking-api](https://github.com/xoxoworld/visit-booking-api)**: Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포
-  - 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 중복 방지
-  - jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해, 비밀값 공유 없이 역할별 권한 적용
-  - Outbox 패턴 **이메일 알림**(중복 발송 방지 · 하루 상한), 요청 ID로 Vercel · Render 로그를 한 요청으로 연결
-- **B2B SaaS · [sitequote](https://github.com/xoxoworld/sitequote)** ([라이브 데모](https://sitequote-web.vercel.app)): 여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16
-  - **회사 격리 · 승인 흐름**: 회사 데이터를 `(tenant_id, id)` 복합 키로 DB에서도 격리. 두 사람이 동시에 승인해도 한 명만 성공(409)
-  - **고객 링크 · PDF · 알림**: 고객이 로그인 없는 링크에서 승인하면(토큰은 해시만 저장) PDF를 한 번만 만들고, Redis → Socket.IO로 받는 사람에게만 실시간 알림
-  - **공정 관리 · 현장 사진**: 공종별 진행률과 사진을 고객 링크에 공개. 사진은 앞 바이트로 형식을 확인하고 위치 정보를 지운 WebP로 변환
-  - **연동 · 결제**: jayeon 문의를 `Idempotency-Key`로 받아 견적 요청으로 만들고, 계약금 10%는 Toss(테스트 키)로 결제. 결제 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 변경
-  - **기성 청구 · 계약 변경**: 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 HMAC 서명 요청으로 연결. 회차 합계는 계약 총액과 같고, 고객이 변경을 승인하면 다음 청구부터 새 금액으로 계산
-  - **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 역할별 데모를 매일 자동 초기화. 단위 441 · 통합 477(실제 Postgres · Redis · S3) · E2E 49개를 CI에서 실행하고, 배포 후에만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
-- **AI 서비스 · [harucourse](https://github.com/xoxoworld/harucourse)** ([라이브](https://harucourse-one.vercel.app)): 서울 35개 동네의 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵
-  - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
-  - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 꼭 갈 곳을 3곳까지 미리 넣을 수 있음([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage7b-result.md))
-  - **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저에서는 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
-  - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 표시
-  - **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개에서도 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md)). 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
-  - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage8b-result.md))
-  - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직임. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
-  - **테스트**: 단위 290 · 통합 107(실제 Postgres) · E2E 129개를 CI에서 실행
+
+프로젝트를 누르면 어떻게 만들었는지 펼쳐집니다.
+
+<details>
+<summary><b>jayeon-platform</b> (풀스택) — DB가 강제하는 권한 · 관리 기능 · 서비스 연동</summary>
+
+건설사 정적 사이트를 Next.js 16 + Supabase로 다시 만들어 배포 · 운영 → [라이브](https://jayeon-platform.vercel.app) · [코드](https://github.com/xoxoworld/jayeon-platform)
+
+- **DB가 강제하는 권한**: owner · staff · demo 역할을 RLS와 컬럼 권한으로 나누고, 공개 데모 계정은 밤마다 다시 만드는 자기 사본만 수정
+- **관리 기능**: 견적문의(Zod · 허니팟 · 요청 횟수 제한), 시공실적 CMS(서명 URL 업로드 → `sharp` WebP → `updateTag`로 즉시 반영), FAQ · 메인 숫자 관리
+- **서비스 연동**: 방문 예약은 역할이 담긴 Supabase 토큰으로 visit-booking-api를 호출하고, 견적문의는 sitequote로 전달. 실패하면 다시 보내되 `for update skip locked`로 한 번만
+- **품질**: 단위 · 통합(실제 DB) · E2E를 CI에서 실행. Lighthouse 모바일 성능 메인 74 → 93 · 서브 페이지 94~97, 접근성 100
+
+</details>
+
+<details>
+<summary><b>visit-booking-api</b> (백엔드) — 동시 예약 차단 · 토큰 검증 · 이메일 알림</summary>
+
+Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → [코드](https://github.com/xoxoworld/visit-booking-api)
+
+- 부분 유니크 인덱스로 동시 중복 예약 차단(동시 요청 10개 중 1개만 성공), 멱등성 키로 재시도 중복 방지
+- jayeon-platform의 **Supabase 토큰을 JWKS(ES256)로 검증**해, 비밀값 공유 없이 역할별 권한 적용
+- Outbox 패턴 **이메일 알림**(중복 발송 방지 · 하루 상한), 요청 ID로 Vercel · Render 로그를 한 요청으로 연결
+
+</details>
+
+<details>
+<summary><b>sitequote</b> (B2B SaaS) — 회사 격리 · 고객 링크 · 결제 · 기성 청구</summary>
+
+여러 시공사가 함께 쓰는 견적 · 공정 관리 서비스. NestJS 12 · Prisma 7 · PostgreSQL 17 · Redis, 웹은 Next.js 16 → [라이브 데모](https://sitequote-web.vercel.app) · [코드](https://github.com/xoxoworld/sitequote)
+
+- **회사 격리 · 승인 흐름**: 회사 데이터를 `(tenant_id, id)` 복합 키로 DB에서도 격리. 두 사람이 동시에 승인해도 한 명만 성공(409)
+- **고객 링크 · PDF · 알림**: 고객이 로그인 없는 링크에서 승인하면(토큰은 해시만 저장) PDF를 한 번만 만들고, Redis → Socket.IO로 받는 사람에게만 실시간 알림
+- **공정 관리 · 현장 사진**: 공종별 진행률과 사진을 고객 링크에 공개. 사진은 앞 바이트로 형식을 확인하고 위치 정보를 지운 WebP로 변환
+- **연동 · 결제**: jayeon 문의를 `Idempotency-Key`로 받아 견적 요청으로 만들고, 계약금 10%는 Toss(테스트 키)로 결제. 결제 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 변경
+- **기성 청구 · 계약 변경**: 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 HMAC 서명 요청으로 연결. 회차 합계는 계약 총액과 같고, 고객이 변경을 승인하면 다음 청구부터 새 금액으로 계산
+- **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 역할별 데모를 매일 자동 초기화. 단위 441 · 통합 477(실제 Postgres · Redis · S3) · E2E 49개를 CI에서 실행하고, 배포 후에만 보인 문제 4가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+
+</details>
+
+<details>
+<summary><b>harucourse</b> (AI 서비스) — AI와 코드의 역할 · 정확도 측정 · 실제 이동 시간</summary>
+
+서울 35개 동네의 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵 → [라이브](https://harucourse-one.vercel.app) · [코드](https://github.com/xoxoworld/harucourse)
+
+- **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
+- **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 꼭 갈 곳을 3곳까지 미리 넣을 수 있음([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage7b-result.md))
+- **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저에서는 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
+- **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 표시
+- **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개에서도 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md)). 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
+- **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage8b-result.md))
+- **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직임. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
+- **테스트**: 단위 290 · 통합 107(실제 Postgres) · E2E 129개를 CI에서 실행
+
+</details>
+
 - **교육**: ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
