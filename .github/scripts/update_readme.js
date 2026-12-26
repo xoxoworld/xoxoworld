@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 /**
- * Recent Activity updater
+ * Daily README tidy: the Recent Activity and Tech Blog sections.
  *
  * Older versions only read `GET /users/:user/events`, which is limited to the
  * public event stream (delayed, capped at 90 days, and pushes are collapsed).
@@ -15,10 +15,14 @@ const path = require("path");
  *      -> non-push activity (PRs, issues, reviews, new repos)
  *
  * Both sources are merged, de-duplicated and sorted newest first.
+ *
+ * Tech Blog lists the Velog feed newest first. Hand-written lines are kept as they are.
  */
 
 const USERNAME = "xoxoworld";
 const MAX_LINES = 6;
+const BLOG_FEED = `https://v2.velog.io/rss/@${USERNAME}`;
+const BLOG_OPEN_LINES = 5;
 const TIME_ZONE = "Asia/Seoul";
 const COMMITS_PER_PAGE = 100;
 
@@ -92,7 +96,8 @@ async function commitActivities() {
     const fullName = item.repository?.full_name || "";
     if (!fullName || EXCLUDED_REPOS.has(fullName)) continue;
     const key = `${fullName}|${dayKey(iso)}`;
-    const message = cleanMessage(item.commit?.message, 64);
+    const isMerge = (item.parents || []).length > 1;
+    const message = isMerge ? "" : cleanMessage(item.commit?.message, 64);
     const existing = groups.get(key);
     if (existing) {
       existing.count += 1;
@@ -129,6 +134,7 @@ async function eventActivities() {
   const events = await getJSON(url);
   const lines = [];
   const seen = new Set();
+  const openedPulls = new Map();
 
   for (const event of events) {
     const repoName = event.repo?.name || "";
@@ -142,10 +148,19 @@ async function eventActivities() {
       activityText = `🚀 새 저장소 [**${shortRepoName}**](${repoUrl}) 생성 (${eventTime})`;
     } else if (event.type === "PullRequestEvent" && event.payload?.action === "opened") {
       const prNumber = event.payload.number;
-      const prUrl = event.payload.pull_request?.html_url || `${repoUrl}/pull/${prNumber}`;
-      const prTitle = event.payload.pull_request?.title || "";
-      const titleSnippet = prTitle ? ` — *"${cleanMessage(prTitle)}"*` : "";
-      activityText = `🔀 [**${shortRepoName}**](${repoUrl})에 PR [#${prNumber}](${prUrl}) 오픈${titleSnippet} (${eventTime})`;
+      const link = `[#${prNumber}](${repoUrl}/pull/${prNumber})`;
+      // One line per repository and day; events arrive newest first.
+      const key = `${repoName}|${eventTime}`;
+      const pulls = openedPulls.get(key);
+      if (pulls) {
+        pulls.links.push(link);
+        continue;
+      }
+      openedPulls.set(key, {
+        ts: Date.parse(event.created_at),
+        links: [link],
+        text: (links) => `🔀 [**${shortRepoName}**](${repoUrl})에 PR ${links.join(" · ")} 오픈 (${eventTime})`,
+      });
     } else if (
       event.type === "PullRequestEvent" &&
       event.payload?.action === "closed" &&
@@ -178,7 +193,44 @@ async function eventActivities() {
     }
   }
 
-  return lines;
+  return [...lines, ...[...openedPulls.values()].map((p) => ({ ts: p.ts, text: p.text(p.links) }))];
+}
+
+/** Tech Blog lines: feed order (newest first), then lines the feed no longer carries. */
+function blogSection(xml, current) {
+  const kept = new Map(
+    [...current.matchAll(/^- \[.*?\]\((https:\/\/velog\.io\/[^)]+)\).*$/gm)].map((m) => [decodeURIComponent(m[1]), m[0]])
+  );
+  const lines = [];
+  for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const [title, link] = ["title", "link"].map(
+      (tag) => item.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`))?.[1].trim()
+    );
+    if (!title || !link) continue;
+    const key = decodeURIComponent(link);
+    const [head, ...rest] = title.replace(/</g, "&lt;").split(" — ");
+    lines.push(kept.get(key) || `- [**${head}**](${link})${rest.length ? ` — ${rest.join(" — ")}` : ""}`);
+    kept.delete(key);
+  }
+  if (lines.length === 0) throw new Error("Blog feed has no posts");
+  lines.push(...kept.values());
+
+  const older = lines.slice(BLOG_OPEN_LINES);
+  const open = lines.slice(0, BLOG_OPEN_LINES).join("\n");
+  if (older.length === 0) return open;
+  return `${open}\n\n<details>\n<summary><b>지난 글</b> (${older.length})</summary>\n\n${older.join("\n")}\n\n</details>`;
+}
+
+/** Rewrites what stands between the section's two tags; `build` gets the current text. */
+function replaceSection(readme, name, build) {
+  const startTag = `<!-- START_SECTION:${name} -->`;
+  const startIdx = readme.indexOf(startTag);
+  const endIdx = readme.indexOf(`<!-- END_SECTION:${name} -->`);
+  if (startIdx === -1 || endIdx === -1) {
+    throw new Error(`Could not find ${name} section tags in README.md`);
+  }
+  const from = startIdx + startTag.length;
+  return `${readme.slice(0, from)}\n\n${build(readme.slice(from, endIdx))}\n\n${readme.slice(endIdx)}`;
 }
 
 function dedupe(lines) {
@@ -195,7 +247,7 @@ function dedupe(lines) {
 async function main() {
   try {
     /* Fetch both sources independently: one failing must not blank the section. */
-    const [commits, events] = await Promise.all([
+    const [commits, events, feed] = await Promise.all([
       commitActivities().catch((error) => {
         console.error(`[warn] commit search failed: ${error.message}`);
         return [];
@@ -204,6 +256,7 @@ async function main() {
         console.error(`[warn] event stream failed: ${error.message}`);
         return [];
       }),
+      fetch(BLOG_FEED).then((response) => response.text()).catch(() => ""),
     ]);
 
     if (commits.length === 0 && events.length === 0) {
@@ -220,23 +273,16 @@ async function main() {
     }
 
     const readmePath = path.join(__dirname, "../../README.md");
-    let readmeContent = fs.readFileSync(readmePath, "utf8");
+    const readmeContent = fs.readFileSync(readmePath, "utf8");
 
-    const startTag = "<!-- START_SECTION:activity -->";
-    const endTag = "<!-- END_SECTION:activity -->";
-
-    const startIdx = readmeContent.indexOf(startTag);
-    const endIdx = readmeContent.indexOf(endTag);
-
-    if (startIdx === -1 || endIdx === -1) {
-      throw new Error("Could not find activity section tags in README.md");
+    let newReadmeContent = replaceSection(readmeContent, "activity", () =>
+      activityLines.map((line) => `- ${line}`).join("\n")
+    );
+    try {
+      newReadmeContent = replaceSection(newReadmeContent, "blog", (current) => blogSection(feed, current));
+    } catch (error) {
+      console.error(`[warn] blog section left as it was: ${error.message}`);
     }
-
-    const before = readmeContent.substring(0, startIdx + startTag.length);
-    const after = readmeContent.substring(endIdx);
-    const newActivity = "\n\n" + activityLines.map((line) => `- ${line}`).join("\n") + "\n\n";
-
-    const newReadmeContent = before + newActivity + after;
     if (newReadmeContent !== readmeContent) {
       fs.writeFileSync(readmePath, newReadmeContent, "utf8");
       console.log("README.md updated successfully!");
@@ -250,4 +296,6 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { blogSection, replaceSection };
