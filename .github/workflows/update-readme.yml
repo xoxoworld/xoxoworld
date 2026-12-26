@@ -2,13 +2,13 @@ name: Update Profile Readme
 
 on:
   schedule:
-    # Every 6 hours at :17 (off the busy top-of-hour slot)
-    - cron: "17 */6 * * *"
+    # Once a day at 03:17 KST (18:17 UTC); GitHub usually starts it a few hours late
+    - cron: "17 18 * * *"
   workflow_dispatch: # Allows manual trigger from GitHub UI
   push:
     branches: [main]
     paths:
-      - ".github/scripts/update_readme.js"
+      - ".github/scripts/update_readme*.js"
       - ".github/workflows/update-readme.yml"
   repository_dispatch:
     types: [update_readme] # Allows triggering from other repos
@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Test
+        run: node --test .github/scripts/update_readme.test.js
+
       - name: Update README
         env:
           ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
@@ -40,7 +43,7 @@ jobs:
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           if ! git diff-index --quiet HEAD; then
-            git commit -m "docs: Update recent activity [skip ci]"
+            git commit -m "docs: Tidy profile README [skip ci]"
             for attempt in 1 2 3 4 5; do
               git pull --rebase && git push && break
               echo "push failed (attempt $attempt), retrying..."
