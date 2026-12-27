@@ -55,7 +55,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 - **공정 관리 · 현장 사진**: 공종별 진행률과 사진을 고객 링크에 공개. 사진은 앞 바이트로 형식을 확인하고 위치 정보를 지운 WebP로 변환
 - **연동 · 결제**: jayeon 문의를 `Idempotency-Key`로 받아 견적 요청으로 만들고, 계약금 10%는 Toss(테스트 키)로 결제. 결제 상태는 웹훅 본문이 아니라 Toss에 다시 조회한 결과로만 변경
 - **기성 청구 · 계약 변경**: 진행률만큼 회차별로 청구하는 별도 서비스 [sitequote-billing](https://github.com/xoxoworld/sitequote-billing)(Spring Boot 4 · Java 21)을 HMAC 서명 요청으로 연결. 회차 합계는 계약 총액과 같고, 고객이 변경을 승인하면 다음 청구부터 새 금액으로 계산
-- **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 역할별 데모를 매일 자동 초기화. 단위 444 · 통합 486(실제 Postgres · Redis · S3) · E2E 50개를 CI에서 실행하고, 배포 후에만 보인 문제 5가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
+- **배포 · 테스트**: Vercel · Render · Neon · R2 무료 배포, 역할별 데모를 매일 자동 초기화. 단위 444 · 통합 486(실제 Postgres · Redis · S3) · E2E 51개를 CI에서 실행하고, 배포 후에만 보인 문제 5가지를 찾아 고침 ([기록](https://github.com/xoxoworld/sitequote#배포하고-나서야-보인-문제))
 
 </details>
 
@@ -71,7 +71,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 - **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개에서도 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md)). 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
 - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage8b-result.md))
 - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직임. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
-- **테스트**: 단위 311 · 통합 110(실제 Postgres) · E2E 129개를 CI에서 실행
+- **테스트**: 단위 312 · 통합 110(실제 Postgres) · E2E 129개를 CI에서 실행
 
 </details>
 
