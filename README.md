@@ -71,7 +71,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 - **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage4-accuracy.md)). 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개에서도 찾지 못함([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage6-result.md)). 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage5-result.md))
 - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림([기록](https://github.com/xoxoworld/harucourse/blob/main/docs/stage8b-result.md))
 - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직임. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
-- **테스트**: 단위 331 · 통합 110(실제 Postgres) · E2E 133개를 CI에서 실행
+- **테스트**: 단위 334 · 통합 110(실제 Postgres) · E2E 134개를 CI에서 실행
 
 </details>
 
