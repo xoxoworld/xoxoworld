@@ -493,7 +493,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **6개 커밋** 푸시 — *"feat: npm run setup으로 키 입력, --check에 .env 줄 상태 표시"* · *"fix: Windows에서 .env 키를 못 읽는 문제"* · *"feat: 회의록 저장, CLI, README"* (2026년 12월 20일)
+- 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **2개 커밋** 푸시 — *"feat: npm run setup으로 키 입력, --check에 .env 줄 상태 표시"* · *"fix: Windows에서 .env 키를 못 읽는 문제"* (2026년 12월 20일)
 
 <!-- END_SECTION:activity -->
 
