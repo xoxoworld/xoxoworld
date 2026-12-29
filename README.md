@@ -75,11 +75,12 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 
 </details>
 
-- **교육**: OpenAI Academy [AI Foundations](https://www.credential.net/aba8ab83-1198-4ef9-a055-339961a822b2) · [Applied AI Foundations](https://oaiacademy.credential.net/1e32232b-0649-4a76-93cf-736c49237ef3) 수료(2026.12, 평가 통과), ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
+- **교육**: OpenAI Academy [AI Foundations](https://www.credential.net/aba8ab83-1198-4ef9-a055-339961a822b2) · [Applied AI Foundations](https://oaiacademy.credential.net/1e32232b-0649-4a76-93cf-736c49237ef3) · [Get Started with Codex](https://oaiacademy.credential.net/acccb34e-72ed-4ac8-824b-d92c53037359) 수료(2026.12, 평가 통과), ESTsoft 프론트엔드 13기 수료(팀 프로젝트 3회, 파이널 프로젝트 '깃깔나는 레시피'에서 메인 홈 · OpenAI Vision 식재료 인식 · 스마트 장보기 담당), SBS아카데미컴퓨터아트학원 웹디자인 · 웹퍼블리셔 과정 이수
 - **AI 활용**: 서비스에는 OpenAI · Gemini API를, 개발에는 Claude · Gemini 같은 AI 코딩 도구를 활용
 
 <a href="https://www.credential.net/aba8ab83-1198-4ef9-a055-339961a822b2"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/205557307" width="100" alt="OpenAI Academy AI Foundations 배지" /></a>
 <a href="https://oaiacademy.credential.net/1e32232b-0649-4a76-93cf-736c49237ef3"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/205558121" width="100" alt="OpenAI Academy Applied AI Foundations 배지" /></a>
+<a href="https://oaiacademy.credential.net/acccb34e-72ed-4ac8-824b-d92c53037359"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/205559178" width="100" alt="OpenAI Academy Get Started with Codex 배지" /></a>
 
 <br/>
 
