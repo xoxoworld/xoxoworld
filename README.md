@@ -16,7 +16,7 @@
 - **jayeon-platform**: 직접 퍼블리싱한 건설사 정적 사이트를 **Next.js + Supabase** 풀스택으로 다시 만들었습니다.
 - **visit-booking-api**: 동시에 들어온 예약 중 하나만 받도록 DB 제약으로 막는 **Express + PostgreSQL** 예약 API입니다.
 - **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들어 공개 데모로 배포했습니다.
-- **harucourse**: 동네와 취향을 고르면 AI가 서울 하루 코스를 짜고, 시간과 영업 여부는 코드가 검사하는 **Next.js + Gemini** 앱입니다.
+- **harucourse**: 동네와 취향을 고르면 AI가 서울 등 여섯 도시의 하루 코스를 짜고, 시간과 영업 여부는 코드가 검사하는 **Next.js + Gemini** 앱입니다.
 
 #### 📌 Key Highlights
 
@@ -62,16 +62,16 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 <details>
 <summary><b>harucourse</b> (AI 서비스) — AI와 코드의 역할 · 정확도 측정 · 실제 이동 시간</summary>
 
-서울 35개 동네의 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵 → [라이브](https://harucourse-one.vercel.app)
+서울 · 강릉 · 경주 · 제주 · 전주 · 부산 47개 동네의 하루 코스를 지도와 일정으로 짜 주는 앱. Next.js 16 · Prisma 7 · PostgreSQL · Better Auth · Gemini API · 카카오맵 → [라이브](https://harucourse-one.vercel.app)
 
 - **AI와 코드의 역할 분리**: AI는 후보 번호 · 순서 · 머무는 시간 · 이유만 고르고, 시각 · 이동 시간 · 영업 여부는 코드가 계산해 갈 수 없는 곳을 뺌
 - **코스 고쳐 쓰기**: 순서 변경과 한 곳 교체는 AI 없이 코드가 다시 계산하고, 고정한 곳을 뺀 나머지만 AI가 다시 짬. 꼭 갈 곳을 3곳까지 미리 넣을 수 있음
 - **로그인 · 저장 · 공유**: 구글로 로그인해 코스와 팝업을 저장하고, 로그인 없이 보는 링크로 공유. 브라우저에서는 장소 번호와 머무는 시간만 받고 나머지는 서버가 다시 계산
 - **무료 한도 안에서 운영**: 모델이 바쁘거나 한도가 차면 다른 모델에 묻고, 그래도 안 되면 같은 검사를 거친 예시 코스를 표시
-- **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함. 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개에서도 찾지 못함. 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개
+- **정확도 측정**: 실제 Gemini로 재어 AI 답의 규칙 위반을 찾고, 코드 검사를 거친 최종 코스 75개에서는 위반을 찾지 못함. 동네를 35곳(서울 25개 구 모두)으로 넓힌 뒤 AI가 짠 111개, 다섯 도시를 더한 뒤 60개에서도 찾지 못함. 두 시간 넘게 일찍 끝나던 코스는 75개 중 17개 → 70개 중 0개
 - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림
 - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 첫 화면은 고른 동네의 예시 코스 사진으로 시작하고, 장소마다 사진 · 소개 · 메뉴를 보여 줌. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직임. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
-- **테스트**: 단위 369 · 통합 118(실제 Postgres) · E2E 163개를 CI에서 실행
+- **테스트**: 단위 391 · 통합 121(실제 Postgres) · E2E 168개를 CI에서 실행
 
 </details>
 
@@ -180,7 +180,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
       <td align="center" valign="top" width="50%">
         <b>harucourse</b>
         <br/>
-        <sub>AI가 짜 주는 서울 하루 코스 · 개인</sub>
+        <sub>AI가 짜 주는 여섯 도시 하루 코스 · 개인</sub>
         <br/>
         <sub>코드가 검사하는 AI 코스 · 카카오맵 실제 길 · 저장과 공유 · 정확도 측정 · 무료 한도 운영</sub>
         <br/><br/>
@@ -386,7 +386,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 | visit-booking-api | 현장 방문 예약 REST API (대표 프로젝트) | Express 5 / TypeScript / PostgreSQL / Resend / Vitest / Render + Neon | [예약 화면](https://jayeon-platform.vercel.app/contact/visit) (비공개) |
 | sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (대표 프로젝트) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) (비공개) |
 | sitequote-billing | sitequote의 기성 청구를 맡는 내부 API (회차 계산 · 계약 변경 반영 · HMAC 서명 검증) | Spring Boot 4 / Java 21 / JPA / Flyway / PostgreSQL / Testcontainers | 비공개 |
-| harucourse | AI가 짜 주는 서울 하루 코스 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / Gemini API / 카카오맵 / Vitest / Playwright | [데모](https://harucourse-one.vercel.app) (비공개) |
+| harucourse | AI가 짜 주는 여섯 도시 하루 코스 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / Gemini API / 카카오맵 / Vitest / Playwright | [데모](https://harucourse-one.vercel.app) (비공개) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | 비공개 |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
