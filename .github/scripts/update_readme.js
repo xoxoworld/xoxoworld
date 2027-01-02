@@ -85,8 +85,10 @@ function pluralCommits(count) {
 
 /** Newest commits, grouped per repository + day so a burst of pushes reads as one line. */
 async function commitActivities() {
+  // Exclude in the query: one page of bot commits would otherwise push every other repo out.
+  const query = [`author:${USERNAME}`, ...[...EXCLUDED_REPOS].map((repo) => `-repo:${repo}`)].join(" ");
   const url =
-    `https://api.github.com/search/commits?q=${encodeURIComponent(`author:${USERNAME}`)}` +
+    `https://api.github.com/search/commits?q=${encodeURIComponent(query)}` +
     `&sort=author-date&order=desc&per_page=${COMMITS_PER_PAGE}`;
   const data = await getJSON(url);
   const items = data.items || [];
@@ -308,4 +310,4 @@ async function main() {
 
 if (require.main === module) main();
 
-module.exports = { blogSection, replaceSection };
+module.exports = { blogSection, commitActivities, replaceSection };
