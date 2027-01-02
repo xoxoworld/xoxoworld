@@ -521,7 +521,12 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 
 <!-- START_SECTION:activity -->
 
-- 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **2개 커밋** 푸시 — *"feat: npm run setup으로 키 입력, --check에 .env 줄 상태 표시"* · *"fix: Windows에서 .env 키를 못 읽는 문제"* (2026년 12월 20일)
+- 🔨 [`chongmu`](https://github.com/xoxoworld/chongmu/commits)에 **18개 커밋** 푸시 — *"docs: Add the app and every design doc to the README"* · *"refactor: Move shared screens to src/ui"* · *"perf: Read only member ids on the group home"* (2027년 1월 2일)
+- 🔀 [**chongmu**](https://github.com/xoxoworld/chongmu)에 PR [#16](https://github.com/xoxoworld/chongmu/pull/16) 오픈 (2027년 1월 2일)
+- 🔨 [`chongmu`](https://github.com/xoxoworld/chongmu/commits)에 **21개 커밋** 푸시 — *"feat: Run real groups from the Android app"* · *"feat: Let the Android app sign in through the browser"* · *"feat: Add an Android app with the demo group"* (2027년 1월 1일)
+- 🔨 [`chongmu`](https://github.com/xoxoworld/chongmu/commits)에 **8개 커밋** 푸시 — *"feat: Add Kakao login"* · *"fix: Address review findings in links, events and sign-in"* · *"feat: Name the service 딱총무"* (2026년 12월 31일)
+- 🔨 [`chongmu`](https://github.com/xoxoworld/chongmu/commits)에 **2개 커밋** 푸시 — *"feat: Add the scroll story landing page and settlement math"* · *"docs: Add chongmu design, database schema and stage 1 plan"* (2026년 12월 30일)
+- 🔨 [`ai-roundtable`](https://github.com/xoxoworld/ai-roundtable/commits)에 **6개 커밋** 푸시 — *"feat: npm run setup으로 키 입력, --check에 .env 줄 상태 표시"* · *"fix: Windows에서 .env 키를 못 읽는 문제"* · *"feat: 회의록 저장, CLI, README"* (2026년 12월 20일)
 
 <!-- END_SECTION:activity -->
 
