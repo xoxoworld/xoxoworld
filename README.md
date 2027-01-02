@@ -17,6 +17,7 @@
 - **visit-booking-api**: 동시에 들어온 예약 중 하나만 받도록 DB 제약으로 막는 **Express + PostgreSQL** 예약 API입니다.
 - **sitequote**: 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS를 **NestJS + Next.js**로 만들어 공개 데모로 배포했습니다.
 - **harucourse**: 동네와 취향을 고르면 AI가 서울 등 여섯 도시의 하루 코스를 짜고, 시간과 영업 여부는 코드가 검사하는 **Next.js + Gemini** 앱입니다.
+- **chongmu(딱총무)**: 참석 투표, 정산, 납부 확인, 장부를 링크 하나로 끝내는 모임 총무 앱입니다. 웹은 **Next.js + PostgreSQL**로 공개했고, 안드로이드 앱은 **Expo**로 만들었습니다.
 
 #### 📌 Key Highlights
 
@@ -72,6 +73,20 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 - **실제 이동 시간**: 카카오 길찾기로 구간마다 걷기 · 대중교통 시간을 받아 늦어질 때만 시각을 다시 맞추고, 받지 못하면 직선거리로 어림
 - **화면과 접근성**: 지하철역 이름 표지판을 본뜬 화면. 첫 화면은 고른 동네의 예시 코스 사진으로 시작하고, 장소마다 사진 · 소개 · 메뉴를 보여 줌. 일정을 스크롤하면 노선 위의 열차와 지도가 지금 장소로 움직이고, 코스를 고치면 장소가 새 자리로 미끄러져 감. 다크 모드 · 고대비 · 글자 200% 확대를 지원하고 홈 화면에 앱처럼 추가할 수 있음
 - **테스트**: 단위 391 · 통합 121(실제 Postgres) · E2E 174개를 CI에서 실행
+
+</details>
+
+<details>
+<summary><b>chongmu</b> (웹 · 앱) — 동시 투표 · 고칠 수 없는 장부 · 스크롤 이야기</summary>
+
+총무만 로그인하고 멤버는 초대 링크에서 이름만 적는 모임 총무 서비스 "딱총무". Next.js 16 · Prisma 7 · PostgreSQL 17 · Better Auth · GSAP, 앱은 Expo 58 → [로그인 없이 체험](https://chongmu-bay.vercel.app/demo)
+
+- **투표 순서**: 일정 행을 잠그고 한 명씩 적어 동시에 눌러도 순서가 바뀌지 않음. 확정과 대기는 저장하지 않고 순서로 세어, 누가 빠지면 다음 사람이 저절로 확정
+- **정산 · 장부**: 웹, 앱, 서버가 같은 계산 함수를 쓰고 확정 금액은 서버가 다시 계산. 장부는 DB 트리거가 수정 · 삭제를 막고, 되돌릴 때는 반대 금액을 한 줄 더 적음
+- **개인정보**: 미납자 이름은 총무에게만 응답하고, 계좌는 모임마다 묶어 AES-256-GCM으로 암호화. 카카오에서 연결을 끊으면 웹훅으로 받아 탈퇴와 똑같이 지움
+- **스크롤 인터랙션**: 이름표 12개가 투표부터 장부까지 지나가는 소개 페이지. 화면 고정은 CSS `sticky`, 움직임은 GSAP ScrollTrigger로 얹어 스크립트가 꺼져도 내용이 모두 보임
+- **안드로이드 앱**: 계산과 문구는 웹의 파일을 그대로 쓰고 화면만 새로 만듦. 정산할 때를 휴대폰 알림으로 알림(Google Play 출시 전)
+- **테스트**: 단위 106 · 통합 157(실제 Postgres) · E2E 208개(Chromium · WebKit)
 
 </details>
 
@@ -199,7 +214,30 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
       </td>
     </tr>
     <tr>
-      <td align="center" valign="top" colspan="2">
+      <td align="center" valign="top" width="50%">
+        <b>chongmu (딱총무)</b>
+        <br/>
+        <sub>투표부터 장부까지 링크 하나로 끝내는 모임 총무 웹 · 앱 · 개인</sub>
+        <br/>
+        <sub>동시 투표 순서 · 온 사람끼리 정산 · 고칠 수 없는 장부 · 카카오 로그인 · 스크롤 이야기</sub>
+        <br/><br/>
+        <img src="https://img.shields.io/badge/Next.js%2016-1a1b26?style=flat-square&logo=nextdotjs&logoColor=2dd4bf" alt="Next.js 16" />
+        <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=2dd4bf" alt="GSAP" />
+        <br/>
+        <img src="https://img.shields.io/badge/Expo-1a1b26?style=flat-square&logo=expo&logoColor=2dd4bf" alt="Expo" />
+        <img src="https://img.shields.io/badge/Prisma%207-1a1b26?style=flat-square&logo=prisma&logoColor=2dd4bf" alt="Prisma 7" />
+        <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=2dd4bf" alt="PostgreSQL" />
+        <br/><br/>
+        <a href="https://chongmu-bay.vercel.app">
+          <img src="https://img.shields.io/badge/Live_Demo-🚀-2dd4bf?style=flat-square" alt="Live Demo" />
+        </a>
+        <a href="https://github.com/xoxoworld/chongmu">
+          <img src="https://img.shields.io/badge/Code-📂-2dd4bf?style=flat-square" alt="Code" />
+        </a>
+        <br/>
+        <sub><a href="https://chongmu-bay.vercel.app/demo">로그인 없이 체험</a></sub>
+      </td>
+      <td align="center" valign="top" width="50%">
         <b>깃깔나는 레시피</b>
         <br/>
         <sub>AI 맞춤형 레시피 &amp; 요리 커뮤니티 · 4인 팀</sub>
@@ -305,6 +343,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
   <img src="https://img.shields.io/badge/JavaScript-1a1b26?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
   <img src="https://img.shields.io/badge/React%2019-1a1b26?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
   <img src="https://img.shields.io/badge/Next.js-1a1b26?style=flat-square&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js" />
+  <img src="https://img.shields.io/badge/Expo%20%2F%20React%20Native-1a1b26?style=flat-square&logo=expo&logoColor=FFFFFF" alt="Expo / React Native" />
   <img src="https://img.shields.io/badge/Tailwind--CSS%20v4-1a1b26?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind-CSS v4" />
   <img src="https://img.shields.io/badge/Sass%20%2F%20SCSS-1a1b26?style=flat-square&logo=sass&logoColor=CC6699" alt="Sass / SCSS" />
   <img src="https://img.shields.io/badge/GSAP-1a1b26?style=flat-square&logo=greensock&logoColor=88CE02" alt="GSAP" />
@@ -324,6 +363,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
   <img src="https://img.shields.io/badge/Supabase-1a1b26?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
   <img src="https://img.shields.io/badge/PostgreSQL-1a1b26?style=flat-square&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Redis-1a1b26?style=flat-square&logo=redis&logoColor=FF4438" alt="Redis" />
+  <img src="https://img.shields.io/badge/Better%20Auth-1a1b26?style=flat-square&logo=betterauth&logoColor=FFFFFF" alt="Better Auth" />
   <img src="https://img.shields.io/badge/Zod-1a1b26?style=flat-square&logo=zod&logoColor=3E67B1" alt="Zod" />
   <img src="https://img.shields.io/badge/JWT-1a1b26?style=flat-square&logo=jsonwebtokens&logoColor=FFFFFF" alt="JWT" />
   <img src="https://img.shields.io/badge/Resend-1a1b26?style=flat-square&logo=resend&logoColor=FFFFFF" alt="Resend" />
@@ -378,7 +418,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 대표 프로젝트를 포함한 작업 목록입니다. 비공개 저장소는 코드 링크 없이 표시했습니다.
 
 <details>
-<summary><b>🧩 풀스택 · 백엔드</b> (7)</summary>
+<summary><b>🧩 풀스택 · 백엔드</b> (8)</summary>
 
 | 프로젝트 | 내용 | 기술 | 링크 |
 | --- | --- | --- | --- |
@@ -387,6 +427,7 @@ Express 5 · TypeScript · PostgreSQL(ORM 없이 SQL), Render + Neon 배포 → 
 | sitequote | 여러 시공사가 함께 쓰는 견적 · 공정 관리 B2B SaaS (대표 프로젝트) | NestJS 12 / Prisma 7 / PostgreSQL 17 / Redis · BullMQ / Socket.IO / S3 / Next.js 16 / Spring Boot 4 / Vitest / Playwright | [데모](https://sitequote-web.vercel.app) (비공개) |
 | sitequote-billing | sitequote의 기성 청구를 맡는 내부 API (회차 계산 · 계약 변경 반영 · HMAC 서명 검증) | Spring Boot 4 / Java 21 / JPA / Flyway / PostgreSQL / Testcontainers | 비공개 |
 | harucourse | AI가 짜 주는 여섯 도시 하루 코스 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / Gemini API / 카카오맵 / Vitest / Playwright | [데모](https://harucourse-one.vercel.app) (비공개) |
+| chongmu (딱총무) | 참석 투표 · 정산 · 납부 · 장부를 링크 하나로 끝내는 모임 총무 웹 · 앱 (대표 프로젝트) | Next.js 16 / Prisma 7 / PostgreSQL / Better Auth / GSAP / Expo / Vitest / Playwright | [코드](https://github.com/xoxoworld/chongmu) · [데모](https://chongmu-bay.vercel.app) |
 | JAYEON-CONSTRUCTION | jayeon-platform의 원본 — 직접 퍼블리싱한 건설사 정적 사이트 | Vite / SCSS / GSAP | 비공개 |
 | SBS Academy | SBS 아카데미 컴퓨터아트학원 안산점 풀스택 실무 애플리케이션 | React / FastAPI / Python | 비공개 |
 
